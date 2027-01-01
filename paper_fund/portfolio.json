@@ -1,0 +1,8 @@
+{
+  "note": "Paper money only. trades is append-only: never edit or delete a row; fix a mistake with a new correcting row.",
+  "rules_version": "1.0",
+  "start_capital": {"core": 40000, "main": 40000, "lab": 20000},
+  "benchmark_start": null,
+  "trades": [],
+  "last_mark": {"asof": "2026-12-31", "total": 100000.0, "core": 40000.0, "main": 40000.0, "lab": 20000.0}
+}
