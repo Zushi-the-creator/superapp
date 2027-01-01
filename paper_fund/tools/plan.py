@@ -4,8 +4,8 @@ import sys, json, glob, csv, hashlib, datetime as dt
 import fund, scan, signals
 ROOT = fund.ROOT; arg = lambda k: sys.argv[sys.argv.index(k) + 1].split(',') if k in sys.argv else []
 FAST = dict(daily=('rev5', 1), weekly_mom=('mom252_over_vol', 5), weekly_panic=('volspike_down', 5), monthly=('mom252_over_vol', 21))   # mechanical: price >= 10, ATR < 15, no news or earnings veto
-# P(equal-weight basket beats XLK over the hold), set before entry. mix/switch: 0.67-0.69 in the survivor-biased test, shrunk toward 0.5.
-P_BEAT = dict(mix=.57, switch=.57, breakout=.48, revision=.50, random=.45, daily=.46, weekly_mom=.51, weekly_panic=.47, monthly=.52); P_UP = .55
+# P(equal-weight basket beats XLK over the hold), set before entry. mix/switch: 6 of 13 closed cohorts but 71% of all DANGER start days, survivor-biased -> shrunk toward 0.5.
+P_BEAT = dict(mix=.54, switch=.54, breakout=.48, revision=.50, random=.45, daily=.46, weekly_mom=.51, weekly_panic=.47, monthly=.52); P_UP = .55
 
 def snapshots():
     L = sorted(glob.glob(f'{ROOT}/snapshots/*.csv')); return {f[-14:-4]: {r['ticker']: r for r in csv.DictReader(open(f))} for f in L}
@@ -27,12 +27,23 @@ def ranking(F, kind, veto, S, seed):
         return sorted([t for t in ch if ch[t] > 0], key=lambda t: -ch[t])
     return []
 
+def stopped():
+    """Books that fell 50% from their own peak (equity.csv): no new buys."""
+    try: R = list(csv.DictReader(open(f'{ROOT}/equity.csv')))
+    except FileNotFoundError: return set()
+    return {b for b in (R[0] if R else {}) if b not in ('date', 'spy_pct', 'xlk_pct', 'state') and float(R[-1][b]) <= .5 * max(float(r[b]) for r in R)}
+
 def plan(P, F, mk, S, veto=()):
     nxt = scan.session_after(scan.ASOF, 1); bk = fund.book(P); O, notes = [], []; danger, stop = mk['state'].startswith('DANGER'), mk['state'].startswith('NO BUYS'); half = .5 if mk['state'].startswith('HALF') else 1
     last = {(t['sleeve'], t['ticker']): t.get('exit_due') for t in P['trades'] if t['side'] == 'BUY'}   # latest buy only: a name can return in a later cohort
     due = {k for k, d in last.items() if d and d <= nxt} | {(o['sleeve'], o['ticker']) for o in P['orders'] if o['side'] == 'SELL'}
     held = lambda s: [t for t, q in bk[s]['pos'].items() if q and (s, t) not in due]
-    val = P['last_mark']['sleeves']
+    val = dict(P['last_mark']['sleeves']); bkv = P['last_mark'].get('books', {})
+    for g, L in P.get('books', {}).items():
+        if len(L) == 1: val[L[0]] -= bkv.get(g, {}).get('tax_due', 0)     # tax owed is not ours to invest
+    recent = (dt.date.fromisoformat(scan.ASOF) - dt.timedelta(30)).isoformat()
+    veto = [*veto, *(v['name'] for v in P.get('vetoes', []) if v['until'] >= scan.ASOF), *(f"{t['sleeve']}:{t['ticker']}" for t in P['trades'] if t['side'] == 'SELL' and t['date'] >= recent and t.get('reason') not in ('timer', 'switch to stocks')),
+            *(f"{o['sleeve']}:{o['ticker']}" for o in P['orders'] if o['side'] == 'SELL')]   # a name sold on news is not bought back for 30 days
     def buy(s, t, usd, hold, why): O.append(dict(signal=scan.ASOF, sleeve=s, ticker=t, side='BUY', budget=round(usd, 2), hold=hold, reason=why))
     def fill(s, L, n, usd, why, corr=False):
         have = held(s); k = 0
@@ -78,10 +89,15 @@ def forecasts(P, O, start):
 if __name__ == '__main__':
     P = json.load(open(f'{ROOT}/portfolio.json')); FC = json.load(open(f'{ROOT}/forecasts.json')); mk = scan.market()
     if P['last_mark']['asof'] != scan.ASOF: sys.exit('run fund.py first')
-    busy = {o['sleeve'] for o in P['orders']}   # sleeves with pending orders are left alone
+    if mk['vix_date'] != scan.ASOF: sys.exit(f"STOP: VIX is from {mk['vix_date']}, the market state cannot be set")
+    if '--write' in sys.argv and not scan.before_open(): sys.exit('STOP: the next session already opened, orders would be look-ahead')
+    dead = stopped(); busy = {o['sleeve'] for o in P['orders'] if o['side'] == 'BUY'} | {s for b in dead for s in P['books'][b]}   # pending buys are left alone; stopped books buy nothing
+    if dead: print('STOPPED at 50% drawdown:', dead)
     O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); O = [o for o in O if o['sleeve'] not in busy]; print(mk['state'])
     for o in O: print(f"{o['sleeve']:9} {o['side']:4} {o['ticker']:6} {o.get('budget', ''):>9} hold {o.get('hold')} | {o['reason']}")
     print('\n'.join(notes))
     if '--write' in sys.argv:
+        now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); [o.update(created=now) for o in O]; have = {(o['sleeve'], o['ticker'], o['side']) for o in P['orders']}; O = [o for o in O if (o['sleeve'], o['ticker'], o['side']) not in have]
+        P['vetoes'] = [v for v in P.get('vetoes', []) if v['until'] >= scan.ASOF] + [dict(name=v, made=scan.ASOF, until=(dt.date.fromisoformat(scan.ASOF) + dt.timedelta(30)).isoformat()) for v in arg('--veto')]
         P['orders'] += O; FC['forecasts'] += forecasts(P, O, len(FC['forecasts']))
         json.dump(P, open(f'{ROOT}/portfolio.json', 'w'), indent=1, ensure_ascii=False); json.dump(FC, open(f'{ROOT}/forecasts.json', 'w'), indent=1, ensure_ascii=False); print('written', len(O), 'orders')

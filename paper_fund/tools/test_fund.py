@@ -15,7 +15,7 @@ assert b['SNDK']['price'] * b['SNDK']['qty'] <= 8000 and sum(t['side'] == 'DIV' 
 assert abs(sum(P['last_mark']['sleeves'].values()) - P['last_mark']['total']) < .01
 P2, log2, err2, _ = fund.run(P); assert not log2 and P2['trades'] == T                                   # re-running a day changes nothing
 n = [o('XLK', 'core', 3000, None, sig) for _ in range(12)]; f = [t['fee'] for t in fund.run(mk(n, sig))[0]['trades'] if t['side'] == 'BUY']; assert f == [0] * 10 + [1] * 2
-assert fund.run(mk([o('NOPE', 'lab', 2000, 21, sig)], sig))[2]                                          # missing price is an error, not a skip
+m = fund.run(mk([o('NOPE', 'lab', 2000, 21, sig)], sig), lambda t: ([], []))[0]; assert not m['trades'] and not m['orders'] and 'cancelled' in ' '.join(m['last_mark']['warnings'])   # never filled without a price, never silent
 live = json.load(open(fund.ROOT + '/portfolio.json')); assert fund.run(live)[1] == [] or live['last_mark']['asof'] < scan.ASOF   # nothing may fill on the signal day
 F = dict(forecasts=[dict(made=sig, sleeve='main', kind='beats', tickers=['SNDK', 'DELL', 'MPC'], bench='XLK', p=.6), dict(made=sig, sleeve='lab', kind='up', tickers=['MU'], bench='SPY', p=.6)]); print(fund.score(F, P), F['forecasts'])
 mb = mk([o('XLK', s, 1000, None, sig) for s in ('core', 'main') for _ in range(8)], sig); mb['books'] = dict(a=['core'], b=['main', 'lab']); assert all(t['fee'] == 0 for t in fund.run(mb)[0]['trades'] if t['side'] == 'BUY')   # free trades counted per book

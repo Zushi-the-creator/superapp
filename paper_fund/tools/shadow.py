@@ -5,6 +5,7 @@ import sys, csv, os, numpy as np, scan, signals, fund
 FN = f'{fund.ROOT}/shadow_picks.csv'; COST = .0012
 rows = list(csv.reader(open(FN)))[1:] if os.path.exists(FN) else []
 if '--write' in sys.argv and not any(r[0] == scan.ASOF for r in rows):
+    if not scan.before_open(): sys.exit('STOP: the next session already opened, picks would be look-ahead')
     F = scan.feats(); sc = signals.scores(F); assert len(sc['rev1']) > 400, 'universe too small, data problem'; new = [[scan.ASOF, 'UNIVERSE', ' '.join(sorted(sc['rev1']))]] + [[scan.ASOF, n, ' '.join(signals.top(sc, n))] for n in signals.NAMES]
     with open(FN, 'a', newline='') as h:
         w = csv.writer(h, lineterminator='\n')

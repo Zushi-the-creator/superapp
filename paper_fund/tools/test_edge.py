@@ -1,0 +1,26 @@
+"""Abnormal days found by the execution audit. Usage: test_edge.py DATADIR"""
+import copy, fund, scan, plan
+B0 = fund.B; cal = scan.cal; i0 = cal.index('2026-11-02'); sig, d1, d2, d3 = cal[i0:i0 + 4]
+def mk(orders=(), trades=(), cash=100000, asof=sig): return dict(start_capital=dict(a=cash), books=dict(a=['a']), benchmark_start=None, trades=list(trades), orders=list(orders), last_mark=dict(asof=asof, sleeves=dict(a=cash)))
+def o(t, side='BUY', b=20000, h=1, s=sig): return dict(signal=s, sleeve='a', ticker=t, side=side, budget=b, hold=h, reason='news' if side == 'SELL' else 'x')
+none = lambda t: ([], [])
+def until(day, P, ev=none):
+    k = cal.index(day) + 1; fund.cal = scan.cal = cal[:k]; fund.ASOF = scan.ASOF = day; fund.B = scan.B = {t: [r for r in B[t] if r[0] <= day] for t in B}; r = fund.run(P, ev); fund.cal = scan.cal = cal; return r
+T = ['MU', 'DELL', 'XLK', 'SPY', '^VIX']; B = {t: list(B0[t]) for t in T}
+B['MU'] = [r for r in B['MU'] if r[0] != d2]                                         # halted on its exit day
+P = until(d2, mk([o('MU'), o('DELL')]))[0]; assert [t['ticker'] for t in P['trades'] if t['side'] == 'SELL'] == ['DELL'] and P['last_mark']['warnings']; P, _, err, _ = until(d3, P); assert not err and any(t['side'] == 'SELL' and t['ticker'] == 'MU' and t['date'] == d3 for t in P['trades'])
+B['MU'] = [r for r in B0['MU'] if r[0] != d1]                                        # no open on the entry day
+P = until(d1, mk([o('MU')]))[0]; assert P['orders'] and not P['trades']; P = until(d2, P)[0]; assert P['trades'][0]['date'] == d2 and P['trades'][0]['exit_due'] == d3
+B['MU'] = [r for r in B0['MU'] if r[0] <= d1]; P, _, err, _ = until(d3, mk([o('MU', h=None)])); assert not err and 'no price since' in ' '.join(P['last_mark']['warnings'])   # delisted
+B['MU'] = B0['MU']; late = lambda day: (lambda t: ([(d2, 1.)], []) if t == 'DELL' and scan.ASOF >= day else ([], []))                       # dividend posted one day late
+P = until(d2, mk([o('DELL', h=None)]), late(d3))[0]; assert not [t for t in P['trades'] if t['side'] == 'DIV']; P = until(d3, P, late(d3))[0]; x = [t for t in P['trades'] if t['side'] == 'DIV']; assert len(x) == 1 and x[0]['ex'] == d2; assert len([t for t in until(cal[i0 + 5], P, late(d3))[0]['trades'] if t['side'] == 'DIV']) == 1
+def boom(t): raise OSError
+assert not until(d2, mk([o('DELL', h=None)]), boom)[2]                                # Yahoo events down: warning, not a crash
+P = until(d1, mk([o('NOPE', 'SELL'), o('DELL')]))[0]; assert not P['orders']          # SELL of a name not held is dropped
+x = [t['qty'] * t['price'] for t in until(d1, mk([o(t, b=60000) for t in ('MU', 'DELL')]))[0]['trades']]; assert abs(x[0] - x[1]) < 1000 and sum(x) < 100000   # short of cash: both shrink
+y = lambda g: dict(a=dict(year=g, tax=0.)); assert fund.tax_owed(y({'2026': 20000}), ['a']) == 5000 and fund.tax_owed(dict(a=dict(year={'2026': 20000, '2027': -10000}, tax=5000.)), ['a']) == 0 and fund.tax_owed(y({'2026': -10000, '2027': 20000}), ['a']) == 2500
+tr = [dict(id=1, date='2025-11-03', sleeve='a', ticker='DELL', side='BUY', qty=10, price=100., fee=0), dict(id=2, date='2025-12-01', sleeve='a', ticker='DELL', side='SELL', qty=10, price=200., fee=0)]; P = until(d1, mk(trades=tr))[0]; assert [(t['side'], t['price']) for t in P['trades'][2:]] == [('TAX', 250.0)] and not until(d2, P)[0]['trades'][3:]   # last year's tax is paid once
+scan.B = fund.B = B0; fund.ASOF = scan.ASOF = cal[-1]; F = scan.feats(); live = lambda **k: dict(start_capital=dict(core=0, main=40000, lab=0, switch=0, breakout=0, revision=0, random=0), books={}, trades=[], orders=[], last_mark=dict(sleeves=dict.fromkeys(('core', 'main', 'lab', 'switch', 'breakout', 'revision', 'random'), 40000.))) | k
+names = lambda P: [o['ticker'] for o in plan.plan(P, F, dict(state='DANGER'), {})[0] if o['sleeve'] == 'main']; a = names(live())
+assert a[0] not in names(live(orders=[dict(sleeve='main', ticker=a[0], side='SELL', signal='x')])) and a[1] not in names(live(vetoes=[dict(name=a[1], until='2999')]))    # sold or vetoed names stay out
+print('ALL TESTS PASSED')

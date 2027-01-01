@@ -4,7 +4,7 @@ SURVIVORS ONLY: levels are inflated, so the honest yardstick is the same book wi
 import sys, numpy as np, warnings; warnings.filterwarnings('ignore')
 Z = np.load(sys.argv[1]); D, O, C, DV = (Z[k] for k in ('dates', 'O', 'C', 'DV')); T = list(Z['tickers']); iS, iX = T.index('SPY'), T.index('XLK'); n = len(D); yr = D.astype('M8[Y]').astype(int) + 1970
 O = np.where((O > 0) & (np.abs(np.log(O / C)) < .5), O, np.nan); spy, xlk = C[:, iS].astype(float), C[:, iX].astype(float)
-dd = np.array([spy[i] / spy[max(0, i - 251):i + 1].max() - 1 for i in range(n)]); DANGER = (dd <= -.07) & (dd > -.15); cache = {}
+sr = Z['SPYRAW']; dd = np.array([sr[i] / sr[max(0, i - 251):i + 1].max() - 1 for i in range(n)]); DANGER = (dd <= -.07) & (dd > -.15); cache = {}   # the live state uses closes WITHOUT dividends
 def uni(i):
     if i not in cache:
         w = C[i - 252:i + 1]; dv = DV[i - 62:i + 1].mean(0); dv[[iS, iX]] = np.nan
@@ -41,7 +41,7 @@ def sim(kind, N, h, off, when='always', frac=1., seed=0, lag=0, ban=()):
 def stat(r): return f'CAGR med {np.median([a[0] for a in r]):5.1f}% [{min(a[0] for a in r):.1f}..{max(a[0] for a in r):.1f}] MDD med {np.median([a[1] for a in r]):.0f}% worst {min(a[1] for a in r):.0f}%'
 offs = range(0, 90, 10)
 b = lambda p: (p[-1] / p[261]) ** (252 / (n - 261)) * 100 - 100; md = lambda p: ((p[260:] / np.maximum.accumulate(p[260:])) - 1).min() * 100
-print(f'{D[261]}..{D[-1]}  XLK {b(xlk):.1f}% MDD {md(xlk):.0f}% | SPY {b(spy):.1f}% MDD {md(spy):.0f}% (held, untaxed)')
+print(f'{D[261]}..{D[-1]}  XLK {b(xlk):.1f}% MDD {md(xlk):.0f}% | SPY {b(spy):.1f}% MDD {md(spy):.0f}% (held, untaxed)'); tx = lambda p: ((1 + .75 * (p[-1] / p[261] - 1)) ** (252 / (n - 261)) - 1) * 100; print(f'sold and taxed once at the end: XLK {tx(xlk):.1f}% SPY {tx(spy):.1f}%  <- same basis as the books')
 m = np.searchsorted(D, np.datetime64('2022-01-01')); z = n - 3
 def line(nm, kind, N, h, when='always', fr=1., rnd=True, **k):
     r = [sim(kind, N, h, o, when, fr, **k) for o in offs]; half = lambda a, z: np.median([(x[3][z] / x[3][a]) ** (252 / (z - a)) * 100 - 100 for x in r]); o = f'{nm:34} {stat(r)} | 16-21 {half(355, m):.0f}% 22-26 {half(m, z):.0f}%'
@@ -51,15 +51,17 @@ def line(nm, kind, N, h, when='always', fr=1., rnd=True, **k):
 g = lambda p, a, z: (p[z] / p[a]) ** (252 / (z - a)) * 100 - 100
 print(f'XLK 16-21 {g(xlk,355,m):.0f}% 22-26 {g(xlk,m,z):.0f}%\n'); J = 'danger'
 line('MOM10 h126 always', 'mom', 10, 126); line('MOM5 h90 always', 'mom', 5, 90); line('BRK10 h90 always', 'brk', 10, 90)
-line('SWITCH50 MOM10 h126', 'mom', 10, 126, J, .5); r = line('SWITCH100 MOM10 h126', 'mom', 10, 126, J, 1.)
+r = line('SWITCH100 MOM10 h90 (the live rule)', 'mom', 10, 90, J, 1.)
 print('\nSWITCH100 cohorts (offset 0): start, end, basket, XLK'); [print('  ', a, b, f'{x*100:+.0f}% {y*100:+.0f}% {"" if full else "(open, cut at last bar)"}') for a, b, x, y, full in r[0][4]]
 print('\nsensitivity of SWITCH100')
-for h in (42, 63, 90, 168): line(f'  h{h}', 'mom', 10, h, J, 1., False)
-for N in (5, 20, 30): line(f'  N{N}', 'mom', N, 126, J, 1., False)
-for l in (1, 5, 10, 21): line(f'  enter {l} sessions later', 'mom', 10, 126, J, 1., False, lag=l)
+for h in (42, 63, 75, 105, 126, 168): line(f'  h{h}', 'mom', 10, h, J, 1., False)
+for N in (5, 20, 30): line(f'  N{N}', 'mom', N, 90, J, 1., False)
+for l in (1, 5, 10, 21): line(f'  enter {l} sessions later', 'mom', 10, 90, J, 1., False, lag=l)
 cnt = {}
 for a, b, *_ in r[0][4]:
-    i = np.searchsorted(D, a) - 1; P = picks('mom', i, 10, None); e = min(i + 127, n - 1)
+    i = np.searchsorted(D, a) - 1; P = picks('mom', i, 10, None); e = min(i + 91, n - 1)
     for p in P: cnt[p] = cnt.get(p, 0) + (np.nan_to_num(O[e, p] / O[i + 1, p], nan=1) - 1)
-top = sorted(cnt, key=lambda p: -cnt[p])[:10]; line('  ban its 10 best names', 'mom', 10, 126, J, 1., False, ban=tuple(top)); print('   banned', [T[p] for p in top])
-line('  BRK10 instead of MOM', 'brk', 10, 126, J, 1., False)
+top = sorted(cnt, key=lambda p: -cnt[p])[:10]; line('  ban its 10 best names', 'mom', 10, 90, J, 1., False, ban=tuple(top)); print('   banned', [T[p] for p in top])
+line('  BRK10 instead of MOM', 'brk', 10, 90, J, 1., False)
+
+full = [(x, y) for *_, x, y, f in r[0][4] if f]; e = np.array([np.log1p(x) - np.log1p(y) for x, y in full]); print(f'live rule, closed cohorts: {len(full)}, beat XLK in {(e > 0).sum()}, t of log excess {e.mean() / e.std(ddof=1) * len(e) ** .5:.2f}, without the best one {np.delete(e, e.argmax()).mean() / np.delete(e, e.argmax()).std(ddof=1) * (len(e) - 1) ** .5:.2f}')

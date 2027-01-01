@@ -90,102 +90,13 @@
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "NTSK",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 1"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "NET",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 2"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "SHOP",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 3"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "S",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 5"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "FROG",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 7"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "ANET",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 11"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "ANF",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 12"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "TLN",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 13"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "PLTR",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 14"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "breakout",
-   "ticker": "CSCO",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 90,
-   "reason": "rule A rank 15"
-  },
-  {
-   "signal": "2026-12-31",
    "sleeve": "switch",
    "ticker": "MRNA",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 1"
+   "reason": "rule B rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -194,7 +105,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 2"
+   "reason": "rule B rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -203,7 +115,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 3"
+   "reason": "rule B rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -212,7 +125,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 4"
+   "reason": "rule B rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -221,7 +135,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 5"
+   "reason": "rule B rank 5",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -230,7 +145,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 6"
+   "reason": "rule B rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -239,7 +155,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 7"
+   "reason": "rule B rank 7",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -248,7 +165,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 8"
+   "reason": "rule B rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -257,106 +175,118 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 9"
+   "reason": "rule B rank 9",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
    "sleeve": "switch",
-   "ticker": "GKOS",
+   "ticker": "MPC",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "rule B rank 10"
+   "reason": "rule B rank 10",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "NVO",
+   "sleeve": "breakout",
+   "ticker": "NTSK",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 1"
+   "reason": "rule A rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "GSK",
+   "sleeve": "breakout",
+   "ticker": "U",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 2"
+   "reason": "rule A rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "DT",
+   "sleeve": "breakout",
+   "ticker": "NET",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 3"
+   "reason": "rule A rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "INCY",
+   "sleeve": "breakout",
+   "ticker": "SHOP",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 4"
+   "reason": "rule A rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "VTR",
+   "sleeve": "breakout",
+   "ticker": "S",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 5"
+   "reason": "rule A rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "CNC",
+   "sleeve": "breakout",
+   "ticker": "FROG",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 6"
+   "reason": "rule A rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "PEG",
+   "sleeve": "breakout",
+   "ticker": "ANET",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 7"
+   "reason": "rule A rank 12",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "MRSH",
+   "sleeve": "breakout",
+   "ticker": "ANF",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 8"
+   "reason": "rule A rank 13",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "ACN",
+   "sleeve": "breakout",
+   "ticker": "TLN",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 9"
+   "reason": "rule A rank 14",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
-   "sleeve": "random",
-   "ticker": "IBM",
+   "sleeve": "breakout",
+   "ticker": "PLTR",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 90,
-   "reason": "random draw rank 10"
+   "reason": "rule A rank 15",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -366,6 +296,106 @@
    "budget": 100000.0,
    "hold": null,
    "reason": "XLK while no signal"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "NVO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "GSK",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "DT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "VTR",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "CNC",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 5",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "PEG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "MRSH",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 7",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "ACN",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "IBM",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 9",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "VICI",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 10",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -464,7 +494,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 1"
+   "reason": "mom252_over_vol rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -473,7 +504,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 2"
+   "reason": "mom252_over_vol rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -482,7 +514,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 3"
+   "reason": "mom252_over_vol rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -491,7 +524,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 4"
+   "reason": "mom252_over_vol rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -500,16 +534,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 5"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "weekly_mom",
-   "ticker": "VLO",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 5,
-   "reason": "mom252_over_vol rank 6"
+   "reason": "mom252_over_vol rank 5",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -518,7 +544,18 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 7"
+   "reason": "mom252_over_vol rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "VLO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 7",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -527,7 +564,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 8"
+   "reason": "mom252_over_vol rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -536,16 +574,18 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 9"
+   "reason": "mom252_over_vol rank 9",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
    "sleeve": "weekly_mom",
-   "ticker": "ROIV",
+   "ticker": "DINO",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "mom252_over_vol rank 10"
+   "reason": "mom252_over_vol rank 10",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -554,7 +594,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 1"
+   "reason": "volspike_down rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -563,7 +604,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 2"
+   "reason": "volspike_down rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -572,7 +614,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 3"
+   "reason": "volspike_down rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -581,7 +624,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 4"
+   "reason": "volspike_down rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -590,7 +634,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 5"
+   "reason": "volspike_down rank 5",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -599,7 +644,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 6"
+   "reason": "volspike_down rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -608,16 +654,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 7"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "weekly_panic",
-   "ticker": "NLY",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 5,
-   "reason": "volspike_down rank 8"
+   "reason": "volspike_down rank 7",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -626,7 +664,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 9"
+   "reason": "volspike_down rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -635,7 +674,18 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 5,
-   "reason": "volspike_down rank 10"
+   "reason": "volspike_down rank 9",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "NCLH",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 10",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -644,7 +694,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 1"
+   "reason": "mom252_over_vol rank 1",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -653,7 +704,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 2"
+   "reason": "mom252_over_vol rank 2",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -662,7 +714,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 3"
+   "reason": "mom252_over_vol rank 3",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -671,7 +724,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 4"
+   "reason": "mom252_over_vol rank 4",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -680,16 +734,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 5"
-  },
-  {
-   "signal": "2026-12-31",
-   "sleeve": "monthly",
-   "ticker": "VLO",
-   "side": "BUY",
-   "budget": 10000.0,
-   "hold": 21,
-   "reason": "mom252_over_vol rank 6"
+   "reason": "mom252_over_vol rank 5",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -698,7 +744,18 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 7"
+   "reason": "mom252_over_vol rank 6",
+   "created": "2027-01-01T10:10:13+00:00"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "VLO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 7",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -707,7 +764,8 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 8"
+   "reason": "mom252_over_vol rank 8",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
@@ -716,16 +774,18 @@
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 9"
+   "reason": "mom252_over_vol rank 9",
+   "created": "2027-01-01T10:10:13+00:00"
   },
   {
    "signal": "2026-12-31",
    "sleeve": "monthly",
-   "ticker": "ROIV",
+   "ticker": "DINO",
    "side": "BUY",
    "budget": 10000.0,
    "hold": 21,
-   "reason": "mom252_over_vol rank 10"
+   "reason": "mom252_over_vol rank 10",
+   "created": "2027-01-01T10:10:13+00:00"
   }
  ],
  "books": {
@@ -758,5 +818,19 @@
   "monthly": [
    "monthly"
   ]
- }
+ },
+ "vetoes": [
+  {
+   "name": "breakout:FFIV",
+   "made": "2026-12-31",
+   "until": "2027-01-30",
+   "why": "rating 3.31"
+  },
+  {
+   "name": "breakout:FTNT",
+   "made": "2026-12-31",
+   "until": "2027-01-30",
+   "why": "rating 3.12"
+  }
+ ]
 }

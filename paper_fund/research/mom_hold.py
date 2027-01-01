@@ -5,14 +5,14 @@ import sys, numpy as np, warnings; warnings.filterwarnings('ignore')
 Z = np.load(sys.argv[1]); D, T, O, C, DV = (Z[k] for k in ('dates', 'tickers', 'O', 'C', 'DV')); T = list(T); iS, iX = T.index('SPY'), T.index('XLK')
 n = len(D); rng = np.random.default_rng(7); cost = .001
 O = np.where((O > 0) & (np.abs(np.log(O / C)) < .5), O, np.nan)
-spy = C[:, iS]; H = [21, 63, 90, 126]; rows = []
+spy = C[:, iS]; raw = Z['SPYRAW']; H = [21, 63, 90, 126]; rows = []
 for i in range(260, n - 23, 5):
     w = C[i - 252:i + 1]; dv = DV[i - 62:i + 1].mean(0); dv[[iS, iX]] = np.nan
     bad = np.isnan(w).any(0) | np.isnan(dv); dv = np.where(bad, -1, dv); U = np.argsort(-dv)[:600]
     lr = np.diff(np.log(w[-64:, U]), axis=0); vol = lr.std(0); mom = C[i - 21, U] / C[i - 252, U] - 1
     jump = np.abs(np.diff(np.log(w[:, U]), axis=0)).max(0) < 1.4   # drop obvious data errors only (x4 in a day)
     U, mom, vol = U[jump], mom[jump], vol[jump]
-    top = U[np.argsort(-mom)[:5]]; hv = U[np.argsort(-vol)[:120]]; dd = spy[i] / np.nanmax(spy[i - 251:i + 1]) - 1
+    top = U[np.argsort(-mom)[:5]]; hv = U[np.argsort(-vol)[:120]]; dd = raw[i] / np.nanmax(raw[i - 251:i + 1]) - 1
     for h in H:
         if i + 1 + h >= n: continue
         f = O[i + 1 + h] / O[i + 1] - 1 - cost; b = lambda x: np.nanmean(f[x])

@@ -96,7 +96,8 @@
    ],
    "bench": "XLK",
    "hold": 90,
-   "p": 0.57
+   "p": 0.57,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 8,
@@ -216,7 +217,8 @@
    ],
    "bench": "SPY",
    "hold": 90,
-   "p": 0.55
+   "p": 0.55,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 18,
@@ -237,7 +239,8 @@
    ],
    "bench": "XLK",
    "hold": 90,
-   "p": 0.48
+   "p": 0.48,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 19,
@@ -357,7 +360,8 @@
    ],
    "bench": "SPY",
    "hold": 90,
-   "p": 0.55
+   "p": 0.55,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 29,
@@ -378,7 +382,8 @@
    ],
    "bench": "XLK",
    "hold": 90,
-   "p": 0.45
+   "p": 0.45,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 30,
@@ -426,7 +431,8 @@
    ],
    "bench": "SPY",
    "hold": 90,
-   "p": 0.55
+   "p": 0.55,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 34,
@@ -540,7 +546,8 @@
    ],
    "bench": "XLK",
    "hold": 5,
-   "p": 0.51
+   "p": 0.51,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 42,
@@ -561,7 +568,8 @@
    ],
    "bench": "XLK",
    "hold": 5,
-   "p": 0.47
+   "p": 0.47,
+   "void": "basket corrected before entry, journal J004"
   },
   {
    "id": 43,
@@ -579,6 +587,169 @@
     "SN",
     "TGT",
     "ROIV"
+   ],
+   "bench": "XLK",
+   "hold": 21,
+   "p": 0.52,
+   "void": "basket corrected before entry, journal J004"
+  },
+  {
+   "id": 44,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "TWST",
+    "TXG",
+    "SNDK",
+    "DELL",
+    "BE",
+    "AXTI",
+    "MU",
+    "OKTA",
+    "MPC"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.54
+  },
+  {
+   "id": 45,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "MPC"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 46,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "beats",
+   "tickers": [
+    "NTSK",
+    "U",
+    "NET",
+    "SHOP",
+    "S",
+    "FROG",
+    "ANET",
+    "ANF",
+    "TLN",
+    "PLTR"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.48
+  },
+  {
+   "id": 47,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "U"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 48,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "beats",
+   "tickers": [
+    "NVO",
+    "GSK",
+    "DT",
+    "VTR",
+    "CNC",
+    "PEG",
+    "MRSH",
+    "ACN",
+    "IBM",
+    "VICI"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.45
+  },
+  {
+   "id": 49,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "VICI"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 50,
+   "made": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "RPRX",
+    "MPC",
+    "TXG",
+    "TWST",
+    "PSX",
+    "VLO",
+    "SN",
+    "TGT",
+    "DINO"
+   ],
+   "bench": "XLK",
+   "hold": 5,
+   "p": 0.51
+  },
+  {
+   "id": 51,
+   "made": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "kind": "beats",
+   "tickers": [
+    "IONQ",
+    "LYV",
+    "RDDT",
+    "TRGP",
+    "OKE",
+    "V",
+    "DAL",
+    "CARR",
+    "PYPL",
+    "NCLH"
+   ],
+   "bench": "XLK",
+   "hold": 5,
+   "p": 0.47
+  },
+  {
+   "id": 52,
+   "made": "2026-12-31",
+   "sleeve": "monthly",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "RPRX",
+    "MPC",
+    "TXG",
+    "TWST",
+    "PSX",
+    "VLO",
+    "SN",
+    "TGT",
+    "DINO"
    ],
    "bench": "XLK",
    "hold": 21,

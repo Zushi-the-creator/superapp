@@ -20,8 +20,10 @@ def one(t):
     for k in (r'Earnings Date [A-Z][a-z]{2} \d+, \d{4}', r'Analysts? [A-Z][a-z ]{2,10}? ', r'Price Target [\d.,]+ \([^)]*\)', r'Market Cap [\d.]+[BMT]'):
         m = re.search(k, s); o.append('sa ' + (m.group(0) if m else k + ' ?'))
     n = g(f'https://news.google.com/rss/search?q={Q.get(t, t + '+stock')}+when:30d&hl=en-US&gl=US&ceid=US:en')
-    it = sorted(((pd(re.search('<pubDate>(.*?)</', i).group(1)), html.unescape(re.search('<title>(.*?)</', i).group(1))) for i in re.findall('<item>.*?</item>', n, re.S) if re.search('<title>(.*?)</', i) and re.search('<pubDate>', i)), reverse=True)
+    n += g(f'https://news.google.com/rss/search?q={Q.get(t, t + "+stock")}+(lawsuit+OR+probe+OR+recall+OR+halt+OR+pause+OR+guidance+OR+breach+OR+offering+OR+acquire+OR+downgrade+OR+investigation)+when:30d&hl=en-US&gl=US&ceid=US:en')   # busy names: 22 headlines cover only days
+    it = sorted({(pd(re.search('<pubDate>(.*?)</', i).group(1)), html.unescape(re.search('<title>(.*?)</', i).group(1))) for i in re.findall('<item>.*?</item>', n, re.S) if re.search('<title>(.*?)</', i) and re.search('<pubDate>', i)}, reverse=True)
     it = [x for x in it if not NOISE.search(x[1])]
-    o += [f'  {d:%m-%d} {h[:150]}' for d, h in it[:22]]
+    BAD = re.compile(r'lawsuit|sue[sd]?\b|probe|investigat|recall|halt|paus|guidance|breach|offering|acquir|takeover|merger|downgrade|fraud|misse[sd]|fail|plunge|tumbl|slide|cut[s]?\b|warn', re.I)
+    o += [f'  {d:%m-%d} {h[:150]}' for d, h in it[:12]] + ['  -- negative or deal words, 30 days --'] + [f'  {d:%m-%d} {h[:150]}' for d, h in it if BAD.search(h)][:25]
     return '\n'.join(o)
 with ThreadPoolExecutor(3) as ex: print('\n'.join(ex.map(one, sys.argv[1].split(','))))

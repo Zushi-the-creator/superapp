@@ -3,7 +3,8 @@ import sys, json, datetime as dt, numpy as np
 D = sys.argv[1]; HELD = [t for t in (sys.argv[2].split(',') if len(sys.argv) > 2 else []) if t]
 B = json.load(open(D + '/bars.json')); N = json.load(open(D + '/names.json'))
 SPY = B['SPY']; ASOF = SPY[-1][0]; cal = [r[0] for r in SPY]
-HOL = {'2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'}
+HOL = {'2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24',
+       '2028-01-17','2028-02-21','2028-04-14','2028-05-29','2028-06-19','2028-07-04','2028-09-04','2028-11-23','2028-12-25'}   # extend before September 2028
 
 def session_after(day, n):
     d = dt.date.fromisoformat(day)
@@ -11,6 +12,11 @@ def session_after(day, n):
         d += dt.timedelta(1)
         if str(d) in cal or (str(d) > cal[-1] and d.weekday() < 5 and str(d) not in HOL): n -= 1
     return str(d)
+
+def before_open():
+    """True while the next session after ASOF has not opened yet: orders and picks written later would be look-ahead."""
+    from zoneinfo import ZoneInfo
+    now = dt.datetime.now(ZoneInfo('America/New_York')); return (str(now.date()), now.hour, now.minute) < (session_after(ASOF, 1), 9, 30)
 
 def market():
     c = np.array([r[4] for r in SPY]); px, hi = c[-1], c[-252:].max(); s200 = c[-200:].mean(); vix = B['^VIX'][-1]
@@ -27,10 +33,10 @@ def feats():
     F = {}
     for t, r in B.items():
         if t in ('SPY', 'XLK', 'QQQ', '^VIX') or r[-1][0] != ASOF or len(r) < 64: continue
-        a = np.array([x[1:] for x in r], float); h, l, c, v = a[:, 1], a[:, 2], a[:, 3], a[:, 4]
+        a = np.array([x[1:] for x in r], float); h, l, c, v = a[:, 1], a[:, 2], a[:, 3], a[:, 4]; adj = a[:, 5]   # adj = dividend-adjusted close: momentum only
         tr = np.maximum(h[1:], c[:-1]) - np.minimum(l[1:], c[:-1])
         F[t] = dict(px=c[-1], dv=(c[-63:] * v[-63:]).mean() / 1e6, hi=c[-1] / c[-252:].max() if len(c) >= 252 else None, sma50=c[-1] / c[-50:].mean() - 1,
-                    atr=tr[-14:].mean() / c[-1] * 100, mom=c[-22] / c[-253] - 1 if len(c) >= 253 else None, m1=c[-1] / c[-22] - 1,
+                    atr=tr[-14:].mean() / c[-1] * 100, mom=adj[-22] / adj[-253] - 1 if len(c) >= 253 else None, m1=c[-1] / c[-22] - 1,
                     jump=np.abs(c[-252:][1:] / c[-252:][:-1] - 1).max())
     return F
 
