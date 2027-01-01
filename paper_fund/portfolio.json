@@ -1,6 +1,6 @@
 {
  "note": "Paper money only. trades is append-only: never edit or delete a row; fix a mistake with a new correcting row. orders fill at the first open after `signal`.",
- "rules_version": "1.1",
+ "rules_version": "1.2",
  "start_capital": {
   "core": 40000,
   "main": 40000,
@@ -8,13 +8,17 @@
   "switch": 100000,
   "breakout": 100000,
   "revision": 100000,
-  "random": 100000
+  "random": 100000,
+  "daily": 100000,
+  "weekly_mom": 100000,
+  "weekly_panic": 100000,
+  "monthly": 100000
  },
  "benchmark_start": null,
  "trades": [],
  "last_mark": {
   "asof": "2026-12-31",
-  "total": 500000.0,
+  "total": 900000.0,
   "sleeves": {
    "core": 40000.0,
    "main": 40000.0,
@@ -22,7 +26,11 @@
    "switch": 100000.0,
    "breakout": 100000.0,
    "revision": 100000.0,
-   "random": 100000.0
+   "random": 100000.0,
+   "daily": 100000.0,
+   "weekly_mom": 100000.0,
+   "weekly_panic": 100000.0,
+   "monthly": 100000.0
   }
  },
  "orders": [
@@ -358,6 +366,366 @@
    "budget": 100000.0,
    "hold": null,
    "reason": "XLK while no signal"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "AXTI",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "ASTS",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "MU",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "HUT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "HIMS",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "AAOI",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "NBIS",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "MTSI",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "CRDO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "daily",
+   "ticker": "RKLB",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 1,
+   "reason": "rev5 rank 10"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "MRNA",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "RPRX",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "MPC",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "TXG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "TWST",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "VLO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "PSX",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "SN",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "TGT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "ticker": "ROIV",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "mom252_over_vol rank 10"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "IONQ",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "LYV",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "RDDT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "TRGP",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "OKE",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "V",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "DAL",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "NLY",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "CARR",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "ticker": "PYPL",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 5,
+   "reason": "volspike_down rank 10"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "MRNA",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "RPRX",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "MPC",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "TXG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "TWST",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "VLO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "PSX",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "SN",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "TGT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "monthly",
+   "ticker": "ROIV",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 21,
+   "reason": "mom252_over_vol rank 10"
   }
  ],
  "books": {
@@ -377,6 +745,18 @@
   ],
   "random": [
    "random"
+  ],
+  "daily": [
+   "daily"
+  ],
+  "weekly_mom": [
+   "weekly_mom"
+  ],
+  "weekly_panic": [
+   "weekly_panic"
+  ],
+  "monthly": [
+   "monthly"
   ]
  }
 }

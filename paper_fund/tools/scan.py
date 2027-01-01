@@ -3,7 +3,7 @@ import sys, json, datetime as dt, numpy as np
 D = sys.argv[1]; HELD = [t for t in (sys.argv[2].split(',') if len(sys.argv) > 2 else []) if t]
 B = json.load(open(D + '/bars.json')); N = json.load(open(D + '/names.json'))
 SPY = B['SPY']; ASOF = SPY[-1][0]; cal = [r[0] for r in SPY]
-HOL = {'2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'}
+HOL = {'2026-09-07','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'}
 
 def session_after(day, n):
     d = dt.date.fromisoformat(day)

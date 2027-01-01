@@ -1,10 +1,11 @@
 """Turns the written rules into orders for the next open. Usage: plan.py DATADIR [--veto T1,book:T2] [--write]
 Run after fund.py. --veto = names the news/earnings check rejected (give the reason in journal.md). 'book:T' rejects T in that sleeve only. Without --write it only prints."""
 import sys, json, glob, csv, hashlib, datetime as dt
-import fund, scan
+import fund, scan, signals
 ROOT = fund.ROOT; arg = lambda k: sys.argv[sys.argv.index(k) + 1].split(',') if k in sys.argv else []
+FAST = dict(daily=('rev5', 1), weekly_mom=('mom252_over_vol', 5), weekly_panic=('volspike_down', 5), monthly=('mom252_over_vol', 21))   # mechanical: price >= 10, ATR < 15, no news or earnings veto
 # P(equal-weight basket beats XLK over the hold), set before entry. mix/switch: 0.67-0.69 in the survivor-biased test, shrunk toward 0.5.
-P_BEAT = dict(mix=.57, switch=.57, breakout=.48, revision=.50, random=.45); P_UP = .55
+P_BEAT = dict(mix=.57, switch=.57, breakout=.48, revision=.50, random=.45, daily=.46, weekly_mom=.51, weekly_panic=.47, monthly=.52); P_UP = .55
 
 def snapshots():
     L = sorted(glob.glob(f'{ROOT}/snapshots/*.csv')); return {f[-14:-4]: {r['ticker']: r for r in csv.DictReader(open(f))} for f in L}
@@ -28,7 +29,8 @@ def ranking(F, kind, veto, S, seed):
 
 def plan(P, F, mk, S, veto=()):
     nxt = scan.session_after(scan.ASOF, 1); bk = fund.book(P); O, notes = [], []; danger, stop = mk['state'].startswith('DANGER'), mk['state'].startswith('NO BUYS'); half = .5 if mk['state'].startswith('HALF') else 1
-    due = {(t['sleeve'], t['ticker']) for t in P['trades'] if t['side'] == 'BUY' and t.get('exit_due') and t['exit_due'] <= nxt}
+    last = {(t['sleeve'], t['ticker']): t.get('exit_due') for t in P['trades'] if t['side'] == 'BUY'}   # latest buy only: a name can return in a later cohort
+    due = {k for k, d in last.items() if d and d <= nxt} | {(o['sleeve'], o['ticker']) for o in P['orders'] if o['side'] == 'SELL'}
     held = lambda s: [t for t, q in bk[s]['pos'].items() if q and (s, t) not in due]
     val = P['last_mark']['sleeves']
     def buy(s, t, usd, hold, why): O.append(dict(signal=scan.ASOF, sleeve=s, ticker=t, side='BUY', budget=round(usd, 2), hold=hold, reason=why))
@@ -57,22 +59,29 @@ def plan(P, F, mk, S, veto=()):
             if 'XLK' in h: O.append(dict(signal=scan.ASOF, sleeve=s, ticker='XLK', side='SELL', reason='switch to stocks'))
             fill(s, L, 10, val[s] / 10, {'mom': 'rule B', 'random': 'random draw', 'rev': 'target revision'}[kind])
         elif 'XLK' not in h: buy(s, 'XLK', val[s], None, 'XLK while no signal')
+    sc = signals.scores(F)
+    for s, (rule, hold) in FAST.items():
+        if s not in bk or [t for t in held(s) if t != 'XLK'] or stop: continue
+        L = signals.top(sc, rule, 10, lambda t: F[t]['px'] >= 10 and F[t]['atr'] < 15)
+        for r, t in enumerate(L, 1): buy(s, t, val[s] / 10, hold, f'{rule} rank {r}')
+        if len(L) < 10: notes.append(f'{s}: only {len(L)} names')
     return O, notes
 
 def forecasts(P, O, start):
     out = []
     for s in P['start_capital']:
-        L = [o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['hold']]
-        if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=90, p=P_BEAT[fund.group(P, s)])); out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=P_UP) for t in L]
+        L = [o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['hold']]; hold = FAST[s][1] if s in FAST else 90
+        if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=hold, p=P_BEAT[fund.group(P, s)]))
+        if L and hold == 90: out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=P_UP) for t in L]
     return [dict(id=start + i, **f) for i, f in enumerate(out, 1)]
 
 if __name__ == '__main__':
     P = json.load(open(f'{ROOT}/portfolio.json')); FC = json.load(open(f'{ROOT}/forecasts.json')); mk = scan.market()
     if P['last_mark']['asof'] != scan.ASOF: sys.exit('run fund.py first')
-    if P['orders']: sys.exit(f"{len(P['orders'])} orders already pending")
-    O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); print(mk['state'])
+    busy = {o['sleeve'] for o in P['orders']}   # sleeves with pending orders are left alone
+    O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); O = [o for o in O if o['sleeve'] not in busy]; print(mk['state'])
     for o in O: print(f"{o['sleeve']:9} {o['side']:4} {o['ticker']:6} {o.get('budget', ''):>9} hold {o.get('hold')} | {o['reason']}")
     print('\n'.join(notes))
     if '--write' in sys.argv:
-        P['orders'] = O; FC['forecasts'] += forecasts(P, O, len(FC['forecasts']))
+        P['orders'] += O; FC['forecasts'] += forecasts(P, O, len(FC['forecasts']))
         json.dump(P, open(f'{ROOT}/portfolio.json', 'w'), indent=1, ensure_ascii=False); json.dump(FC, open(f'{ROOT}/forecasts.json', 'w'), indent=1, ensure_ascii=False); print('written', len(O), 'orders')

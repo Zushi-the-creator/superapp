@@ -499,6 +499,90 @@
    "bench": "SPY",
    "hold": 90,
    "p": 0.55
+  },
+  {
+   "id": 40,
+   "made": "2026-12-31",
+   "sleeve": "daily",
+   "kind": "beats",
+   "tickers": [
+    "AXTI",
+    "ASTS",
+    "MU",
+    "HUT",
+    "HIMS",
+    "AAOI",
+    "NBIS",
+    "MTSI",
+    "CRDO",
+    "RKLB"
+   ],
+   "bench": "XLK",
+   "hold": 1,
+   "p": 0.46
+  },
+  {
+   "id": 41,
+   "made": "2026-12-31",
+   "sleeve": "weekly_mom",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "RPRX",
+    "MPC",
+    "TXG",
+    "TWST",
+    "VLO",
+    "PSX",
+    "SN",
+    "TGT",
+    "ROIV"
+   ],
+   "bench": "XLK",
+   "hold": 5,
+   "p": 0.51
+  },
+  {
+   "id": 42,
+   "made": "2026-12-31",
+   "sleeve": "weekly_panic",
+   "kind": "beats",
+   "tickers": [
+    "IONQ",
+    "LYV",
+    "RDDT",
+    "TRGP",
+    "OKE",
+    "V",
+    "DAL",
+    "NLY",
+    "CARR",
+    "PYPL"
+   ],
+   "bench": "XLK",
+   "hold": 5,
+   "p": 0.47
+  },
+  {
+   "id": 43,
+   "made": "2026-12-31",
+   "sleeve": "monthly",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "RPRX",
+    "MPC",
+    "TXG",
+    "TWST",
+    "VLO",
+    "PSX",
+    "SN",
+    "TGT",
+    "ROIV"
+   ],
+   "bench": "XLK",
+   "hold": 21,
+   "p": 0.52
   }
  ]
 }

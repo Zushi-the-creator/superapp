@@ -109,7 +109,7 @@ def unchanged_history():
             a, b = json.loads(o.stdout)[key], json.load(open(f'{ROOT}/{f}'))[key]
             strip = lambda r: {k: v for k, v in r.items() if k not in ('result', 'brier')} if key == 'forecasts' else r
             if [strip(x) for x in a] != [strip(x) for x in b[:len(a)]] or any(x.get('result') is not None and x != y for x, y in zip(a, b)): bad.append(f'{f} history changed')
-    for f in ('journal.md', 'equity.csv'):
+    for f in ('journal.md', 'equity.csv', 'shadow_picks.csv'):
         o = g(f)
         if o.returncode == 0 and not open(f'{ROOT}/{f}', encoding='utf8').read().startswith(o.stdout.rstrip()): bad.append(f'{f} history changed')
     return bad
