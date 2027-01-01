@@ -93,11 +93,22 @@ if __name__ == '__main__':
     if '--write' in sys.argv and not scan.before_open(): sys.exit('STOP: the next session already opened, orders would be look-ahead')
     dead = stopped(); busy = {o['sleeve'] for o in P['orders'] if o['side'] == 'BUY'} | {s for b in dead for s in P['books'][b]}   # pending buys are left alone; stopped books buy nothing
     if dead: print('STOPPED at 50% drawdown:', dead)
+    redo = {}   # a veto on a name that is still a pending buy of a long book: rebuild that sleeve's orders
+    for v in arg('--veto'):
+        for o in P['orders']:
+            if o['side'] == 'BUY' and o['ticker'] == v.split(':')[-1] and (':' not in v or v.split(':')[0] == o['sleeve']) and o['sleeve'] not in FAST: redo[o['sleeve']] = [x for x in P['orders'] if x['sleeve'] == o['sleeve'] and x['side'] == 'BUY']
+    P['orders'] = [o for o in P['orders'] if not (o['sleeve'] in redo and o['side'] == 'BUY')]; busy -= set(redo) - {s for b in dead for s in P['books'][b]}
     O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); O = [o for o in O if o['sleeve'] not in busy]; print(mk['state'])
     for o in O: print(f"{o['sleeve']:9} {o['side']:4} {o['ticker']:6} {o.get('budget', ''):>9} hold {o.get('hold')} | {o['reason']}")
     print('\n'.join(notes))
     if '--write' in sys.argv:
         now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); [o.update(created=now) for o in O]; have = {(o['sleeve'], o['ticker'], o['side']) for o in P['orders']}; O = [o for o in O if (o['sleeve'], o['ticker'], o['side']) not in have]
         P['vetoes'] = [v for v in P.get('vetoes', []) if v['until'] >= scan.ASOF] + [dict(name=v, made=scan.ASOF, until=(dt.date.fromisoformat(scan.ASOF) + dt.timedelta(30)).isoformat()) for v in arg('--veto')]
-        P['orders'] += O; FC['forecasts'] += forecasts(P, O, len(FC['forecasts']))
+        P['orders'] += O; new = forecasts(P, O, 0)
+        for s, L in redo.items():
+            P.setdefault('cancelled', []).extend(o | dict(cancelled=now) for o in L if (o['ticker']) not in {x['ticker'] for x in O if x['sleeve'] == s}); keep = {x['ticker'] for x in O if x['sleeve'] == s}
+            for f in FC['forecasts']:
+                if f['sleeve'] == s and f['made'] == L[0]['signal'] and (f['kind'] == 'beats' or f['tickers'][0] not in keep): f['void'] = f.get('void') or f'basket changed by a veto before entry, {scan.ASOF}'
+            new = [f for f in new if f['sleeve'] != s or f['kind'] == 'beats' or f['tickers'][0] not in {o['ticker'] for o in L}]
+        FC['forecasts'] += [f | dict(id=len(FC['forecasts']) + i) for i, f in enumerate(new, 1)]
         json.dump(P, open(f'{ROOT}/portfolio.json', 'w'), indent=1, ensure_ascii=False); json.dump(FC, open(f'{ROOT}/forecasts.json', 'w'), indent=1, ensure_ascii=False); print('written', len(O), 'orders')

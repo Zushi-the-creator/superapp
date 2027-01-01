@@ -10,11 +10,15 @@ T = ['MU', 'DELL', 'XLK', 'SPY', '^VIX']; B = {t: list(B0[t]) for t in T}
 B['MU'] = [r for r in B['MU'] if r[0] != d2]                                         # halted on its exit day
 P = until(d2, mk([o('MU'), o('DELL')]))[0]; assert [t['ticker'] for t in P['trades'] if t['side'] == 'SELL'] == ['DELL'] and P['last_mark']['warnings']; P, _, err, _ = until(d3, P); assert not err and any(t['side'] == 'SELL' and t['ticker'] == 'MU' and t['date'] == d3 for t in P['trades'])
 B['MU'] = [r for r in B0['MU'] if r[0] != d1]                                        # no open on the entry day
-P = until(d1, mk([o('MU')]))[0]; assert P['orders'] and not P['trades']; P = until(d2, P)[0]; assert P['trades'][0]['date'] == d2 and P['trades'][0]['exit_due'] == d3
+P = until(d1, mk([o('MU', h=5)]))[0]; assert P['orders'] and not P['trades']; P = until(d2, P)[0]; assert P['trades'][0]['date'] == d2 and P['trades'][0]['exit_due'] == scan.session_after(d1, 5)   # leaves with its cohort
 B['MU'] = [r for r in B0['MU'] if r[0] <= d1]; P, _, err, _ = until(d3, mk([o('MU', h=None)])); assert not err and 'no price since' in ' '.join(P['last_mark']['warnings'])   # delisted
 B['MU'] = B0['MU']; late = lambda day: (lambda t: ([(d2, 1.)], []) if t == 'DELL' and scan.ASOF >= day else ([], []))                       # dividend posted one day late
 P = until(d2, mk([o('DELL', h=None)]), late(d3))[0]; assert not [t for t in P['trades'] if t['side'] == 'DIV']; P = until(d3, P, late(d3))[0]; x = [t for t in P['trades'] if t['side'] == 'DIV']; assert len(x) == 1 and x[0]['ex'] == d2; assert len([t for t in until(cal[i0 + 5], P, late(d3))[0]['trades'] if t['side'] == 'DIV']) == 1
 def boom(t): raise OSError
+B['MU'] = [[r[0], *[x / 4 for x in r[1:5]], *r[5:]] if r[0] >= d2 else r for r in B0['MU']]                                        # 4:1 split on the exit day, event feed down, posted a day later
+P = until(d2, mk([o('MU')]), boom)[0]; assert not [t for t in P['trades'] if t['side'] == 'SELL']
+B['MU'] = [[r[0], *[x / 4 for x in r[1:5]], *r[5:]] for r in B0['MU']]; P, _, err, _ = until(d3, P, lambda t: ([], [(d2, 4.)])); v = P['last_mark']['total']; assert not err and [t['side'] for t in P['trades']] == ['BUY', 'SPLIT', 'SELL'] and abs(v / 100000 - 1) < .05, v
+B['MU'] = B0['MU']; F = dict(forecasts=[dict(made=sig, sleeve='a', kind='beats', tickers=['DELL', 'NOPE'], bench='XLK', p=.5)]); fund.score(F, until(d3, mk([o('DELL'), o('NOPE')]))[0]); assert F['forecasts'][0]['result'] in (0, 1)   # cancelled name does not hide the forecast
 assert not until(d2, mk([o('DELL', h=None)]), boom)[2]                                # Yahoo events down: warning, not a crash
 P = until(d1, mk([o('NOPE', 'SELL'), o('DELL')]))[0]; assert not P['orders']          # SELL of a name not held is dropped
 x = [t['qty'] * t['price'] for t in until(d1, mk([o(t, b=60000) for t in ('MU', 'DELL')]))[0]['trades']]; assert abs(x[0] - x[1]) < 1000 and sum(x) < 100000   # short of cash: both shrink

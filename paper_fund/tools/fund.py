@@ -46,17 +46,26 @@ def tax_owed(bk, L, before='9999'):
         net = sum(bk[s]['year'].get(y, 0) for s in L) + carry; tot += TAX * max(net, 0); carry = min(net, 0)
     return round(max(0, tot - sum(bk[s]['tax'] for s in L)), 2)
 
+def held_since(P, s, t):
+    """Date of the buy that opened the current position."""
+    q, d = 0, '9999'
+    for x in P['trades']:
+        if x['sleeve'] == s and x['ticker'] == t and x['side'] in ('BUY', 'SELL', 'SPLIT'):
+            if x['side'] == 'BUY' and q < 1e-6: d = x['date']
+            q += x['qty'] * (-1 if x['side'] == 'SELL' else 1)
+    return d
+
 def held_before(P, s, t, day):
     return sum(x['qty'] * (-1 if x['side'] == 'SELL' else 1) for x in P['trades'] if x['sleeve'] == s and x['ticker'] == t and x['side'] in ('BUY', 'SELL', 'SPLIT') and x['date'] < day)
 
 def group(P, s): return next((b for b, L in P.get('books', {}).items() if s in L), 'all')
 
 def run(P, ev=events):
-    P = copy.deepcopy(P); log, err, warn = [], [], []; raw = ev
+    P = copy.deepcopy(P); log, err, warn, down = [], [], [], set(); raw = ev
     @functools.lru_cache(None)
     def ev(t):
         try: return raw(t)
-        except Exception as e: warn.append(f'no dividend/split data for {t} ({type(e).__name__}); missed events are booked on a later run'); return [], []
+        except Exception as e: down.add(t); warn.append(f'no dividend/split data for {t} ({type(e).__name__}); missed events are booked on a later run'); return [], []
     def add(**k):
         if k['side'] in ('BUY', 'SELL'): k['fee'] = 0 if sum(t['side'] in ('BUY', 'SELL') and t['date'][:7] == k['date'][:7] and group(P, t['sleeve']) == group(P, k['sleeve']) for t in P['trades']) < FREE else 1
         P['trades'].append(dict(id=len(P['trades']) + 1, **k)); log.append(f"{k['side']} {k['ticker']} {k['qty']} @ {k['price']} ({k['sleeve']}, {k['date']})")
@@ -67,7 +76,7 @@ def run(P, ev=events):
             div, spl = ev(t); done = {(x['side'], x['ex']) for x in P['trades'] if x['sleeve'] == s and x['ticker'] == t and x.get('ex')}   # late-posted events are still booked, once
             for d, r in sorted(spl):
                 q = bk[s]['pos'][t]
-                if d <= day and ('SPLIT', d) not in done and q and held_before(P, s, t, d): add(date=day, ex=d, sleeve=s, ticker=t, side='SPLIT', qty=round(q * (r - 1), 6), price=0, source='Yahoo')
+                if d <= day and ('SPLIT', d) not in done and q and held_since(P, s, t) < d: add(date=day, ex=d, sleeve=s, ticker=t, side='SPLIT', qty=round(q * (r - 1), 6), price=0, source='Yahoo')
             for d, a in sorted(div):
                 q = held_before(P, s, t, d) if d < day else book(P)[s]['pos'][t]
                 if d <= day and ('DIV', d) not in done and q > 0: add(date=day, ex=d, sleeve=s, ticker=t, side='DIV', qty=q, price=round(a * after(ev, t, d), 6), source='Yahoo ex-date')
@@ -83,6 +92,9 @@ def run(P, ev=events):
                 if q and (o or due.get((s, t), '9') <= day):
                     r = bar(t, day)
                     if not r: warn.append(f'no price to SELL {t} on {day}: retried at the next open'); continue
+                    i = cal.index(day); pc = next((x[4] for x in reversed(B[t]) if x[0] < day), r[1]); first = (o and o['signal'] == cal[i - 1]) or due.get((s, t)) == day
+                    if not 1 / 1.35 < r[1] / pc < 1.35 and (t in down or first) and not any(x['side'] == 'SPLIT' and x['date'] == day and x['ticker'] == t and x['sleeve'] == s for x in P['trades']):
+                        warn.append(f'{t} ({s}) opened {r[1] / pc * 100 - 100:+.0f}% on {day} and no split is recorded: possible unposted split, exit waits for the next session. Check a second source'); continue
                     add(date=day, sleeve=s, ticker=t, side='SELL', qty=q, price=round(r[1] * after(ev, t, day) * (1 - SLIP), 4), source='Yahoo open', reason=o['reason'] if o else 'timer')
                     if o: P['orders'].remove(o)
         bk = book(P)   # 3. tax of finished years, as soon as a sleeve has the cash
@@ -94,12 +106,12 @@ def run(P, ev=events):
         for o in todo:
             r = bar(o['ticker'], day)
             if not r:
-                late = sum(o['signal'] < d <= day for d in cal) >= 3; warn.append(f"no price to BUY {o['ticker']} ({o['sleeve']}) on {day}: " + ('cancelled after 3 sessions' if late else 'retried at the next open'))
+                late = sum(o['signal'] < d <= day for d in cal) >= 3 or o.get('hold') == 1; warn.append(f"no price to BUY {o['ticker']} ({o['sleeve']}) on {day}: " + ('cancelled' if late else 'retried at the next open'))
                 if late: P['orders'].remove(o)
                 continue
             px = round(r[1] * after(ev, o['ticker'], day) * (1 + SLIP), 4); q = int(min(o['budget'] * min(1, max(0, bk[o['sleeve']]['cash'] - 15) / want[o['sleeve']]), book(P)[o['sleeve']]['cash'] - 1) // px); P['orders'].remove(o)
             if q < 1: warn.append(f'cannot afford one share of {o["ticker"]} ({o["sleeve"]}), order dropped'); continue
-            add(date=day, sleeve=o['sleeve'], ticker=o['ticker'], side='BUY', qty=q, price=px, source='Yahoo open', signal=o['signal'], reason=o['reason'], exp=o.get('exp'), exit_due=scan.session_after(day, o['hold']) if o.get('hold') else None)
+            add(date=day, sleeve=o['sleeve'], ticker=o['ticker'], side='BUY', qty=q, price=px, source='Yahoo open', signal=o['signal'], reason=o['reason'], exp=o.get('exp'), exit_due=scan.session_after(scan.session_after(o['signal'], 1), o['hold']) if o.get('hold') else None)
             if not P['benchmark_start']: P['benchmark_start'] = dict(date=day, SPY=bar('SPY', day)[1], XLK=bar('XLK', day)[1])
     bk = book(P); val = {}
     for s, b in bk.items():
@@ -134,6 +146,9 @@ def unchanged_history():
             a, b = json.loads(o.stdout)[key], json.load(open(f'{ROOT}/{f}'))[key]
             strip = lambda r: {k: v for k, v in r.items() if k not in ('result', 'brier', 'void')} if key == 'forecasts' else r
             if [strip(x) for x in a] != [strip(x) for x in b[:len(a)]] or any(x.get('result') is not None and x != y for x, y in zip(a, b)): bad.append(f'{f} history changed')
+            if key == 'forecasts':
+                T = json.load(open(f'{ROOT}/portfolio.json'))['trades']
+                bad += [f"forecast {y['id']} voided after its first fill" for x, y in zip(a, b) if y.get('void') and not x.get('void') and any(t['side'] == 'BUY' and t['sleeve'] == y['sleeve'] and t.get('signal') == y['made'] for t in T)]
     for f in ('journal.md', 'equity.csv', 'shadow_picks.csv'):
         o = g(f)
         if o.returncode == 0 and not open(f'{ROOT}/{f}', encoding='utf8').read().startswith(o.stdout.rstrip()): bad.append(f'{f} history changed')
@@ -143,15 +158,15 @@ def score(F, P):
     """Forecast: {id,made,kind up|beats,ticker|basket,bench,hold,p}. Starts at the BUY fill, due at the exit open."""
     for f in F['forecasts']:
         if f.get('result') is not None or f.get('void'): continue
-        r = []
-        for t in f['tickers']:
+        r = []; live = [t for t in f['tickers'] if any(x['side'] == 'BUY' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x.get('signal') == f['made'] for x in P['trades']) or any(x['ticker'] == t and x['sleeve'] == f['sleeve'] and x['signal'] == f['made'] for x in P['orders'])]   # names never filled are left out
+        for t in live or ['-']:
             b = next((x for x in P['trades'] if x['side'] == 'BUY' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x.get('signal') == f['made']), None)
             s = b and next((x for x in P['trades'] if x['side'] == 'SELL' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x['date'] > b['date']), None)
             if not s: break
             r.append((s['qty'] * s['price'] / (b['qty'] * b['price']) - 1) - ((bar(f['bench'], s['date'])[1] / bar(f['bench'], b['date'])[1] - 1) if f['kind'] == 'beats' else 0))
         else: f['result'] = int(sum(r) / len(r) > 0); f['brier'] = round((f['p'] - f['result']) ** 2, 4)
     done = [f for f in F['forecasts'] if f.get('result') is not None]
-    return f"forecasts {len(F['forecasts'])}, scored {len(done)}" + (f", Brier {sum(f['brier'] for f in done)/len(done):.3f} (coin flip 0.250)" if done else '')
+    return f"forecasts {len(F['forecasts'])}, void {sum('void' in f for f in F['forecasts'])}, scored {len(done)}" + (f", Brier {sum(f['brier'] for f in done)/len(done):.3f} (coin flip 0.250)" if done else '')
 
 if __name__ == '__main__':
     now = dt.datetime.now(ZoneInfo('America/New_York'))
