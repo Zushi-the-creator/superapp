@@ -3,10 +3,12 @@
 2. Yahoo spark -> last-session price x volume for all of them -> keep the 1,900 largest
 3. Yahoo chart -> 2 years of daily bars for those (split-adjusted, NOT dividend-adjusted)
 scan.py then ranks the real top 600 by 63-day average dollar volume."""
-import sys, json, re, time, random, datetime as dt
+import sys, os, json, re, time, random, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 import requests
 OUT = sys.argv[1]; KEEP = 1900; EXTRA = ['SPY', 'XLK', 'QQQ', '^VIX']
+_P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'portfolio.json')))
+OURS = {t['ticker'] for t in _P['trades']} | {o['ticker'] for o in _P['orders']}   # holdings are fetched even if illiquid
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
 Y = 'https://query1.finance.yahoo.com'
 DROP = re.compile(r'warrant|right|unit|preferred|preference|notes? |debenture|depositary shares? (each )?representing .*(prefer|series)|%|fund|trust certificates|acquisition', re.I)
@@ -52,7 +54,7 @@ with ThreadPoolExecutor(8) as ex:
     for o in ex.map(spark, [syms[i:i + 20] for i in range(0, len(syms), 20)]): dv.update(o)
 top = sorted(dv, key=lambda t: -dv[t])[:KEEP]
 print(f'listed {len(syms)}, priced {len(dv)}, kept {len(top)}, cutoff ${dv[top[-1]]/1e6:.0f}M, {time.time()-t0:.0f}s, fails {fails}', flush=True)
-with ThreadPoolExecutor(10) as ex: b = dict(ex.map(bars, top + EXTRA))
+with ThreadPoolExecutor(10) as ex: b = dict(ex.map(bars, list(dict.fromkeys(top + EXTRA + sorted(OURS)))))
 miss = [t for t, v in b.items() if not v]
 json.dump({t: v for t, v in b.items() if v}, open(OUT + '/bars.json', 'w'))
 json.dump({t: names[t] for t in top}, open(OUT + '/names.json', 'w'))

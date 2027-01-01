@@ -7,6 +7,7 @@ def g(u):
     try:
         r = requests.get(u, headers=UA, timeout=15); return r.text if r.ok else f'HTTP{r.status_code}'
     except requests.RequestException as e: return type(e).__name__
+# finviz Recom: 1 = buy .. 5 = sell; our scale is 6 minus that
 txt = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style).*?</\1>', '', h, flags=re.S))))
 Q = dict(a.split('=') for a in sys.argv[2:])   # optional better news query, e.g. TXG=10x+Genomics
 NOISE = re.compile(r'\b(call|put)\b.*(stock|price)|stock price, news|interactive stock chart|stock forecasts?', re.I)
@@ -19,7 +20,7 @@ def one(t):
     for k in (r'Earnings Date [A-Z][a-z]{2} \d+, \d{4}', r'Analysts? [A-Z][a-z ]{2,10}? ', r'Price Target [\d.,]+ \([^)]*\)', r'Market Cap [\d.]+[BMT]'):
         m = re.search(k, s); o.append('sa ' + (m.group(0) if m else k + ' ?'))
     n = g(f'https://news.google.com/rss/search?q={Q.get(t, t + '+stock')}+when:30d&hl=en-US&gl=US&ceid=US:en')
-    it = sorted(((pd(re.search('<pubDate>(.*?)</', i).group(1)), html.unescape(re.search('<title>(.*?)</', i).group(1))) for i in re.findall('<item>.*?</item>', n, re.S)), reverse=True)
+    it = sorted(((pd(re.search('<pubDate>(.*?)</', i).group(1)), html.unescape(re.search('<title>(.*?)</', i).group(1))) for i in re.findall('<item>.*?</item>', n, re.S) if re.search('<title>(.*?)</', i) and re.search('<pubDate>', i)), reverse=True)
     it = [x for x in it if not NOISE.search(x[1])]
     o += [f'  {d:%m-%d} {h[:150]}' for d, h in it[:22]]
     return '\n'.join(o)

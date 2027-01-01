@@ -1,0 +1,504 @@
+{
+ "note": "Append-only. p = probability written before the entry. Scored at exit (Brier; a coin flip scores 0.25).",
+ "forecasts": [
+  {
+   "id": 1,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "TWST",
+    "TXG",
+    "SNDK",
+    "DELL"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.57
+  },
+  {
+   "id": 2,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "up",
+   "tickers": [
+    "MRNA"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 3,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "up",
+   "tickers": [
+    "TWST"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 4,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "up",
+   "tickers": [
+    "TXG"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 5,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "up",
+   "tickers": [
+    "SNDK"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 6,
+   "made": "2026-12-31",
+   "sleeve": "main",
+   "kind": "up",
+   "tickers": [
+    "DELL"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 7,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "beats",
+   "tickers": [
+    "MRNA",
+    "TWST",
+    "TXG",
+    "SNDK",
+    "DELL",
+    "BE",
+    "AXTI",
+    "MU",
+    "OKTA",
+    "GKOS"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.57
+  },
+  {
+   "id": 8,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "MRNA"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 9,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "TWST"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 10,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "TXG"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 11,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "SNDK"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 12,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "DELL"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 13,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "BE"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 14,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "AXTI"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 15,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "MU"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 16,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "OKTA"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 17,
+   "made": "2026-12-31",
+   "sleeve": "switch",
+   "kind": "up",
+   "tickers": [
+    "GKOS"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 18,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "beats",
+   "tickers": [
+    "NTSK",
+    "NET",
+    "SHOP",
+    "S",
+    "FROG",
+    "ANET",
+    "ANF",
+    "TLN",
+    "PLTR",
+    "CSCO"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.48
+  },
+  {
+   "id": 19,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "NTSK"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 20,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "NET"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 21,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "SHOP"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 22,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "S"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 23,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "FROG"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 24,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "ANET"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 25,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "ANF"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 26,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "TLN"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 27,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "PLTR"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 28,
+   "made": "2026-12-31",
+   "sleeve": "breakout",
+   "kind": "up",
+   "tickers": [
+    "CSCO"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 29,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "beats",
+   "tickers": [
+    "NVO",
+    "GSK",
+    "DT",
+    "INCY",
+    "VTR",
+    "CNC",
+    "PEG",
+    "MRSH",
+    "ACN",
+    "IBM"
+   ],
+   "bench": "XLK",
+   "hold": 90,
+   "p": 0.45
+  },
+  {
+   "id": 30,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "NVO"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 31,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "GSK"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 32,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "DT"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 33,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "INCY"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 34,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "VTR"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 35,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "CNC"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 36,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "PEG"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 37,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "MRSH"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 38,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "ACN"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  },
+  {
+   "id": 39,
+   "made": "2026-12-31",
+   "sleeve": "random",
+   "kind": "up",
+   "tickers": [
+    "IBM"
+   ],
+   "bench": "SPY",
+   "hold": 90,
+   "p": 0.55
+  }
+ ]
+}

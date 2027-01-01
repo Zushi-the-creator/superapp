@@ -1,0 +1,78 @@
+"""Turns the written rules into orders for the next open. Usage: plan.py DATADIR [--veto T1,book:T2] [--write]
+Run after fund.py. --veto = names the news/earnings check rejected (give the reason in journal.md). 'book:T' rejects T in that sleeve only. Without --write it only prints."""
+import sys, json, glob, csv, hashlib, datetime as dt
+import fund, scan
+ROOT = fund.ROOT; arg = lambda k: sys.argv[sys.argv.index(k) + 1].split(',') if k in sys.argv else []
+# P(equal-weight basket beats XLK over the hold), set before entry. mix/switch: 0.67-0.69 in the survivor-biased test, shrunk toward 0.5.
+P_BEAT = dict(mix=.57, switch=.57, breakout=.48, revision=.50, random=.45); P_UP = .55
+
+def snapshots():
+    L = sorted(glob.glob(f'{ROOT}/snapshots/*.csv')); return {f[-14:-4]: {r['ticker']: r for r in csv.DictReader(open(f))} for f in L}
+
+def ranking(F, kind, veto, S, seed):
+    U = sorted(F, key=lambda t: -F[t]['dv'])[:600]; ok = [t for t in U if t not in veto and F[t]['px'] >= 10 and F[t]['atr'] < 15]
+    if kind == 'mom': return sorted([t for t in ok if F[t]['mom'] is not None and F[t]['px'] >= 15], key=lambda t: -F[t]['mom'])
+    if kind == 'random': return sorted(ok, key=lambda t: hashlib.sha256(f'{seed}:{t}'.encode()).hexdigest())   # order does not depend on vetoes
+    last = S[max(S)] if S else {}
+    if kind == 'brk':
+        rate = lambda t: 6 - float(last[t]['recom']) if last.get(t, {}).get('recom') else None      # Finviz 1=buy..5=sell -> ours 5=buy
+        return sorted([t for t in ok if F[t]['hi'] and F[t]['hi'] >= .95 and F[t]['sma50'] > 0 and (rate(t) is None or rate(t) >= 3.5)], key=lambda t: -F[t]['atr'])
+    old = [d for d in S if 26 <= (dt.date.fromisoformat(max(S)) - dt.date.fromisoformat(d)).days <= 45] if S else []
+    if kind == 'rev' and old:
+        o = S[min(old)]; ch = {}
+        for t in ok:
+            a, b = o.get(t, {}).get('target'), last.get(t, {}).get('target')
+            if a and b and float(a) > 0 and .5 < float(b) / float(a) < 2: ch[t] = float(b) / float(a) - 1     # outside = split or data error
+        return sorted([t for t in ch if ch[t] > 0], key=lambda t: -ch[t])
+    return []
+
+def plan(P, F, mk, S, veto=()):
+    nxt = scan.session_after(scan.ASOF, 1); bk = fund.book(P); O, notes = [], []; danger, stop = mk['state'].startswith('DANGER'), mk['state'].startswith('NO BUYS'); half = .5 if mk['state'].startswith('HALF') else 1
+    due = {(t['sleeve'], t['ticker']) for t in P['trades'] if t['side'] == 'BUY' and t.get('exit_due') and t['exit_due'] <= nxt}
+    held = lambda s: [t for t, q in bk[s]['pos'].items() if q and (s, t) not in due]
+    val = P['last_mark']['sleeves']
+    def buy(s, t, usd, hold, why): O.append(dict(signal=scan.ASOF, sleeve=s, ticker=t, side='BUY', budget=round(usd, 2), hold=hold, reason=why))
+    def fill(s, L, n, usd, why, corr=False):
+        have = held(s); k = 0
+        for r, t in enumerate(L, 1):
+            if k >= n: break
+            if t in have: continue
+            if corr and any(scan.corr(t, h) >= .7 for h in have): notes.append(f'{s}: {t} skipped, correlation >= 0.7'); continue
+            buy(s, t, usd, 90, f'{why} rank {r}')
+            if corr and not (S and S[max(S)].get(t, {}).get('recom')): notes.append(f'{s}: {t} has no rating in the snapshot, check >= 3.5 by hand')
+            have.append(t); k += 1
+        if k < n: notes.append(f'{s}: only {k} of {n} slots filled')
+    R = lambda k, s='': ranking(F, k, {v.split(':')[-1] for v in veto if ':' not in v or v.split(':')[0] == s}, S, scan.ASOF)
+    if not held('core') and bk['core']['cash'] > 1000: buy('core', 'XLK', 40000, None, 'core')
+    if not stop:
+        n = 5 - len(held('main'))
+        if n > 0: fill('main', R('mom', 'main') if danger else R('brk', 'main'), n, val['main'] / 5 * (1 if danger else half), 'rule B' if danger else 'rule A', corr=not danger)
+        n = 10 - len(held('breakout'))
+        if n > 0: fill('breakout', R('brk', 'breakout'), n, val['breakout'] / 10, 'rule A', corr=True)
+    for s, kind, go in (('switch', 'mom', danger), ('random', 'random', danger), ('revision', 'rev', True)):
+        h = held(s)
+        if [t for t in h if t != 'XLK']: continue                       # cohort still running
+        L = R(kind, s) if go and not stop else []
+        if len(L) >= 10:
+            if 'XLK' in h: O.append(dict(signal=scan.ASOF, sleeve=s, ticker='XLK', side='SELL', reason='switch to stocks'))
+            fill(s, L, 10, val[s] / 10, {'mom': 'rule B', 'random': 'random draw', 'rev': 'target revision'}[kind])
+        elif 'XLK' not in h: buy(s, 'XLK', val[s], None, 'XLK while no signal')
+    return O, notes
+
+def forecasts(P, O, start):
+    out = []
+    for s in P['start_capital']:
+        L = [o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['hold']]
+        if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=90, p=P_BEAT[fund.group(P, s)])); out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=P_UP) for t in L]
+    return [dict(id=start + i, **f) for i, f in enumerate(out, 1)]
+
+if __name__ == '__main__':
+    P = json.load(open(f'{ROOT}/portfolio.json')); FC = json.load(open(f'{ROOT}/forecasts.json')); mk = scan.market()
+    if P['last_mark']['asof'] != scan.ASOF: sys.exit('run fund.py first')
+    if P['orders']: sys.exit(f"{len(P['orders'])} orders already pending")
+    O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); print(mk['state'])
+    for o in O: print(f"{o['sleeve']:9} {o['side']:4} {o['ticker']:6} {o.get('budget', ''):>9} hold {o.get('hold')} | {o['reason']}")
+    print('\n'.join(notes))
+    if '--write' in sys.argv:
+        P['orders'] = O; FC['forecasts'] += forecasts(P, O, len(FC['forecasts']))
+        json.dump(P, open(f'{ROOT}/portfolio.json', 'w'), indent=1, ensure_ascii=False); json.dump(FC, open(f'{ROOT}/forecasts.json', 'w'), indent=1, ensure_ascii=False); print('written', len(O), 'orders')

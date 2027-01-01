@@ -1,8 +1,382 @@
 {
-  "note": "Paper money only. trades is append-only: never edit or delete a row; fix a mistake with a new correcting row.",
-  "rules_version": "1.0",
-  "start_capital": {"core": 40000, "main": 40000, "lab": 20000},
-  "benchmark_start": null,
-  "trades": [],
-  "last_mark": {"asof": "2026-12-31", "total": 100000.0, "core": 40000.0, "main": 40000.0, "lab": 20000.0}
+ "note": "Paper money only. trades is append-only: never edit or delete a row; fix a mistake with a new correcting row. orders fill at the first open after `signal`.",
+ "rules_version": "1.1",
+ "start_capital": {
+  "core": 40000,
+  "main": 40000,
+  "lab": 20000,
+  "switch": 100000,
+  "breakout": 100000,
+  "revision": 100000,
+  "random": 100000
+ },
+ "benchmark_start": null,
+ "trades": [],
+ "last_mark": {
+  "asof": "2026-12-31",
+  "total": 500000.0,
+  "sleeves": {
+   "core": 40000.0,
+   "main": 40000.0,
+   "lab": 20000.0,
+   "switch": 100000.0,
+   "breakout": 100000.0,
+   "revision": 100000.0,
+   "random": 100000.0
+  }
+ },
+ "orders": [
+  {
+   "signal": "2026-12-31",
+   "sleeve": "core",
+   "ticker": "XLK",
+   "side": "BUY",
+   "budget": 40000,
+   "hold": null,
+   "reason": "core"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "main",
+   "ticker": "MRNA",
+   "side": "BUY",
+   "budget": 8000.0,
+   "hold": 90,
+   "reason": "rule B rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "main",
+   "ticker": "TWST",
+   "side": "BUY",
+   "budget": 8000.0,
+   "hold": 90,
+   "reason": "rule B rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "main",
+   "ticker": "TXG",
+   "side": "BUY",
+   "budget": 8000.0,
+   "hold": 90,
+   "reason": "rule B rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "main",
+   "ticker": "SNDK",
+   "side": "BUY",
+   "budget": 8000.0,
+   "hold": 90,
+   "reason": "rule B rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "main",
+   "ticker": "DELL",
+   "side": "BUY",
+   "budget": 8000.0,
+   "hold": 90,
+   "reason": "rule B rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "NTSK",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "NET",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "SHOP",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "S",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "FROG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "ANET",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 11"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "ANF",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 12"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "TLN",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 13"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "PLTR",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 14"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "breakout",
+   "ticker": "CSCO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule A rank 15"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "MRNA",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "TWST",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "TXG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "SNDK",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "DELL",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "BE",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "AXTI",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "MU",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "OKTA",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "switch",
+   "ticker": "GKOS",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "rule B rank 10"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "NVO",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 1"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "GSK",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 2"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "DT",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 3"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "INCY",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 4"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "VTR",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 5"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "CNC",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 6"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "PEG",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 7"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "MRSH",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 8"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "ACN",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 9"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "random",
+   "ticker": "IBM",
+   "side": "BUY",
+   "budget": 10000.0,
+   "hold": 90,
+   "reason": "random draw rank 10"
+  },
+  {
+   "signal": "2026-12-31",
+   "sleeve": "revision",
+   "ticker": "XLK",
+   "side": "BUY",
+   "budget": 100000.0,
+   "hold": null,
+   "reason": "XLK while no signal"
+  }
+ ],
+ "books": {
+  "mix": [
+   "core",
+   "main",
+   "lab"
+  ],
+  "switch": [
+   "switch"
+  ],
+  "breakout": [
+   "breakout"
+  ],
+  "revision": [
+   "revision"
+  ],
+  "random": [
+   "random"
+  ]
+ }
 }

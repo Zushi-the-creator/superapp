@@ -17,9 +17,9 @@ def market():
     dd, gap = px / hi - 1, px / s200 - 1
     if vix[4] > 40: m = 'NO BUYS (VIX>40)'
     elif -.15 < dd <= -.07: m = 'DANGER -> rule B (momentum)'
-    elif -.20 <= dd <= -.15: m = 'HALF SIZE (-15..-20%), rule A'
+    elif dd <= -.15: m = 'HALF SIZE (drawdown 15% or more), rule A'
     elif -.02 <= gap < 0: m = 'HALF SIZE (<=2% under SMA200), rule A'
-    else: m = 'FULL SIZE, rule A' + (' *** RULE GAP: deep drawdown or >2% under SMA200 ***' if dd < -.20 or gap < -.02 else '')
+    else: m = 'FULL SIZE, rule A'
     return dict(asof=ASOF, spy=round(px, 2), high252_close=round(hi, 2), high_date=cal[-252:][int(c[-252:].argmax())], dd_pct=round(dd * 100, 2), danger_exit_line=round(hi * .93, 2),
                 sma200=round(s200, 2), vs_sma200_pct=round(gap * 100, 2), vix=vix[4], vix_date=vix[0], state=m)
 
