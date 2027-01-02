@@ -2,10 +2,10 @@
  "next": "Sat 2 Jan, 17:23 Israel",
  "agents": {
   "manager": {
-   "state": "rest",
-   "at": "2027-01-02T14:44:54+00:00",
-   "task": "Putting the review dates in place",
-   "since": "2027-01-02T14:44:54+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:52:39+00:00",
+   "task": "Deciding on the second price source",
+   "since": "2027-01-02T14:52:39+00:00",
    "found": "Nightly skill score and fixed review dates are in place",
    "hist": [
     {
@@ -130,10 +130,19 @@
    "done": "2027-01-02T14:44:54+00:00"
   },
   "researcher": {
-   "state": "work",
-   "at": "2027-01-02T14:49:52+00:00",
-   "found": "Delaying tax adds about 0.06% a year in the one book that could use it",
+   "state": "rest",
+   "at": "2027-01-02T14:52:39+00:00",
+   "found": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
    "hist": [
+    {
+     "at": "2027-01-02T14:52:38+00:00",
+     "task": "How much must each strategy earn above XLK to win?",
+     "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
+     "secs": 291,
+     "job": "W025",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:49:51+00:00",
      "task": "How much can we keep by delaying tax?",
@@ -141,7 +150,7 @@
      "secs": 157,
      "job": "W021",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T14:46:00+00:00",
@@ -192,23 +201,23 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "How much must each strategy earn above XLK to win after tax and costs?"
+     "text": "Look for the next improvement in its field"
     }
    ],
-   "avg": 1811,
-   "tasks": 5,
-   "first": 5,
+   "avg": 1594,
+   "tasks": 7,
+   "first": 7,
    "waiting": [],
-   "since": "2027-01-02T14:49:52+00:00",
+   "since": "2027-01-02T14:52:39+00:00",
    "task": "How much must each strategy earn above XLK to win?",
-   "done": "2027-01-02T14:49:51+00:00"
+   "done": "2027-01-02T14:52:39+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T14:48:07+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:52:39+00:00",
    "found": "Confirmed: no significant edge over the market",
-   "since": "2027-01-02T14:48:07+00:00",
-   "task": "Do companies that buy back shares do better?",
+   "since": "2027-01-02T14:52:39+00:00",
+   "task": "Checking three results",
    "done": "2027-01-02T14:48:07+00:00",
    "hist": [
     {
@@ -287,20 +296,17 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: How much can we keep by delaying tax?"
+     "text": "Test code changed since its last check"
     }
    ],
    "avg": 1382,
    "tasks": 6,
    "first": 6,
-   "waiting": [
-    "How much can we keep by delaying tax?",
-    "Does the volatility limit on momentum help?"
-   ]
+   "waiting": []
   },
   "lab": {
    "state": "rest",
-   "at": "2027-01-02T14:48:43+00:00",
+   "at": "2027-01-02T14:52:39+00:00",
    "found": "The volatility limit has no measurable effect. It stays",
    "hist": [
     {
@@ -310,7 +316,7 @@
      "secs": 130,
      "job": "W022",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T14:35:42+00:00",
@@ -338,12 +344,12 @@
     }
    ],
    "avg": 3306,
-   "tasks": 2,
-   "first": 2,
+   "tasks": 3,
+   "first": 3,
    "waiting": [],
-   "since": "2027-01-02T14:48:43+00:00",
+   "since": "2027-01-02T14:52:39+00:00",
    "task": "Does the volatility limit on momentum help?",
-   "done": "2027-01-02T14:48:43+00:00"
+   "done": "2027-01-02T14:52:39+00:00"
   },
   "redteam": {
    "state": "rest",
@@ -405,12 +411,6 @@
      "job": "W010",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T10:09:16+00:00",
-     "task": "Attacking the conclusions of research round 2",
-     "text": "The conclusions were overstated. The main points are fixed",
-     "secs": 177
     }
    ],
    "plan": [
@@ -419,7 +419,7 @@
      "text": "Find a rule that moves differently from the others to replace Monthly in February"
     }
    ],
-   "avg": 156,
+   "avg": 152,
    "tasks": 2,
    "first": 2,
    "waiting": [],
@@ -477,13 +477,22 @@
    "waiting": []
   },
   "data": {
-   "state": "work",
-   "at": "2027-01-02T14:48:20+00:00",
-   "found": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
-   "since": "2027-01-02T14:48:20+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:52:39+00:00",
+   "found": "A second source matches prices to the cent, for the newest days only",
+   "since": "2027-01-02T14:52:39+00:00",
    "task": "A second price source if the first one fails",
-   "done": "2027-01-02T11:32:15+00:00",
+   "done": "2027-01-02T14:52:39+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:52:38+00:00",
+     "task": "A second price source if the first one fails",
+     "text": "A second source matches prices to the cent, for the newest days only",
+     "secs": 170,
+     "job": "W023",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T11:32:15+00:00",
      "task": "Price history that includes the companies that disappeared",
@@ -522,9 +531,9 @@
      "text": "Bring the closing prices and refuse partial data"
     }
    ],
-   "avg": 411,
-   "tasks": 3,
-   "first": 3,
+   "avg": 350,
+   "tasks": 4,
+   "first": 4,
    "waiting": []
   },
   "execution": {
@@ -699,6 +708,20 @@
   }
  },
  "log": [
+  {
+   "who": "data",
+   "to": "manager",
+   "at": "2027-01-02T14:52:39+00:00",
+   "text": "A second source matches prices to the cent, for the newest days only",
+   "task": "A second price source if the first one fails"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T14:52:38+00:00",
+   "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
+   "task": "How much must each strategy earn above XLK to win?"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1104,21 +1127,6 @@
    "at": "2027-01-02T10:10:11+00:00",
    "text": "The village is live on Vercel",
    "task": "Deploying the village to Vercel"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T10:09:16+00:00",
-   "text": "The conclusions were overstated. The main points are fixed",
-   "task": "Attacking the conclusions of research round 2",
-   "secs": 177
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T09:59:24+00:00",
-   "text": "Village rebuilt in 3D and in English, with live events instead of a replay",
-   "task": "Publishing the live English village"
   }
  ],
  "research": [
@@ -1186,10 +1194,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1001,
+  "tests": 1002,
   "proven": 0
  },
- "updated": "2027-01-02T14:50:04+00:00",
+ "updated": "2027-01-02T14:52:39+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1267,7 +1275,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1280,9 +1288,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:49:51+00:00",
-   "last": "Delaying tax adds about 0.06% a year in the one book that could use it",
-   "by": "researcher",
+   "at": "2027-01-02T14:52:39+00:00",
+   "last": "Checking three results",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1298,7 +1306,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1311,9 +1319,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:48:43+00:00",
-   "last": "The volatility limit has no measurable effect. It stays",
-   "by": "lab",
+   "at": "2027-01-02T14:52:39+00:00",
+   "last": "Checking three results",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1324,17 +1332,17 @@
     {
      "who": "data",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "manager",
      "n": 1,
-     "s": "todo"
+     "s": "work"
     }
    ],
-   "at": "2027-01-02T14:48:20+00:00",
-   "last": "A second price source if the first one fails",
-   "by": "data",
+   "at": "2027-01-02T14:52:39+00:00",
+   "last": "Deciding on the second price source",
+   "by": "manager",
    "done": null
   },
   {
@@ -1366,12 +1374,12 @@
     {
      "who": "researcher",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1384,9 +1392,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:49:52+00:00",
-   "last": "How much must each strategy earn above XLK to win?",
-   "by": "researcher",
+   "at": "2027-01-02T14:52:39+00:00",
+   "last": "Checking three results",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1504,15 +1512,15 @@
    "done": "rejected"
   }
  ],
- "places": {
-  "researcher": "backtest",
-  "lab": "backtest"
- },
+ "places": {},
  "feeds": {
-  "qa": "execution",
-  "researcher": "coach"
+  "backtest": "researcher",
+  "manager": "data",
+  "qa": "execution"
  },
  "waits": {
-  "lab": "backtest"
+  "researcher": "backtest",
+  "lab": "backtest",
+  "data": "manager"
  }
 }

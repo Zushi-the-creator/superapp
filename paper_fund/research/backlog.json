@@ -199,6 +199,8 @@
   "value": 3,
   "task": "How much must each strategy earn above XLK to win after tax and costs?",
   "why": "Pure arithmetic; shows which books can ever win",
-  "made": "2027-01-02T14:49:52+00:00"
+  "made": "2027-01-02T14:49:52+00:00",
+  "done": "2027-01-02T14:52:39+00:00",
+  "result": "Table in E029"
  }
 ]

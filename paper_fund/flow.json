@@ -985,6 +985,13 @@
     "to": "backtest",
     "evidence": "paper_fund/research/day_2027-01-02/w021_tlh.py",
     "secs": 157
+   },
+   {
+    "at": "2027-01-02T14:52:39+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking three results"
    }
   ]
  },
@@ -1008,6 +1015,13 @@
     "text": "The volatility limit has no measurable effect. It stays",
     "to": "backtest",
     "evidence": "paper_fund/research/day_2027-01-02/w022_grid.py"
+   },
+   {
+    "at": "2027-01-02T14:52:39+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking three results"
    }
   ]
  },
@@ -1022,6 +1036,23 @@
     "who": "data",
     "act": "open",
     "text": "A second price source if the first one fails"
+   },
+   {
+    "at": "2027-01-02T14:52:38+00:00",
+    "who": "data",
+    "act": "send",
+    "n": 0,
+    "text": "A second source matches prices to the cent, for the newest days only",
+    "to": "manager",
+    "evidence": "paper_fund/research/day_2027-01-02/w023/backup.py",
+    "secs": 170
+   },
+   {
+    "at": "2027-01-02T14:52:39+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Deciding on the second price source"
    }
   ]
  },
@@ -1050,6 +1081,23 @@
     "who": "researcher",
     "act": "open",
     "text": "How much must each strategy earn above XLK to win?"
+   },
+   {
+    "at": "2027-01-02T14:52:38+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w025_bar.py",
+    "secs": 291
+   },
+   {
+    "at": "2027-01-02T14:52:39+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking three results"
    }
   ]
  }
