@@ -1,11 +1,12 @@
 """Turns the written rules into orders for the next open. Usage: plan.py DATADIR [--veto T1,book:T2] [--why "reason"] [--write]
 Run after fund.py. --veto = names the news/earnings check rejected (give the reason in journal.md). 'book:T' rejects T in that sleeve only. Without --write it only prints."""
 import sys, json, glob, csv, hashlib, datetime as dt
-import fund, scan, signals
+import fund, scan, signals, odds
 ROOT = fund.ROOT; arg = lambda k: sys.argv[sys.argv.index(k) + 1].split(',') if k in sys.argv else []
 FAST = dict(daily=('rev5', 1), weekly_mom=('mom252_over_vol', 5), weekly_panic=('volspike_down', 5), monthly=('mom252_over_vol', 21))   # mechanical: price >= 10, ATR < 15, no news or earnings veto
+# P(one stock ends up) comes from the tested chance model in odds.py.
 # P(equal-weight basket beats XLK over the hold), set before entry. mix/switch: 6 of 13 closed cohorts but 71% of all DANGER start days, survivor-biased -> shrunk toward 0.5.
-P_BEAT = dict(mix=.54, switch=.54, breakout=.48, revision=.50, random=.45, daily=.46, weekly_mom=.51, weekly_panic=.47, monthly=.52); P_UP = .55
+P_BEAT = dict(mix=.50, switch=.50, breakout=.45, revision=.50, random=.37, daily=.46, weekly_mom=.51, weekly_panic=.47, monthly=.52)   # from 2027-01-02: corrected by the coach's base rates (W009), new forecasts only
 
 def snapshots():
     L = sorted(glob.glob(f'{ROOT}/snapshots/*.csv')); return {f[-14:-4]: {r['ticker']: r for r in csv.DictReader(open(f))} for f in L}
@@ -84,12 +85,14 @@ def plan(P, F, mk, S, veto=()):
         if len(L) < 10: notes.append(f'{s}: only {len(L)} names')
     return O, notes
 
+def p_up(t, reason): return round(odds.chance(odds.kind(reason), odds.vol(scan.B[t]), 90)[0], 2) if len(scan.B.get(t, [])) > 61 else .5
+
 def forecasts(P, O, start):
     out = []
     for s in P['start_capital']:
         L = [o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['hold']]; hold = FAST[s][1] if s in FAST else 90
         if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=hold, p=P_BEAT[fund.group(P, s)]))
-        if L and hold == 90: out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=P_UP) for t in L]
+        if L and hold == 90: out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=p_up(t, next(o['reason'] for o in O if o['sleeve'] == s and o['ticker'] == t))) for t in L]
     return [dict(id=start + i, **f) for i, f in enumerate(out, 1)]
 
 if __name__ == '__main__':

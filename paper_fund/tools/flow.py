@@ -13,8 +13,10 @@ PIPE = dict(
     ready=[['data', 'news', 'execution', 'coach'], ['manager'], ['qa']],          # before a new week or after a big change
     idea=[['?'], ['backtest'], ['redteam'], ['manager']],                         # researcher or lab -> try to break it -> attack the conclusion -> decide
     review=[['coach'], ['redteam'], ['manager']],                                 # are the live rules still behaving like their tests
+    agent=[['?'], ['redteam'], ['qa'], ['manager']],                              # a robot proposes a new robot -> attack the need -> trial on known cases -> decide
     fault=[['?'], ['manager'], ['?']])                                            # finder -> fix -> the finder confirms the fix
-OPEN = dict(idea=('researcher', 'lab'), fault=('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher'))
+_ALL = ('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher')
+OPEN = dict(idea=('researcher', 'lab'), agent=_ALL, fault=('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher'))
 # what each robot reads while it works, apart from the hand-over itself
 FEED = dict(data=None, execution='data', news='manager', researcher='coach', lab='data', backtest='data', redteam='backtest', coach='execution', qa='execution', manager='redteam')
 LIMIT = 26   # hours a job may stand still
@@ -55,21 +57,35 @@ def public(J):
         L = j['events'][-1]; out.append(dict(id=j['id'], kind=j['kind'], title=j['title'], steps=rows, at=L['at'], last=L['text'], by=L['who'], done=v['done']))
     return [x for x in out if not x['done']] + [x for x in out if x['done']][-4:][::-1]
 
+def waits(J):
+    """Robots that handed something over, have no other work, and wait for an answer: {robot: who holds the job now}."""
+    busy, out = set(), {}
+    for j in J:
+        v = view(j)
+        if v['done']: continue
+        busy |= {w for (n, w), s in v['st'].items() if s == 'work'}; n = max((n for (n, w), s in v['st'].items() if s == 'work'), default=None)
+        if n is None: n = max(n for (n, w), s in v['st'].items() if s == 'sent') + 1
+        for (m, w), s in v['st'].items():
+            if s == 'sent': out[w] = next((x for x in v['S'][n] if x != w), None)
+    return {w: x for w, x in out.items() if x and w not in busy}
+
 def record(J):
-    """What each robot did, newest first, and how well: time per task and the share accepted without being returned."""
+    """What each robot did, newest first. ok: True = the receiver took it and did not return it, False = returned, None = no answer yet, or the robot closed the job itself."""
     out = {}; sec = lambda a, b: (dt.datetime.fromisoformat(b.replace('Z', '+00:00')) - dt.datetime.fromisoformat(a.replace('Z', '+00:00'))).total_seconds()
     for j in J:
-        began = {w: j['events'][0]['at'] for w in steps(j)[0]}; what = {w: j['title'] for w in began}
+        S = steps(j); began = {w: j['events'][0]['at'] for w in S[0]}; what = {w: j['title'] for w in began}
+        def mark(names, ok):
+            for x in names:
+                for z in reversed(out.get(x, [])):
+                    if z['job'] == j['id'] and z['act'] == 'send': z['ok'] = ok; break
         for e in j['events'][1:]:
             w = e['who']
-            if e['act'] == 'accept': began.setdefault(w, e['at']); what[w] = e['text']
+            if e['act'] == 'accept': began[w] = e['at']; what[w] = e['text']; mark(S[e['n'] - 1], True)
             else:
-                L = out.setdefault(w, []); L.append(dict(at=e['at'], task=what.get(w, j['title']), text=('Returned it: ' if e['act'] == 'back' else '') + e['text'], secs=e.get('secs') or round(sec(began.pop(w, e['at']), e['at'])), job=j['id'], ok=True))
+                t0 = began.pop(w, e['at']); out.setdefault(w, []).append(dict(at=e['at'], task=what.get(w, j['title']), text=('Returned it: ' if e['act'] == 'back' else '') + e['text'], secs=e.get('secs') or round(sec(t0, e['at'])), job=j['id'], act=e['act'], ok=None))
                 if e['act'] == 'back':
-                    for x in e['to'].split(','):
-                        began[x] = e['at']; what[x] = 'Fixing: ' + e['text']
-                        for z in reversed(out.get(x, [])):
-                            if z['job'] == j['id']: z['ok'] = False; break
+                    mark(e['to'].split(','), False)
+                    for x in e['to'].split(','): began[x] = e['at']; what[x] = 'Fixing: ' + e['text']
     return out
 
 def main(a):

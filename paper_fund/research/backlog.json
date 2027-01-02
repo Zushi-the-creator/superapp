@@ -1,0 +1,98 @@
+[
+ {
+  "id": "I001",
+  "who": "researcher",
+  "value": 3,
+  "task": "Extend the XLK 60, bonds 20, gold 20 mix back to 1975 and start it as a shadow without money",
+  "why": "Only by-product of W003 that held up at equal risk, t 2.1",
+  "made": "2027-01-02T10:57:36+00:00"
+ },
+ {
+  "id": "I002",
+  "who": "lab",
+  "value": 2,
+  "task": "Test the 15% ATR limit of the momentum rule against no limit",
+  "why": "Never tested; it decides which stocks are bought",
+  "made": "2027-01-02T10:57:36+00:00"
+ },
+ {
+  "id": "I003",
+  "who": "lab",
+  "value": 1,
+  "task": "Test holding 60, 90 and 120 sessions for Switch",
+  "why": "Hold length of Switch rests on one old test",
+  "made": "2027-01-02T10:57:36+00:00"
+ },
+ {
+  "id": "I004",
+  "who": "backtest",
+  "value": 3,
+  "task": "Build the delisting haircut into both backtests and rerun every book with it",
+  "why": "W005: results are 0 to 5 points a year too high",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I005",
+  "who": "backtest",
+  "value": 2,
+  "task": "Check the chance model of the stock list on dates it never saw",
+  "why": "New model, first independent check",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I006",
+  "who": "data",
+  "value": 3,
+  "task": "Add the free backup source to fetch.py, for recent days only, with all its safety checks",
+  "why": "W006: 100% match on recent prices, one source today",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I007",
+  "who": "data",
+  "value": 1,
+  "task": "Find out which price history of SUPN is right",
+  "why": "W006: two sources differ by a factor of 4",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I008",
+  "who": "news",
+  "value": 3,
+  "task": "Test the earnings veto on dated SEC filings, with and without the veto",
+  "why": "W007: first look shows no benefit",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I009",
+  "who": "execution",
+  "value": 3,
+  "task": "Record the opening spread of our stocks in fills.py and decide the cost after 20 sessions",
+  "why": "W008: 0.05% may be too low for Daily",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I010",
+  "who": "coach",
+  "value": 3,
+  "task": "Put the percentile score into the nightly routine",
+  "why": "W009: the present score cannot show skill",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I011",
+  "who": "redteam",
+  "value": 2,
+  "task": "Find a rule that moves differently from the others to replace Monthly in February",
+  "why": "W010: Monthly and Weekly momentum hold the same ten stocks",
+  "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I012",
+  "who": "qa",
+  "value": 1,
+  "task": "Test the page on a slow phone",
+  "why": "W011: not checked",
+  "made": "2027-01-02T10:57:37+00:00"
+ }
+]

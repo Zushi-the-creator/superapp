@@ -1,0 +1,8 @@
+Registered BEFORE any run, 2027-01-02. Rule: monthly (mom252_over_vol, 10 names, hold 21). Parameter: K = number of staggered sleeves.
+Each sleeve = 1/K of the money, rolls every 21 sessions, sleeve j starts round(j*21/K) sessions after the first; cash until then.
+Grid K = 1 (current),2,3,4,5,7,10,21 -> 8 cells. French check (49 industries, top 5, same signal): same 8 cells. Total 16 variants.
+Periods: 2016-01..2021-12 select, 2022-01..2026-12 validate; fresh $100k book in each; all 21 start days.
+Costs: 0.05% a side, $1 per order above 10 free a month (real dollars, $100k). Tax 25% pooled, loss carried. 50% stop then cash.
+Select: highest median-over-starts Sharpe (stop inside), 2016-21. Score = median of the chosen cell and its grid neighbours.
+Accept only if, for that neighbour median vs K=1: Sharpe and CAGR not lower AND spread between start days smaller, in BOTH periods,
+and the equal-risk XLK comparison is not worse. Otherwise keep K=1.
