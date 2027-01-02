@@ -62,13 +62,14 @@ def nxt(k):
             t = c['task']
         for i in range(9):
             x = (n + dt.timedelta(i)).replace(hour=h, minute=m, second=0, microsecond=0)
-            if x > n and x.weekday() in D and not ((h, m) != NIGHT and str(x.date()) in HOL): best.append((x, t)); break
+            if x > n and x.weekday() in D and not ((h, m) in (PRE, CLOSE) and str(x.date()) in HOL): best.append((x, t)); break
     return [dict(at=x.astimezone(dt.timezone.utc).isoformat(timespec='seconds'), text=t) for x, t in sorted(best)]
 for k, a in L['agents'].items():
     F = REC.get(k, []); seen = {x['text'] for x in F}; G = [x for x in F if x['secs'] >= 20]
     a['hist'] = sorted(F + [dict(at=e['at'], task=e.get('task', ''), text=e['text'], secs=e.get('secs')) for e in L['log'] if e['who'] == k and e['text'] not in seen], key=lambda x: x['at'].replace('Z', '+00:00'), reverse=True)[:8]
     a['plan'] = nxt(k); T_ = [x['secs'] for x in a['hist'] if x.get('secs') and x['secs'] >= 20]; a['avg'] = round(sum(T_) / len(T_)) if T_ else None; O_ = [x['ok'] for x in F if x['ok'] is not None]; a['tasks'] = len(O_); a['first'] = sum(O_)
     a['waiting'] = [j['title'] for j in J if flow.waiting(flow.view(j), k) is not None]
+nx = dt.datetime.fromisoformat(L['agents']['manager']['plan'][0]['at']).astimezone(ZoneInfo('Asia/Jerusalem')); L['next'] = f'{nx:%a} {nx.day} {nx:%b, %H:%M} Israel'   # always the earliest shift
 L['updated'] = now; L.pop('money_title', None)
 L['books'] = [dict(name=LABEL.get(k, k), pct=round((liq[k] / sum(P['start_capital'][s] for s in P['books'][k]) - 1) * 100, 2), test=TEST.get(k), value=round(mb.get(k, {}).get('value', sum(P['start_capital'][s] for s in P['books'][k])) - max(0, mb.get(k, {}).get('tax_due', 0)))) for k in P['books']] + [dict(name=k, pct=bench.get(k, 0), test=TEST.get(k), ref=1) for k in (['XLK', 'SPY'] if bench else ['XLK'])]
 L['money_note'] = f"Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of {M['asof']}." + ('' if T else ' No trade is filled yet: all orders wait for the first open.') + ' Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.'

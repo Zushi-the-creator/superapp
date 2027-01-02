@@ -20,7 +20,7 @@ def before_open():
 
 def market():
     c = np.array([r[4] for r in SPY]); px, hi = c[-1], c[-252:].max(); s200 = c[-200:].mean(); vix = B['^VIX'][-1]
-    dd, gap = px / hi - 1, px / s200 - 1
+    dd, gap = round(px / hi - 1, 6), round(px / s200 - 1, 6)   # exactly -7% must count as -7%
     if vix[4] > 40: m = 'NO BUYS (VIX>40)'
     elif -.15 < dd <= -.07: m = 'DANGER -> rule B (momentum)'
     elif dd <= -.15: m = 'HALF SIZE (drawdown 15% or more), rule A'

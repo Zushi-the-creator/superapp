@@ -60,7 +60,9 @@ def held_before(P, s, t, day):
 
 def group(P, s): return next((b for b, L in P.get('books', {}).items() if s in L), 'all')
 
+ROWS = []   # one marked row per session, also for sessions booked late: the 50% stop reads them
 def run(P, ev=events):
+    ROWS.clear()
     P = copy.deepcopy(P); log, err, warn, down = [], [], [], set(); raw = ev
     @functools.lru_cache(None)
     def ev(t):
@@ -104,6 +106,9 @@ def run(P, ev=events):
             owe = tax_owed(bk, L, day[:4]); s = max(L, key=lambda s: bk[s]['cash'])
             if owe > 0 and bk[s]['cash'] >= owe: add(date=day, sleeve=s, ticker='TAX', side='TAX', qty=1, price=owe, source='25% of net realized gains of finished years')
         bk = book(P); todo = [o for o in P['orders'] if o['side'] == 'BUY' and o['signal'] < day]; want = {}   # 4. buys; if cash is short every order shrinks equally
+        for o in list(todo):   # an order written after its own open would know the price
+            c = o.get('created')
+            if c and dt.datetime.fromisoformat(c).astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d %H:%M') >= scan.session_after(o['signal'], 1) + ' 09:30' or not c and o['signal'] > '2026-12-31': todo.remove(o); P['orders'].remove(o); warn.append(f"BUY {o['ticker']} ({o['sleeve']}) refused: written after its open, or without a time")
         for o in todo: want[o['sleeve']] = want.get(o['sleeve'], 0) + o['budget']
         for o in todo:
             r = bar(o['ticker'], day)
@@ -115,6 +120,15 @@ def run(P, ev=events):
             if q < 1: warn.append(f'cannot afford one share of {o["ticker"]} ({o["sleeve"]}), order dropped'); continue
             add(date=day, sleeve=o['sleeve'], ticker=o['ticker'], side='BUY', qty=q, price=px, source='Yahoo open', signal=o['signal'], reason=o['reason'], exp=o.get('exp'), exit_due=scan.session_after(scan.session_after(o['signal'], 1), o['hold']) if o.get('hold') else None)
             if not P['benchmark_start']: P['benchmark_start'] = dict(date=day, **{t: bar(t, day)[1] * after(ev, t, day) for t in ('SPY', 'XLK')})   # the price of that day, also when booked after a later split
+        bk = book(P); row = {}   # 5. value of every book at this close, tax owed taken off
+        for g, L in (P.get('books') or {'all': list(bk)}).items():
+            v = 0
+            for s in L: v += bk[s]['cash'] + sum(q * (bar(t, day) or next((x for x in reversed(B[t]) if x[0] < day), [0] * 6))[4] * after(ev, t, day) for t, q in bk[s]['pos'].items() if q and t in B)
+            row[g] = round(v - max(0, tax_owed(bk, L)), 2)
+        x = []
+        for t in ('SPY', 'XLK'):
+            d0 = (P['benchmark_start'] or {}).get('date'); x.append(round((bar(t, day)[4] * after(ev, t, day) + sum(a for d, a in ev(t)[0] if d0 < d <= day)) / P['benchmark_start'][t] * 100 - 100, 2) if d0 and bar(t, day) else None)
+        ROWS.append([day, row, *x])
     bk = book(P); val = {}
     for s, b in bk.items():
         h = 0
@@ -192,4 +206,5 @@ if __name__ == '__main__':
         with open(f'{ROOT}/equity.csv', 'a', newline='') as h:
             w = csv.writer(h, lineterminator='\n')
             if new: w.writerow(['date', *m['books'], 'spy_pct', 'xlk_pct', 'state'])
+            for d, v, sp, xl in ROWS[:-1]: w.writerow([d, *v.values(), sp, xl, 'booked late'])
             w.writerow([ASOF, *[v['value'] - max(0, v['tax_due']) for v in m['books'].values()], m['bench_pct'].get('SPY'), m['bench_pct'].get('XLK'), scan.market()['state']])

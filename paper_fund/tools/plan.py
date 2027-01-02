@@ -41,6 +41,7 @@ def stopped(P):
     return out
 
 def plan(P, F, mk, S, veto=()):
+    if S and (dt.date.fromisoformat(scan.ASOF) - dt.date.fromisoformat(max(S))).days > 10: S = {}   # old analyst data is no data: no ratings and no revision signal
     nxt = scan.session_after(scan.ASOF, 1); bk = fund.book(P); O, notes = [], []; danger, stop = mk['state'].startswith('DANGER'), mk['state'].startswith('NO BUYS'); half = .5 if mk['state'].startswith('HALF') else 1
     last = {(t['sleeve'], t['ticker']): t.get('exit_due') for t in P['trades'] if t['side'] == 'BUY'}   # latest buy only: a name can return in a later cohort
     due = {k for k, d in last.items() if d and d <= nxt} | {(o['sleeve'], o['ticker']) for o in P['orders'] if o['side'] == 'SELL'}
@@ -48,6 +49,7 @@ def plan(P, F, mk, S, veto=()):
     val = dict(P['last_mark']['sleeves']); bkv = P['last_mark'].get('books', {})
     for g, L in P.get('books', {}).items():
         if len(L) == 1: val[L[0]] -= bkv.get(g, {}).get('tax_due', 0)     # tax owed is not ours to invest
+    val['main'] -= bkv.get('mix', {}).get('tax_due', 0)   # the mix pays its tax from main
     recent = (dt.date.fromisoformat(scan.ASOF) - dt.timedelta(30)).isoformat()
     veto = [*veto, *(v['name'] for v in P.get('vetoes', []) if v['until'] >= scan.ASOF), *(f"{t['sleeve']}:{t['ticker']}" for t in P['trades'] if t['side'] == 'SELL' and t['date'] >= recent and t.get('reason') not in ('timer', 'switch to stocks')),
             *(f"{o['sleeve']}:{o['ticker']}" for o in P['orders'] if o['side'] == 'SELL')]   # a name sold on news is not bought back for 30 days

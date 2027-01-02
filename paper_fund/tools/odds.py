@@ -26,7 +26,7 @@ def chance(k, v, left, moved=0., rel=0., danger=False):
     return win, beat, [math.exp((c * z['sd'] + q) * s) - 1 for q in (z['lo'], z['hi'])]
 def danger(B, day):
     """Was SPY 7-15% below its 252-session high at the close of that day?"""
-    c = [r[4] for r in B['SPY'] if r[0] <= day][-252:]; return bool(c) and -.15 < c[-1] / max(c) - 1 <= -.07
+    c = [r[4] for r in B['SPY'] if r[0] <= day][-252:]; return bool(c) and -.15 < round(c[-1] / max(c) - 1, 6) <= -.07
 def basket(b, dg):
     """One whole round of a strategy: (chance of profit, chance to beat XLK over the same days)."""
     m = M['baskets'].get(b)
@@ -55,7 +55,7 @@ if __name__ == '__main__':
     D = sys.argv[1]; P = json.load(open(R + '/portfolio.json')); B = json.load(open(D + '/bars.json')); own = {s: b for b, S in P['books'].items() for s in S}; have = {(r['signal'], r['book'], r['ticker']): (float(r['win']), float(r['beat'])) for r in log()}; new = []
     for o in P['orders']:
         k = kind(o.get('reason'))
-        if o['side'] != 'BUY' or k == 'XLK': continue
+        if o['side'] != 'BUY' or k == 'XLK' or o['signal'] != scan.ASOF: continue   # an older order has already passed its open
         v = vol(B[o['ticker']]); w, b, _ = chance(k, v, o['hold'] or 90, danger=danger(B, o['signal'])); new.append([o['signal'], own[o['sleeve']], o['ticker'], k, o['hold'], f'{v:.4f}', f'{w:.3f}', f'{b:.3f}'])
     add = [r for r in new if abs(have.get(tuple(r[:3]), (9, 9))[0] - float(r[6])) > .0015 or abs(have[tuple(r[:3])][1] - float(r[7])) > .0015]; print(len(new), 'waiting orders, expected winners', round(sum(float(r[6]) for r in new), 1), 'expected to beat XLK', round(sum(float(r[7]) for r in new), 1), '|', len(add), 'not stored yet |', score(P, B))
     if '--write' in sys.argv and add:
