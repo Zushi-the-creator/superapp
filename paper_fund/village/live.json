@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T14:46:00+00:00",
-   "found": "Companies that buy back shares earned no more than the market since 2008",
+   "at": "2027-01-02T14:49:52+00:00",
+   "found": "Delaying tax adds about 0.06% a year in the one book that could use it",
    "hist": [
+    {
+     "at": "2027-01-02T14:49:51+00:00",
+     "task": "How much can we keep by delaying tax?",
+     "text": "Delaying tax adds about 0.06% a year in the one book that could use it",
+     "secs": 157,
+     "job": "W021",
+     "act": "send",
+     "ok": null
+    },
     {
      "at": "2027-01-02T14:46:00+00:00",
      "task": "Do companies that buy back shares do better?",
@@ -183,16 +192,16 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test delaying tax by selling losers and buying a similar fund"
+     "text": "How much must each strategy earn above XLK to win after tax and costs?"
     }
    ],
-   "avg": 2142,
+   "avg": 1811,
    "tasks": 5,
    "first": 5,
    "waiting": [],
-   "since": "2027-01-02T14:46:00+00:00",
-   "task": "How much can we keep by delaying tax?",
-   "done": "2027-01-02T14:46:00+00:00"
+   "since": "2027-01-02T14:49:52+00:00",
+   "task": "How much must each strategy earn above XLK to win?",
+   "done": "2027-01-02T14:49:51+00:00"
   },
   "backtest": {
    "state": "rest",
@@ -278,13 +287,14 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Does the volatility limit on momentum help?"
+     "text": "Results are waiting for it: How much can we keep by delaying tax?"
     }
    ],
    "avg": 1382,
    "tasks": 6,
    "first": 6,
    "waiting": [
+    "How much can we keep by delaying tax?",
     "Does the volatility limit on momentum help?"
    ]
   },
@@ -689,6 +699,13 @@
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T14:49:51+00:00",
+   "text": "Delaying tax adds about 0.06% a year in the one book that could use it",
+   "task": "How much can we keep by delaying tax?"
+  },
   {
    "who": "lab",
    "to": "backtest",
@@ -1102,13 +1119,6 @@
    "at": "2027-01-02T09:59:24+00:00",
    "text": "Village rebuilt in 3D and in English, with live events instead of a replay",
    "task": "Publishing the live English village"
-  },
-  {
-   "who": "manager",
-   "to": "lab",
-   "at": "2027-01-02T09:56:45Z",
-   "task": "Testing momentum outside the US",
-   "text": "Unproven in developed markets. Emerging markets deserve a deeper test"
   }
  ],
  "research": [
@@ -1176,10 +1186,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 995,
+  "tests": 1001,
   "proven": 0
  },
- "updated": "2027-01-02T14:48:47+00:00",
+ "updated": "2027-01-02T14:50:04+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1252,12 +1262,12 @@
     {
      "who": "researcher",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "wait"
     },
     {
      "who": "redteam",
@@ -1270,8 +1280,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:46:00+00:00",
-   "last": "How much can we keep by delaying tax?",
+   "at": "2027-01-02T14:49:51+00:00",
+   "last": "Delaying tax adds about 0.06% a year in the one book that could use it",
    "by": "researcher",
    "done": null
   },
@@ -1346,6 +1356,37 @@
    "at": "2027-01-02T14:48:47+00:00",
    "last": "Is everything ready for the first trading day?",
    "by": "qa",
+   "done": null
+  },
+  {
+   "id": "W025",
+   "kind": "idea",
+   "title": "How much must each strategy earn above XLK to win?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:49:52+00:00",
+   "last": "How much must each strategy earn above XLK to win?",
+   "by": "researcher",
    "done": null
   },
   {
@@ -1464,11 +1505,12 @@
   }
  ],
  "places": {
+  "researcher": "backtest",
   "lab": "backtest"
  },
  "feeds": {
-  "researcher": "coach",
-  "qa": "execution"
+  "qa": "execution",
+  "researcher": "coach"
  },
  "waits": {
   "lab": "backtest"

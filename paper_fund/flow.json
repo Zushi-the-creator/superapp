@@ -975,6 +975,16 @@
     "who": "researcher",
     "act": "open",
     "text": "How much can we keep by delaying tax?"
+   },
+   {
+    "at": "2027-01-02T14:49:51+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Delaying tax adds about 0.06% a year in the one book that could use it",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w021_tlh.py",
+    "secs": 157
    }
   ]
  },
@@ -1026,6 +1036,20 @@
     "who": "qa",
     "act": "open",
     "text": "Is everything ready for the first trading day?"
+   }
+  ]
+ },
+ {
+  "id": "W025",
+  "kind": "idea",
+  "title": "How much must each strategy earn above XLK to win?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T14:49:52+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "How much must each strategy earn above XLK to win?"
    }
   ]
  }

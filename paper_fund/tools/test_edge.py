@@ -22,7 +22,7 @@ B['MU'] = B0['MU']; F = dict(forecasts=[dict(made=sig, sleeve='a', kind='beats',
 assert not until(d2, mk([o('DELL', h=None)]), boom)[2]                                # Yahoo events down: warning, not a crash
 P = until(d1, mk([o('NOPE', 'SELL'), o('DELL')]))[0]; assert not P['orders']          # SELL of a name not held is dropped
 x = [t['qty'] * t['price'] for t in until(d1, mk([o(t, b=60000) for t in ('MU', 'DELL')]))[0]['trades']]; assert abs(x[0] - x[1]) < 1000 and sum(x) < 100000   # short of cash: both shrink
-y = lambda g: dict(a=dict(year=g, tax=0.)); assert fund.tax_owed(y({'2026': 20000}), ['a']) == 5000 and fund.tax_owed(dict(a=dict(year={'2026': 20000, '2027': -10000}, tax=5000.)), ['a']) == 0 and fund.tax_owed(y({'2026': -10000, '2027': 20000}), ['a']) == 2500
+y = lambda g: dict(a=dict(year=g, div={}, tax=0.)); assert fund.tax_owed(y({'2026': 20000}), ['a']) == 5000 and fund.tax_owed(dict(a=dict(year={'2026': 20000, '2027': -10000}, div={}, tax=5000.)), ['a']) == 0 and fund.tax_owed(y({'2026': -10000, '2027': 20000}), ['a']) == 2500
 tr = [dict(id=1, date='2025-11-03', sleeve='a', ticker='DELL', side='BUY', qty=10, price=100., fee=0), dict(id=2, date='2025-12-01', sleeve='a', ticker='DELL', side='SELL', qty=10, price=200., fee=0)]; P = until(d1, mk(trades=tr))[0]; assert [(t['side'], t['price']) for t in P['trades'][2:]] == [('TAX', 250.0)] and not until(d2, P)[0]['trades'][3:]   # last year's tax is paid once
 scan.B = fund.B = B0; fund.ASOF = scan.ASOF = cal[-1]; F = scan.feats(); live = lambda **k: dict(start_capital=dict(core=0, main=40000, lab=0, switch=0, breakout=0, revision=0, random=0), books={}, trades=[], orders=[], last_mark=dict(sleeves=dict.fromkeys(('core', 'main', 'lab', 'switch', 'breakout', 'revision', 'random'), 40000.))) | k
 names = lambda P: [o['ticker'] for o in plan.plan(P, F, dict(state='DANGER'), {})[0] if o['sleeve'] == 'main']; a = names(live())
@@ -38,3 +38,7 @@ for d, x in r[:-1]: assert abs(until(d, mk([o('MU', h=None)]))[0]['last_mark']['
 late = lambda h: until(d1, mk([dict(o('DELL'), created=f'{d1}T{h}+00:00')]))[0]; assert late('14:20:00')['trades'] and not late('14:31:00')['trades']   # 09:20 and 09:31 in New York, winter time
 scan.B = fund.B = B0; fund.ASOF = scan.ASOF = cal[-1]; old = {'2020-01-01': {t: dict(recom='5', target='1') for t in F}}; assert plan.plan(live(), F, dict(state='FULL'), old)[0] == plan.plan(live(), F, dict(state='FULL'), {})[0]   # analyst data older than 10 days is ignored
 print('ALL TESTS PASSED')
+# tax: a loss of the same year offsets dividends, a carried loss offsets gains only
+for y, d, want in [({'2027': 100}, {'2027': 20}, 30), ({'2027': -100}, {'2027': 20}, 0), ({'2027': -100}, {'2028': 20}, 5), ({'2027': -100, '2028': 150}, {'2028': 20}, 17.5), ({'2027': -100, '2028': 50}, {'2027': 20, '2028': 8}, 2)]:
+    got = fund.tax_owed({'a': dict(year=y, div=d, tax=0)}, ['a']); assert got == want, (y, d, got)
+print('dividend tax ok')

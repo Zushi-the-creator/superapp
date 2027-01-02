@@ -189,6 +189,16 @@
   "value": 3,
   "task": "Test delaying tax by selling losers and buying a similar fund",
   "why": "Needs no forecast; tax costs us 25% of every gain",
-  "made": "2027-01-02T14:46:00+00:00"
+  "made": "2027-01-02T14:46:00+00:00",
+  "done": "2027-01-02T14:49:52+00:00",
+  "result": "Rejected; found and fixed how losses offset dividends"
+ },
+ {
+  "id": "I022",
+  "who": "researcher",
+  "value": 3,
+  "task": "How much must each strategy earn above XLK to win after tax and costs?",
+  "why": "Pure arithmetic; shows which books can ever win",
+  "made": "2027-01-02T14:49:52+00:00"
  }
 ]
