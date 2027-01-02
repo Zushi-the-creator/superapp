@@ -2100,6 +2100,31 @@
     "who": "researcher",
     "act": "open",
     "text": "Where should Switch wait: XLK, SPY or both?"
+   },
+   {
+    "at": "2027-01-02T15:47:52+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "No other waiting place beats XLK. Most of the past lead came from the stocks",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w049_run.py",
+    "secs": 240
+   },
+   {
+    "at": "2027-01-02T15:47:52+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Rerunning the script"
+   },
+   {
+    "at": "2027-01-02T15:47:52+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Rerun done. Switch keeps waiting in XLK",
+    "to": "rejected"
    }
   ]
  },
@@ -2114,6 +2139,20 @@
     "who": "execution",
     "act": "open",
     "text": "The one rule change for 1 February"
+   }
+  ]
+ },
+ {
+  "id": "W051",
+  "kind": "idea",
+  "title": "A published idea we have not tested yet",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:47:52+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "A published idea we have not tested yet"
    }
   ]
  }

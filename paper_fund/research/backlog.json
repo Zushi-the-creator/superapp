@@ -446,6 +446,16 @@
   "value": 3,
   "task": "Where should Switch wait: XLK, SPY or half and half?",
   "why": "The waiting place holds the money more than half of the time",
-  "made": "2027-01-02T15:45:39+00:00"
+  "made": "2027-01-02T15:45:39+00:00",
+  "done": "2027-01-02T15:47:52+00:00",
+  "result": "W049 rejected"
+ },
+ {
+  "id": "I047",
+  "who": "researcher",
+  "value": 3,
+  "task": "One published idea we have not tested, for large US stocks",
+  "why": "All our own variations have failed; look outside",
+  "made": "2027-01-02T15:47:52+00:00"
  }
 ]
