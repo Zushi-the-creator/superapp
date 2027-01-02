@@ -301,13 +301,29 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T10:40:26+00:00",
-   "state": "work",
-   "at": "2027-01-02T10:40:26+00:00",
+   "since": "2027-01-02T10:44:06+00:00",
+   "state": "rest",
+   "at": "2027-01-02T10:44:06+00:00",
    "task": "Checking that the fixes really hold",
-   "found": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
-   "done": "2027-01-02T10:31:04+00:00",
+   "found": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+   "done": "2027-01-02T10:44:06+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T10:44:06+00:00",
+     "task": "Checking that the fixes really hold",
+     "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+     "secs": 220,
+     "job": "W001",
+     "ok": true
+    },
+    {
+     "at": "2027-01-02T10:44:06+00:00",
+     "task": "Checking that the fixes really hold",
+     "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+     "secs": 1204,
+     "job": "W002",
+     "ok": true
+    },
     {
      "at": "2027-01-02T10:31:04+00:00",
      "task": "Are all robots and shifts doing their job?",
@@ -323,13 +339,27 @@
      "text": "Check every robot and every shift of the week"
     }
    ],
-   "avg": 434,
-   "tasks": 1,
-   "first": 1,
+   "avg": 619,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T10:44:06+00:00",
+   "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+   "task": "Checking that the fixes really hold"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T10:44:06+00:00",
+   "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+   "task": "Checking that the fixes really hold"
+  },
   {
    "who": "manager",
    "to": "qa",
@@ -519,7 +549,7 @@
   "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:42:45+00:00",
+ "updated": "2027-01-02T10:44:06+00:00",
  "books": [
   {
    "name": "Mix",
@@ -585,6 +615,63 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. Every strategy includes the 50% stop, then stays in cash.",
  "jobs": [
   {
+   "id": "W003",
+   "kind": "idea",
+   "title": "Is there a strategy that beats XLK after costs and tax?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:42:45+00:00",
+   "last": "Is there a strategy that beats XLK after costs and tax?",
+   "by": "researcher",
+   "done": null
+  },
+  {
+   "id": "W002",
+   "kind": "fault",
+   "title": "Are all robots and shifts doing their job?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "qa",
+     "n": 2,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T10:44:06+00:00",
+   "last": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
+   "by": "qa",
+   "done": "done"
+  },
+  {
    "id": "W001",
    "kind": "ready",
    "title": "Is everything ready for the first purchases on Monday?",
@@ -617,75 +704,17 @@
     {
      "who": "qa",
      "n": 2,
-     "s": "work"
-    }
-   ],
-   "at": "2027-01-02T10:40:26+00:00",
-   "last": "Checking that the fixes really hold",
-   "by": "qa",
-   "done": null
-  },
-  {
-   "id": "W002",
-   "kind": "fault",
-   "title": "Are all robots and shifts doing their job?",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
      "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "qa",
-     "n": 2,
-     "s": "work"
     }
    ],
-   "at": "2027-01-02T10:40:26+00:00",
-   "last": "Checking that the fixes really hold",
+   "at": "2027-01-02T10:44:06+00:00",
+   "last": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
    "by": "qa",
-   "done": null
-  },
-  {
-   "id": "W003",
-   "kind": "idea",
-   "title": "Is there a strategy that beats XLK after costs and tax?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "todo"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:42:45+00:00",
-   "last": "Is there a strategy that beats XLK after costs and tax?",
-   "by": "researcher",
-   "done": null
+   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "qa": "manager",
   "researcher": "coach"
  }
 }
