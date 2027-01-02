@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T11:21:12+00:00",
-   "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
-   "since": "2027-01-02T11:21:12+00:00",
-   "found": "System check done, fixes saved",
+   "at": "2027-01-02T11:32:15+00:00",
+   "task": "Reading the result",
+   "since": "2027-01-02T11:32:15+00:00",
+   "found": "Not finished. The rest waits for a new data key",
    "hist": [
+    {
+     "at": "2027-01-02T11:32:15+00:00",
+     "task": "Reading the result",
+     "text": "Not finished. The rest waits for a new data key",
+     "secs": 0,
+     "job": "W012",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:20:43+00:00",
      "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
@@ -70,15 +79,6 @@
      "job": "W010",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T11:04:07+00:00",
-     "task": "Write the correction into the tests",
-     "text": "Accepted: Switch is shown as 25 to 28% a year. A 5% haircut for disappeared companies is now required in every test",
-     "secs": 0,
-     "job": "W005",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,7 +127,7 @@
    "tasks": 3,
    "first": 2,
    "waiting": [],
-   "done": "2027-01-02T11:21:12+00:00"
+   "done": "2027-01-02T11:32:15+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -259,7 +259,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test the 15% ATR limit of the momentum rule against no limit"
+     "text": "Test momentum without each stock's best single day"
     }
    ],
    "avg": 198,
@@ -379,13 +379,22 @@
    "waiting": []
   },
   "data": {
-   "state": "work",
-   "at": "2027-01-02T11:25:11+00:00",
-   "found": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
-   "since": "2027-01-02T11:25:11+00:00",
+   "state": "rest",
+   "at": "2027-01-02T11:32:15+00:00",
+   "found": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
+   "since": "2027-01-02T11:32:15+00:00",
    "task": "Price history that includes the companies that disappeared",
-   "done": "2027-01-02T11:04:08+00:00",
+   "done": "2027-01-02T11:32:15+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T11:32:15+00:00",
+     "task": "Price history that includes the companies that disappeared",
+     "text": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
+     "secs": 424,
+     "job": "W012",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T10:54:06+00:00",
      "task": "A backup price source in case Yahoo blocks us",
@@ -415,9 +424,9 @@
      "text": "Bring the closing prices and refuse partial data"
     }
    ],
-   "avg": 404,
-   "tasks": 2,
-   "first": 2,
+   "avg": 411,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   },
   "execution": {
@@ -581,6 +590,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:32:15+00:00",
+   "text": "Not finished. The rest waits for a new data key",
+   "task": "Reading the result"
+  },
+  {
+   "who": "data",
+   "to": "manager",
+   "at": "2027-01-02T11:32:15+00:00",
+   "text": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
+   "task": "Price history that includes the companies that disappeared"
+  },
   {
    "who": "redteam",
    "to": "manager",
@@ -952,7 +975,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:29:00+00:00",
+ "updated": "2027-01-02T11:32:15+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1051,18 +1074,18 @@
     {
      "who": "data",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "manager",
      "n": 1,
-     "s": "todo"
+     "s": "done"
     }
    ],
-   "at": "2027-01-02T11:25:11+00:00",
-   "last": "Price history that includes the companies that disappeared",
-   "by": "data",
-   "done": null
+   "at": "2027-01-02T11:32:15+00:00",
+   "last": "Not finished. The rest waits for a new data key",
+   "by": "manager",
+   "done": "done"
   },
   {
    "id": "W010",
@@ -1129,27 +1152,6 @@
    ],
    "at": "2027-01-02T11:04:08+00:00",
    "last": "Cost stays 0.05%. Real opening prices are compared from Monday",
-   "by": "manager",
-   "done": "done"
-  },
-  {
-   "id": "W007",
-   "kind": "finding",
-   "title": "Earnings and events ahead for the stocks of Monday",
-   "steps": [
-    {
-     "who": "news",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T11:04:08+00:00",
-   "last": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
    "by": "manager",
    "done": "done"
   }

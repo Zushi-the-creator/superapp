@@ -584,6 +584,30 @@
     "who": "data",
     "act": "open",
     "text": "Price history that includes the companies that disappeared"
+   },
+   {
+    "at": "2027-01-02T11:32:15+00:00",
+    "who": "data",
+    "act": "send",
+    "n": 0,
+    "text": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
+    "to": "manager",
+    "evidence": "paper_fund/audits.md"
+   },
+   {
+    "at": "2027-01-02T11:32:15+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Reading the result"
+   },
+   {
+    "at": "2027-01-02T11:32:15+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Not finished. The rest waits for a new data key",
+    "to": "done"
    }
   ]
  }
