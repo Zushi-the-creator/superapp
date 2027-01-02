@@ -46,7 +46,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Run the night lab and check its result"
+     "text": "Lead the night shift and check every result"
     },
     {
      "at": "2027-01-04T13:12:00+00:00",
@@ -95,11 +95,11 @@
    "task": "Is there a strategy that beats XLK after costs and tax?"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T10:19:11+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:14+00:00",
    "found": "With the 50% stop, Breakout falls from 12.5% to 7.2% a year and is stopped in 16 of 18 start dates. Switch is never stopped, but came within 2 points",
-   "since": "2027-01-02T10:19:11+00:00",
-   "task": "Adding the 50% stop to the tests of the long strategies",
+   "since": "2027-01-02T10:47:14+00:00",
+   "task": "How much do missing delisted stocks inflate our backtests?",
    "done": "2027-01-02T10:19:11+00:00",
    "hist": [
     {
@@ -117,7 +117,7 @@
    ],
    "plan": [
     {
-     "at": "2027-01-06T02:41:00+00:00",
+     "at": "2027-01-03T02:41:00+00:00",
      "text": "Try to break the latest finding"
     }
    ],
@@ -127,8 +127,8 @@
    "waiting": []
   },
   "lab": {
-   "state": "rest",
-   "at": "2027-01-02T09:46:00Z",
+   "state": "work",
+   "at": "2027-01-02T10:47:14+00:00",
    "found": "18 ways to build Switch, none accepted. The winners of 2016-21 were among the weakest afterwards",
    "hist": [
     {
@@ -146,21 +146,23 @@
    ],
    "plan": [
     {
-     "at": "2027-01-05T02:41:00+00:00",
+     "at": "2027-01-03T02:41:00+00:00",
      "text": "Test one parameter of one rule"
     }
    ],
    "avg": null,
    "tasks": 0,
    "first": 0,
-   "waiting": []
+   "waiting": [],
+   "since": "2027-01-02T10:47:14+00:00",
+   "task": "Does entering in steps reduce luck in the start date?"
   },
   "redteam": {
-   "state": "rest",
-   "at": "2027-01-02T10:09:16+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:15+00:00",
    "found": "Failed the first wording of round 2. Fixed: world momentum, the comparison with XLK, missing companies, the test count",
-   "since": "2027-01-02T10:09:16+00:00",
-   "task": "Attacking the conclusions of research round 2",
+   "since": "2027-01-02T10:47:15+00:00",
+   "task": "Can nine strategies tell us which one is best?",
    "hist": [
     {
      "at": "2027-01-02T10:09:16+00:00",
@@ -172,7 +174,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Attack the conclusions of the week"
+     "text": "Attack the latest conclusions"
     }
    ],
    "avg": 177,
@@ -181,11 +183,11 @@
    "waiting": []
   },
   "news": {
-   "state": "rest",
-   "at": "2027-01-02T10:24:02+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:14+00:00",
    "found": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
-   "since": "2027-01-02T10:24:02+00:00",
-   "task": "Is everything ready for the first purchases on Monday?",
+   "since": "2027-01-02T10:47:14+00:00",
+   "task": "Earnings and events ahead for the stocks of Monday",
    "done": "2027-01-02T10:24:02+00:00",
    "hist": [
     {
@@ -198,6 +200,10 @@
     }
    ],
    "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Map the events and risks ahead"
+    },
     {
      "at": "2027-01-04T13:12:00+00:00",
      "text": "Check overnight news and earnings of our stocks"
@@ -213,11 +219,11 @@
    "waiting": []
   },
   "data": {
-   "state": "rest",
-   "at": "2027-01-02T10:24:31+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:14+00:00",
    "found": "Prices match a second source on 14,364 daily bars. Partial data would pass unnoticed, so that is being fixed",
-   "since": "2027-01-02T10:24:31+00:00",
-   "task": "Checking prices for the 77 orders and the world list",
+   "since": "2027-01-02T10:47:14+00:00",
+   "task": "A backup price source in case Yahoo blocks us",
    "done": "2027-01-02T10:24:31+00:00",
    "hist": [
     {
@@ -231,8 +237,8 @@
    ],
    "plan": [
     {
-     "at": "2027-01-04T02:41:00+00:00",
-     "text": "Check the prices of the week and missing stocks"
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Improve the price data and its backup"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
@@ -245,11 +251,11 @@
    "waiting": []
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-02T10:24:02+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:14+00:00",
    "found": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
-   "since": "2027-01-02T10:24:02+00:00",
-   "task": "Is everything ready for the first purchases on Monday?",
+   "since": "2027-01-02T10:47:14+00:00",
+   "task": "Is our trading cost of 0.05% realistic?",
    "done": "2027-01-02T10:24:02+00:00",
    "hist": [
     {
@@ -263,8 +269,12 @@
    ],
    "plan": [
     {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Compare real trading costs with our assumption"
+    },
+    {
      "at": "2027-01-04T22:12:00+00:00",
-     "text": "Recompute every trade and compare booked prices with real ones"
+     "text": "Recompute every trade"
     }
    ],
    "avg": 315,
@@ -273,11 +283,11 @@
    "waiting": []
   },
   "coach": {
-   "state": "rest",
-   "at": "2027-01-02T10:24:02+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:15+00:00",
    "found": "All 43 forecasts can be scored. We must start recording real fill prices on Monday",
-   "since": "2027-01-02T10:24:02+00:00",
-   "task": "Is everything ready for the first purchases on Monday?",
+   "since": "2027-01-02T10:47:15+00:00",
+   "task": "Can our forecasts show real skill?",
    "done": "2027-01-02T10:24:02+00:00",
    "hist": [
     {
@@ -292,7 +302,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Compare forecasts with results and look for fading rules"
+     "text": "Compare forecasts with results"
     }
    ],
    "avg": 278,
@@ -301,10 +311,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T10:44:06+00:00",
-   "state": "rest",
-   "at": "2027-01-02T10:44:06+00:00",
-   "task": "Checking that the fixes really hold",
+   "since": "2027-01-02T10:47:15+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:47:15+00:00",
+   "task": "Is everything on the village page correct?",
    "found": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
    "done": "2027-01-02T10:44:06+00:00",
    "hist": [
@@ -336,7 +346,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Check every robot and every shift of the week"
+     "text": "Check the page, the shifts and every robot"
     }
    ],
    "avg": 619,
@@ -549,7 +559,7 @@
   "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:44:06+00:00",
+ "updated": "2027-01-02T10:47:15+00:00",
  "books": [
   {
    "name": "Mix",
@@ -646,6 +656,219 @@
    "done": null
   },
   {
+   "id": "W004",
+   "kind": "idea",
+   "title": "Does entering in steps reduce luck in the start date?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "Does entering in steps reduce luck in the start date?",
+   "by": "lab",
+   "done": null
+  },
+  {
+   "id": "W005",
+   "kind": "fault",
+   "title": "How much do missing delisted stocks inflate our backtests?",
+   "steps": [
+    {
+     "who": "backtest",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "backtest",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "How much do missing delisted stocks inflate our backtests?",
+   "by": "backtest",
+   "done": null
+  },
+  {
+   "id": "W006",
+   "kind": "fault",
+   "title": "A backup price source in case Yahoo blocks us",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "data",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "A backup price source in case Yahoo blocks us",
+   "by": "data",
+   "done": null
+  },
+  {
+   "id": "W007",
+   "kind": "fault",
+   "title": "Earnings and events ahead for the stocks of Monday",
+   "steps": [
+    {
+     "who": "news",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "news",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "Earnings and events ahead for the stocks of Monday",
+   "by": "news",
+   "done": null
+  },
+  {
+   "id": "W008",
+   "kind": "fault",
+   "title": "Is our trading cost of 0.05% realistic?",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "execution",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "Is our trading cost of 0.05% realistic?",
+   "by": "execution",
+   "done": null
+  },
+  {
+   "id": "W009",
+   "kind": "review",
+   "title": "Can our forecasts show real skill?",
+   "steps": [
+    {
+     "who": "coach",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "redteam",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:14+00:00",
+   "last": "Can our forecasts show real skill?",
+   "by": "manager",
+   "done": null
+  },
+  {
+   "id": "W010",
+   "kind": "fault",
+   "title": "Can nine strategies tell us which one is best?",
+   "steps": [
+    {
+     "who": "redteam",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:15+00:00",
+   "last": "Can nine strategies tell us which one is best?",
+   "by": "redteam",
+   "done": null
+  },
+  {
+   "id": "W011",
+   "kind": "fault",
+   "title": "Is everything on the village page correct?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "qa",
+     "n": 2,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:47:15+00:00",
+   "last": "Is everything on the village page correct?",
+   "by": "qa",
+   "done": null
+  },
+  {
    "id": "W002",
    "kind": "fault",
    "title": "Are all robots and shifts doing their job?",
@@ -715,6 +938,13 @@
  ],
  "places": {},
  "feeds": {
-  "researcher": "coach"
+  "researcher": "coach",
+  "lab": "data",
+  "backtest": "data",
+  "news": "manager",
+  "execution": "data",
+  "coach": "execution",
+  "redteam": "backtest",
+  "qa": "execution"
  }
 }

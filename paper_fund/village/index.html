@@ -62,14 +62,14 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 // key, name, colour, job, receives, delivers, shift
 const A=[['manager','Manager','#e0a63a','Decides, fixes and reports. The only one that changes files.','Findings from every robot','Orders, journal and reports','Every shift'],
 ['researcher','Researcher','#7b6bb5','Finds a new idea or data source, always with a written source.','Papers, public data and the list of rejected ideas','A tested idea: add, reject or needs data','Every night'],
-['backtest','Backtest auditor','#d9773f','Tries to break every backtest before its numbers are used.','Research code and price history','What is right, inflated or untested','Night shift, Wednesday, and after research changes'],
+['backtest','Backtest auditor','#d9773f','Tries to break every backtest before its numbers are used.','Research code and price history','What is right, inflated or untested','Every night'],
 ['news','News guard','#c8503f','Checks news, upcoming earnings and sector concentration.','Names in the long portfolios','Warnings and vetoes','Every trading day, before the open and after the close'],
-['data','Data keeper','#2f9488','Checks that prices are correct, complete and fresh.','Prices from several sources','Approval or a fault list','Night shift, Sunday, and after faults'],
-['lab','Parameter lab','#3f78b5','Checks if a parameter change truly helps or is just luck.','An existing rule and a grid fixed in advance','A stable plateau, or a rejection','Night shift, Monday and Thursday'],
-['redteam','Red team','#a33a55','Attacks every conclusion before it reaches you.','Draft conclusions','What is supported, overstated or wrong','Before weekly and monthly reports'],
-['execution','Accountant','#8a9a3c','Recomputes every trade, fee, tax and balance.','The trade ledger','A full match, or a list of differences','After days with trades, and weekly'],
-['coach','Coach','#c0699a','Compares forecasts with results and spots fading rules.','Forecasts, live results and the shadow lab','A score per forecast: stop or continue','Night shift, Saturday'],
-['qa','Quality control','#5d6b7d','Checks that every robot did its job, on time and correctly, and that the next shift will run.','Schedules, logs, tests and the other robots\' claims','Ready or not ready, and who is late','Automatic check at every shift, full check on Saturday']].map(a=>({key:a[0],name:a[1],color:a[2],role:a.slice(3)})),K=Object.fromEntries(A.map(a=>[a.key,a]));
+['data','Data keeper','#2f9488','Checks that prices are correct, complete and fresh.','Prices from several sources','Approval or a fault list','Every night'],
+['lab','Parameter lab','#3f78b5','Checks if a parameter change truly helps or is just luck.','An existing rule and a grid fixed in advance','A stable plateau, or a rejection','Every night'],
+['redteam','Red team','#a33a55','Attacks every conclusion before it reaches you.','Draft conclusions','What is supported, overstated or wrong','Every night'],
+['execution','Accountant','#8a9a3c','Recomputes every trade, fee, tax and balance.','The trade ledger','A full match, or a list of differences','Every night'],
+['coach','Coach','#c0699a','Compares forecasts with results and spots fading rules.','Forecasts, live results and the shadow lab','A score per forecast: stop or continue','Every night'],
+['qa','Quality control','#5d6b7d','Checks that every robot did its job, on time and correctly, and that the next shift will run.','Schedules, logs, tests and the other robots\' claims','Ready or not ready, and who is late','Every night']].map(a=>({key:a[0],name:a[1],color:a[2],role:a.slice(3)})),K=Object.fromEntries(A.map(a=>[a.key,a]));
 let D=null,V=null,sel='manager',busy=false,talker=null,seen=null,Q=[];
 const agent=k=>D?.agents?.[k]||{},state=k=>{const a=agent(k);return a.state==='work'&&Date.now()-Date.parse(a.at)>3*36e5?'rest':a.state||'rest'},when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 const usd=(v,s)=>(v<0?'−':s&&v>0?'+':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US'),pc=(v,n=2)=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(n)+'%',tone=v=>v>0?'up':v<0?'down':'',has=v=>typeof v==='number'&&isFinite(v);
