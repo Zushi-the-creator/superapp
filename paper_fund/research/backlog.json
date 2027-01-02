@@ -211,6 +211,24 @@
   "value": 3,
   "task": "Does holding winners for one or two years beat the market after tax?",
   "why": "W025: a longer hold lowers the bar most",
-  "made": "2027-01-02T14:54:29+00:00"
+  "made": "2027-01-02T14:54:29+00:00",
+  "done": "2027-01-02T14:58:49+00:00",
+  "result": "Rejected, 8 variants"
+ },
+ {
+  "id": "I024",
+  "who": "researcher",
+  "value": 3,
+  "task": "Which free data must we start recording now, because nobody can download it later?",
+  "why": "Price-only rules are used up; new information is the only open road",
+  "made": "2027-01-02T14:58:49+00:00"
+ },
+ {
+  "id": "I025",
+  "who": "execution",
+  "value": 3,
+  "task": "Compute hurdle 1 (SPY at the same risk) from the live books",
+  "why": "Rule set before the first buy, no code yet",
+  "made": "2027-01-02T14:58:49+00:00"
  }
 ]
