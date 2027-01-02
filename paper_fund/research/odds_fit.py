@@ -54,7 +54,7 @@ if not os.path.exists(P): sys.exit('no model yet: run with --write')
 sys.path.insert(0, os.path.dirname(P) + '/../tools'); import odds
 def test():
  T = {h: [] for h in HZ}; C = []; rng = np.random.default_rng(3)
- for y in range(2022, 2027):
+ for y in range(2019, 2027):   # from 2019: a start in 2022 hid the worst years
      odds.M = build(i[Y == y].min(), y)
      for a, h in enumerate(HZ):
          f = A[:, 13 + 3 * a] - .0012; x = A[:, 14 + 3 * a] - .001

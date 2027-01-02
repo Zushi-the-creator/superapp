@@ -41,7 +41,9 @@
   "value": 2,
   "task": "Check the chance model of the stock list on dates it never saw",
   "why": "New model, first independent check",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T14:46:00+00:00",
+  "result": "Right on average, ranking not proven; page corrected"
  },
  {
   "id": "I006",
@@ -173,6 +175,16 @@
   "value": 2,
   "task": "Test large companies that buy back their own shares",
   "why": "Published 2008, slow turnover, free data",
-  "made": "2027-01-02T14:44:22+00:00"
+  "made": "2027-01-02T14:44:22+00:00",
+  "done": "2027-01-02T14:46:00+00:00",
+  "result": "Rejected, 6 variants"
+ },
+ {
+  "id": "I021",
+  "who": "researcher",
+  "value": 3,
+  "task": "Test delaying tax by selling losers and buying a similar fund",
+  "why": "Needs no forecast; tax costs us 25% of every gain",
+  "made": "2027-01-02T14:46:00+00:00"
  }
 ]

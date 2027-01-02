@@ -33,7 +33,7 @@ def basket(b, dg):
     if not m: return None
     f = lambda p, s: 1 / (1 + math.exp(-(math.log(p / (1 - p)) + (s if dg else 0)))); return f(m['win'], m['danger'][0]), f(m['beat'], m['danger'][1])
 def vol(bars): a = np.array([r[6] for r in bars[-61:]], float); return float(np.diff(np.log(a)).std())
-def grade(p): return 'Good' if p >= .55 else 'Even' if p >= .45 else 'Low'
+def grade(p): return 'Good' if p >= .63 else 'Even' if p >= .42 else 'Low'   # a score is right to about 7 points (I005, 2019-26), so a word is used only outside that margin
 def log(): return list(csv.DictReader(open(FN))) if os.path.exists(FN) else []
 def outcomes(P, B):
     """Every stored chance whose trade is finished: did it make money after costs, did it beat XLK over the same opens?"""
