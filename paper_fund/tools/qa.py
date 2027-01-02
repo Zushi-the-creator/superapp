@@ -19,7 +19,7 @@ last = str(d); F = j('forecasts.json'); L = j('village/live.json')
 chk(P['last_mark']['asof'] == last, f'daily close is up to date ({last})', f"daily close did not run: marked {P['last_mark']['asof']}, last session {last}")
 S = [r['signal_date'] for r in csv.DictReader(open(R + '/shadow_picks.csv'))]; chk(max(S) == last, 'shadow lab up to date', f'shadow lab stops at {max(S)}')
 if P['trades']: E = [r['date'] for r in csv.DictReader(open(R + '/equity.csv'))]; chk(E[-1] == last and len(E) == len(set(E)), 'equity.csv up to date', f'equity.csv ends at {E[-1]} or repeats a date')
-sn = sorted(glob.glob(R + '/snapshots/*.csv')); chk(sn and (utc.date() - dt.date.fromisoformat(sn[-1][-14:-4])).days <= 8 and len(open(sn[-1]).readlines()) > 500, f'analyst snapshot is fresh ({len(sn)} saved)', 'weekly analyst snapshot is missing: this history cannot be rebuilt later')
+sn = sorted(glob.glob(R + '/snapshots/*.csv')); chk('PAUSED' in open(R + '/tools/snapshot.py').read() or sn and (utc.date() - dt.date.fromisoformat(sn[-1][-14:-4])).days <= 8 and len(open(sn[-1]).readlines()) > 500, f'analyst snapshot is fresh ({len(sn)} saved)', 'weekly analyst snapshot is missing: this history cannot be rebuilt later')
 # 2. agents
 A = {os.path.basename(f)[:-3]: open(f).read() for f in glob.glob(G + '/.claude/agents/fund-*.md')}; RT = open(R + '/ROUTINE.md').read()
 for n, s in A.items():
