@@ -629,6 +629,15 @@
     "who": "researcher",
     "act": "open",
     "text": "Find a strategy that earns when XLK does not"
+   },
+   {
+    "at": "2027-01-02T14:36:50+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w013_run.py"
    }
   ]
  },
@@ -680,6 +689,20 @@
     "who": "news",
     "act": "open",
     "text": "Does avoiding earnings dates really help?"
+   }
+  ]
+ },
+ {
+  "id": "W017",
+  "kind": "idea",
+  "title": "Does insider buying predict returns?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T14:36:51+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Does insider buying predict returns?"
    }
   ]
  }

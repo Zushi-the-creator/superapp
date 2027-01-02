@@ -1,0 +1,8 @@
+PRE-REGISTERED 2027-01-02 before any strategy return was computed. 18 variants in total.
+T TREND (Moskowitz, Ooi, Pedersen 2012). SPY EFA EEM TLT IEF GLD DBC UUP FXY FXE. Every 21 sessions: sign of past total return, inverse 63d vol weights, book scaled to 12% vol from 63d covariance, gross cap 2. PRIMARY = 252d, long/short (the published one). Others: 126d, mean sign of 21/63/252; each long/short and long/flat = 6.
+B LOW BETA (Frazzini, Pedersen 2014). 252d daily beta, shrunk .6b+.4, monthly; long low-beta group at beta 1, short high-beta group at beta 1. PRIMARY = French 49 industries value-weighted, thirds (16/16). Others: fifths (10/10); 9 SPDR sector ETFs 3/3 = 3.
+REAL FUNDS, already net of fees: AQMIX AMFAX WTMF DBMF KMLM CTA BTAL, buy and hold = 7. COMBOS: 70% XLK + 30% each primary idea (ETF form), = 2.
+Costs .05% a side on traded value; short borrow .5%/y and 1%/y over bills on longs above 100% (ASSUMPTIONS). ETF fill next open, French fill next close. 25% tax yearly on net gain with loss carry; XLK deferred to the end. Stop: 50% below peak -> bills for good.
+Periods: EARLY = start..2014-12, FINAL = 2015-01..2026-12 (after publication for both). Only the primary counts; the rest printed for dispersion.
+PASS: FINAL alpha vs XLK t>=2 on 21-session blocks, AND correlation<0.3, AND mean>0 in months XLK falls, AND return after tax above XLK at equal volatility, same sign EARLY.
+Checks on primary: double cost, one day late, 21 start days.

@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T14:34:09+00:00",
-   "found": "Paused, usage limit",
+   "at": "2027-01-02T14:36:51+00:00",
+   "found": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
    "hist": [
+    {
+     "at": "2027-01-02T14:36:50+00:00",
+     "task": "Find a strategy that earns when XLK does not",
+     "text": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
+     "secs": 9658,
+     "job": "W013",
+     "act": "send",
+     "ok": null
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "Is there a strategy that beats XLK after costs and tax?",
@@ -159,16 +168,16 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Find a new idea that moves differently from XLK; the XLK, bonds and gold mix is closed"
+     "text": "Test buying after several insiders bought within 30 days, hedged against XLK"
     }
    ],
-   "avg": 419,
+   "avg": 5038,
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T14:34:09+00:00",
-   "task": "Find a strategy that earns when XLK does not",
-   "done": "2027-01-02T14:34:09+00:00"
+   "since": "2027-01-02T14:36:51+00:00",
+   "task": "Does insider buying predict returns?",
+   "done": "2027-01-02T14:36:50+00:00"
   },
   "backtest": {
    "state": "work",
@@ -221,13 +230,14 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Is momentum better without each stock's best single day?"
+     "text": "Results are waiting for it: Find a strategy that earns when XLK does not"
     }
    ],
    "avg": 203,
    "tasks": 3,
    "first": 3,
    "waiting": [
+    "Find a strategy that earns when XLK does not",
     "Is momentum better without each stock's best single day?"
    ]
   },
@@ -599,6 +609,13 @@
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T14:36:50+00:00",
+   "text": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
+   "task": "Find a strategy that earns when XLK does not"
+  },
   {
    "who": "lab",
    "to": "backtest",
@@ -988,10 +1005,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 915,
+  "tests": 933,
   "proven": 0
  },
- "updated": "2027-01-02T14:35:43+00:00",
+ "updated": "2027-01-02T14:36:51+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1090,12 +1107,12 @@
     {
      "who": "researcher",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "wait"
     },
     {
      "who": "redteam",
@@ -1108,8 +1125,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:55:52+00:00",
-   "last": "Find a strategy that earns when XLK does not",
+   "at": "2027-01-02T14:36:50+00:00",
+   "last": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
    "by": "researcher",
    "done": null
   },
@@ -1184,6 +1201,37 @@
    "at": "2027-01-02T11:55:52+00:00",
    "last": "Does avoiding earnings dates really help?",
    "by": "news",
+   "done": null
+  },
+  {
+   "id": "W017",
+   "kind": "idea",
+   "title": "Does insider buying predict returns?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:36:51+00:00",
+   "last": "Does insider buying predict returns?",
+   "by": "researcher",
    "done": null
   },
   {
@@ -1277,12 +1325,13 @@
   }
  ],
  "places": {
+  "researcher": "backtest",
   "lab": "backtest"
  },
  "feeds": {
   "qa": "manager",
-  "researcher": "coach",
-  "backtest": "data"
+  "backtest": "data",
+  "researcher": "coach"
  },
  "waits": {
   "manager": "qa",

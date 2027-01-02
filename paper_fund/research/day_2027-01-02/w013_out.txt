@@ -1,0 +1,36 @@
+== EARLY XLK 100% after tax 9.1%  SPY 7.2%
+T (252,) L/S PRIMARY          2008-04-01..2014-12-31 net   2.2% vol 10.2 dd  -19 | XLK@0.45   4.4% dd -24 (t diff -0.6) SPY eq  3.7% | alpha +3.5%/y t+0.96 corr -0.08 | XLK down: +0.19%/blk, pos 62% | turn 7
+T (252,) L/flat               2008-04-01..2014-12-31 net   3.1% vol 10.9 dd  -13 | XLK@0.48   4.7% dd -25 (t diff -0.4) SPY eq  3.9% | alpha +2.8%/y t+0.74 corr +0.25 | XLK down: -0.88%/blk, pos 46% | turn 7
+T (126,) L/S                  2008-04-01..2014-12-31 net   4.5% vol 11.0 dd  -17 | XLK@0.48   4.7% dd -25 (t diff -0.0) SPY eq  3.9% | alpha +9.5%/y t+2.35 corr -0.44 | XLK down: +1.00%/blk, pos 58% | turn 10
+T (126,) L/flat               2008-04-01..2014-12-31 net   5.1% vol 11.3 dd  -16 | XLK@0.49   4.8% dd -26 (t diff +0.1) SPY eq  4.0% | alpha +7.9%/y t+1.89 corr -0.14 | XLK down: -0.06%/blk, pos 46% | turn 9
+T (21, 63, 252) L/S           2008-04-01..2014-12-31 net   4.5% vol 11.7 dd  -18 | XLK@0.51   5.0% dd -27 (t diff -0.1) SPY eq  4.1% | alpha +8.2%/y t+1.91 corr -0.27 | XLK down: +0.83%/blk, pos 54% | turn 19
+T (21, 63, 252) L/flat        2008-04-01..2014-12-31 net   4.5% vol 11.7 dd  -12 | XLK@0.51   5.0% dd -27 (t diff -0.1) SPY eq  4.1% | alpha +6.0%/y t+1.35 corr +0.05 | XLK down: -0.39%/blk, pos 38% | turn 17
+B 9 sector ETFs 3/3           1999-03-15..2014-12-31 net   1.2% vol 17.7 dd  -45 | XLK@0.65   2.3% dd -64 (t diff -0.2) SPY eq  3.8% | alpha +1.2%/y t+0.36 corr -0.36 | XLK down: +1.56%/blk, pos 67% | turn 4
+COMBO 70 XLK 30 T (tax yearly)2008-04-01..2014-12-31 net   7.2% vol 15.9 dd  -34 | XLK@0.69   6.6% dd -35 (t diff +1.0) SPY eq  5.4% | alpha +1.1%/y t+1.02 corr +0.98 | XLK down: -3.44%/blk, pos 8% | turn 0
+COMBO 70 XLK 30 B (tax yearly)2008-04-01..2014-12-31 net   7.6% vol 15.1 dd  -31 | XLK@0.66   6.3% dd -34 (t diff +1.4) SPY eq  5.1% | alpha +2.1%/y t+1.45 corr +0.96 | XLK down: -3.11%/blk, pos 15% | turn 0
+== FINAL XLK 100% after tax 17.7%  SPY 10.9%
+T (252,) L/S PRIMARY          2015-01-02..2026-12-31 net   2.4% vol  9.3 dd  -20 | XLK@0.38   7.8% dd -22 (t diff -1.6) SPY eq  6.6% | alpha +1.4%/y t+0.50 corr -0.02 | XLK down: +0.32%/blk, pos 49% | turn 8
+T (252,) L/flat               2015-01-02..2026-12-31 net   2.1% vol 11.5 dd  -25 | XLK@0.47   9.3% dd -25 (t diff -2.1) SPY eq  7.8% | alpha -1.1%/y t-0.37 corr +0.27 | XLK down: -0.52%/blk, pos 43% | turn 8
+T (126,) L/S                  2015-01-02..2026-12-31 net   3.4% vol  9.6 dd  -20 | XLK@0.39   8.0% dd -22 (t diff -1.3) SPY eq  6.8% | alpha +2.4%/y t+0.93 corr +0.01 | XLK down: +0.36%/blk, pos 51% | turn 9
+T (126,) L/flat               2015-01-02..2026-12-31 net   2.9% vol 11.9 dd  -23 | XLK@0.48   9.5% dd -25 (t diff -1.8) SPY eq  8.0% | alpha +0.1%/y t+0.03 corr +0.26 | XLK down: -0.38%/blk, pos 45% | turn 10
+T (21, 63, 252) L/S           2015-01-02..2026-12-31 net   2.9% vol 10.5 dd  -21 | XLK@0.43   8.6% dd -24 (t diff -1.4) SPY eq  7.3% | alpha +3.1%/y t+1.06 corr -0.13 | XLK down: +0.58%/blk, pos 53% | turn 20
+T (21, 63, 252) L/flat        2015-01-02..2026-12-31 net   3.2% vol 11.9 dd  -24 | XLK@0.49   9.6% dd -25 (t diff -1.5) SPY eq  8.0% | alpha +2.0%/y t+0.61 corr +0.09 | XLK down: +0.10%/blk, pos 47% | turn 18
+B 9 sector ETFs 3/3           2015-01-02..2026-12-31 net  -1.7% vol 18.4 dd  -49 | XLK@0.75  13.8% dd -32 (t diff -2.0) SPY eq 11.3% | alpha +3.6%/y t+0.82 corr -0.43 | XLK down: +1.74%/blk, pos 66% | turn 4
+COMBO 70 XLK 30 T (tax yearly)2015-01-02..2026-12-31 net  11.7% vol 18.0 dd  -24 | XLK@0.73  13.5% dd -32 (t diff -0.4) SPY eq 11.1% | alpha +0.5%/y t+0.55 corr +0.98 | XLK down: -3.31%/blk, pos 9% | turn 0
+COMBO 70 XLK 30 B (tax yearly)2015-01-02..2026-12-31 net  11.1% vol 16.1 dd  -25 | XLK@0.66  12.3% dd -30 (t diff +0.2) SPY eq 10.2% | alpha +1.3%/y t+1.01 corr +0.95 | XLK down: -2.86%/blk, pos 13% | turn 0
+== FRENCH 49 (tech = BusEq proxy: mean Softw/Hardw/Chips)
+B French 16/16 PRIMARY        1927-08-01..2014-12-31 net   1.9% vol 10.9 dd  -50STOP | XLK@0.44   6.8% dd -61 (t diff -1.2) SPY eq  7.0% | alpha +2.9%/y t+2.77 corr -0.14 | XLK down: +1.00%/blk, pos 68% | turn 4
+B French 16/16 PRIMARY        2015-01-02..2026-10-29 net  -1.7% vol 14.8 dd  -48 | XLK@0.63  12.9% dd -24 (t diff -2.4) SPY eq  9.9% | alpha +2.9%/y t+0.77 corr -0.44 | XLK down: +1.63%/blk, pos 60% | turn 4
+B French 10/10                1927-08-01..2014-12-31 net   1.9% vol 13.8 dd  -50STOP | XLK@0.56   7.7% dd -71 (t diff -1.3) SPY eq  7.9% | alpha +3.5%/y t+2.60 corr -0.15 | XLK down: +1.19%/blk, pos 67% | turn 5
+B French 10/10                2015-01-02..2026-10-29 net  -3.0% vol 20.0 dd  -51STOP | XLK@0.85  16.9% dd -30 (t diff -2.6) SPY eq 12.4% | alpha +1.8%/y t+0.37 corr -0.40 | XLK down: +1.65%/blk, pos 60% | turn 5
+== FUNDS
+AQMIX                         2015-01-02..2026-12-31 net   2.9% vol 10.1 dd  -27 | XLK@0.41   8.3% dd -23 (t diff -1.2) SPY eq  7.1% | alpha +3.6%/y t+1.18 corr -0.14 | XLK down: +0.92%/blk, pos 64% | turn 0
+AMFAX                         2015-01-02..2026-12-31 net   2.1% vol 12.6 dd  -37 | XLK@0.51  10.0% dd -26 (t diff -1.6) SPY eq  8.4% | alpha +1.1%/y t+0.26 corr +0.03 | XLK down: +0.27%/blk, pos 53% | turn 0
+WTMF                          2015-01-02..2026-12-31 net   1.9% vol  8.1 dd  -19 | XLK@0.33   7.0% dd -20 (t diff -2.2) SPY eq  6.0% | alpha -0.6%/y t-0.27 corr +0.16 | XLK down: -0.21%/blk, pos 38% | turn 0
+DBMF                          2019-05-09..2026-12-31 net   6.9% vol 12.4 dd  -20 | XLK@0.45   9.9% dd -21 (t diff -0.4) SPY eq  8.6% | alpha +6.4%/y t+1.53 corr +0.00 | XLK down: +1.18%/blk, pos 69% | turn 0
+KMLM                          2020-12-03..2026-12-31 net   4.2% vol 14.8 dd  -31 | XLK@0.57  10.0% dd -22 (t diff -0.6) SPY eq  9.9% | alpha +6.3%/y t+1.00 corr -0.25 | XLK down: +1.97%/blk, pos 60% | turn 0
+CTA                           2022-03-09..2026-12-31 net   3.0% vol 18.3 dd  -29 | XLK@0.67  12.1% dd -23 (t diff -0.7) SPY eq 11.2% | alpha +2.9%/y t+0.35 corr -0.07 | XLK down: +2.14%/blk, pos 77% | turn 0
+BTAL                          2015-01-02..2026-12-31 net  -3.5% vol 24.6 dd  -50STOP | XLK@1.00  17.7% dd -37 (t diff -2.2) SPY eq 13.8% | alpha +4.5%/y t+1.14 corr -0.57 | XLK down: +2.51%/blk, pos 70% | turn 0
+== CHECKS T primary FINAL
+double cost                   2015-01-02..2026-12-31 net   2.1% vol  9.3 dd  -22 | XLK@0.38   7.8% dd -22 (t diff -1.7) SPY eq  6.7% | alpha +1.0%/y t+0.36 corr -0.03 | XLK down: +0.29%/blk, pos 49% | turn 8
+day late                      2015-01-02..2026-12-31 net   1.9% vol  9.4 dd  -23 | XLK@0.38   7.8% dd -22 (t diff -1.8) SPY eq  6.7% | alpha +0.4%/y t+0.16 corr +0.02 | XLK down: +0.15%/blk, pos 45% | turn 8

@@ -5,7 +5,9 @@
   "value": 3,
   "task": "Find a new idea that moves differently from XLK; the XLK, bonds and gold mix is closed",
   "why": "Red team: a shadow of that mix would need decades to show anything",
-  "made": "2027-01-02T10:57:36+00:00"
+  "made": "2027-01-02T10:57:36+00:00",
+  "done": "2027-01-02T14:36:50+00:00",
+  "result": "Trend and low beta tested, 18 variants, both rejected"
  },
  {
   "id": "I002",
@@ -136,5 +138,13 @@
   "made": "2027-01-02T11:32:06+00:00",
   "done": "2027-01-02T14:35:43+00:00",
   "result": "No proven gain, 12 variants. Keep the present ranks"
+ },
+ {
+  "id": "I018",
+  "who": "researcher",
+  "value": 3,
+  "task": "Test buying after several insiders bought within 30 days, hedged against XLK",
+  "why": "Uses information other than price; needs SEC Form 4 data",
+  "made": "2027-01-02T14:36:51+00:00"
  }
 ]
