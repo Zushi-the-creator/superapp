@@ -131,7 +131,8 @@
   "value": 3,
   "task": "Finish the list of disappeared companies, 45 requests an hour, once the new Tiingo key is set",
   "why": "27 of about 440 done; survivorship bias is still unmeasured",
-  "made": "2027-01-02T11:32:06+00:00"
+  "made": "2027-01-02T11:32:06+00:00",
+  "wait": "New Tiingo key from the user"
  },
  {
   "id": "I016",
@@ -158,8 +159,7 @@
   "task": "Test buying after several insiders bought within 30 days, hedged against XLK",
   "why": "Uses information other than price; needs SEC Form 4 data",
   "made": "2027-01-02T14:36:51+00:00",
-  "done": "2027-01-02T14:46:33+00:00",
-  "result": "Waits for SEC access; same work as W017"
+  "wait": "SEC access needs the user's contact address"
  },
  {
   "id": "I019",

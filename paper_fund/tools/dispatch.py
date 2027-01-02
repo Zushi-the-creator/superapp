@@ -50,7 +50,7 @@ def choose(k, J=None):
     if n: return dict(who=k, mode='need', task=n[0], why='event' + (f', then: dispatch.py did {n[1]}' if n[1] else ''))
     o = [h['ok'] for h in H if h['ok'] is not None][-6:]; B = [b for b in backlog() if b['who'] == k]
     if len(o) >= 3 and sum(o) / len(o) < .7 and not any(b['why'] == 'self' and (NOW() - stamp(b['made'])).days < 14 for b in B): return dict(who=k, mode='self', task='Find why its work was returned and improve its own method', why='self')
-    B = sorted((b for b in B if not b.get('done')), key=lambda b: (-b['value'], b['made']))
+    B = sorted((b for b in B if not b.get('done') and not b.get('wait')), key=lambda b: (-b['value'], b['made']))
     if B: return dict(who=k, mode='improve', task=B[0]['task'], why=B[0]['why'], id=B[0]['id'])
     p = max((stamp(b['made']) for b in backlog() if b['who'] == k), default=None)
     if k == 'researcher' or p is None or (NOW() - p).days >= 7: return dict(who=k, mode='propose', task='Look for the next improvement in its field', why='its list is empty')
@@ -60,6 +60,7 @@ def main(a):
     if a[:1] == ['add']: assert a[1] in WHO and a[2] in '123' and all(ord(c) < 0x590 for c in a[3] + a[4]), 'who, value 1-3, English text'; B.append(dict(id=f'I{len(B) + 1:03}', who=a[1], value=int(a[2]), task=a[3], why=a[4], made=now))
     elif a[:1] == ['did']: d = read('research/checks.json', {}); assert a[1] in ('news', 'qa-week', 'data-month', 'redteam-week'), a[1]; d[a[1]] = str(NOW().astimezone(NY).date()); json.dump(d, open(CK, 'w'), indent=1); return print('noted')
     elif a[:1] == ['done']: b = next(b for b in B if b['id'] == a[1] and not b.get('done')); b.update(done=now, result=a[2])
+    elif a[:1] == ['wait']: b = next(b for b in B if b['id'] == a[1] and not b.get('done')); b.update(wait=a[2])   # blocked from outside: kept open, not offered; wait ID "" frees it
     elif a[:1] == ['watch']:   # between the big shifts: everyone with a need, and always one more robot with the most valuable improvement, the longest idle first
         J = flow.load(); R_ = flow.record(J); C = [choose(k, J) for k in WHO]; val = {b['id']: b['value'] for b in B}; idle = lambda k: max((h['at'] for h in R_.get(k, [])), default=''); more = sorted((c for c in C if c['mode'] not in ('need', 'rest')), key=lambda c: (-val.get(c.get('id'), 2), idle(c['who'])))[:1]
         for c in [c for c in C if c['mode'] == 'need'] + more: print(f"{c['who']:10} {c['mode']:8} {c.get('id', ''):5} {c['task']}" + (f"  ({c['why']})" if c['why'] else ''))
