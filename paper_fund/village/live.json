@@ -14,9 +14,11 @@
    "found": "Company fundamentals rejected: 6.2% a year in 2022-26 against 14.0% for XLK. Short-selling data rejected too: the edge is smaller than trading costs"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T09:45:22Z",
-   "found": "The 50% stop was missing from every test. With it, the two fast momentum portfolios drop from about 20% to about 7% a year"
+   "state": "work",
+   "at": "2027-01-02T10:18:42+00:00",
+   "found": "The 50% stop was missing from every test. With it, the two fast momentum portfolios drop from about 20% to about 7% a year",
+   "since": "2027-01-02T10:18:42+00:00",
+   "task": "Adding the 50% stop to the tests of the long strategies"
   },
   "lab": {
    "state": "rest",
@@ -57,6 +59,12 @@
    "found": "No forecast has finished yet. The first ones end on 5 Jan",
    "since": "2027-01-02T10:15:45+00:00",
    "task": "Checking that every forecast can be scored"
+  },
+  "qa": {
+   "since": "2027-01-02T10:18:42+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:18:42+00:00",
+   "task": "Checking every robot, every shift and every recent claim"
   }
  },
  "log": [
@@ -220,7 +228,7 @@
   "tests": 835,
   "proven": 0
  },
- "updated": "2027-01-02T10:15:45+00:00",
+ "updated": "2027-01-02T10:18:42+00:00",
  "books": [
   {
    "name": "Mix",
