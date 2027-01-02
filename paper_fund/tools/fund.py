@@ -94,7 +94,9 @@ def run(P, ev=events):
                     if not r: warn.append(f'no price to SELL {t} on {day}: retried at the next open'); continue
                     i = cal.index(day); pc = next((x[4] for x in reversed(B[t]) if x[0] < day), r[1]); first = (o and o['signal'] == cal[i - 1]) or due.get((s, t)) == day
                     if not 1 / 1.35 < r[1] / pc < 1.35 and (t in down or first) and not any(x['side'] == 'SPLIT' and x['date'] == day and x['ticker'] == t and x['sleeve'] == s for x in P['trades']):
-                        warn.append(f'{t} ({s}) opened {r[1] / pc * 100 - 100:+.0f}% on {day} and no split is recorded: possible unposted split, exit waits for the next session. Check a second source'); continue
+                        warn.append(f'{t} ({s}) opened {r[1] / pc * 100 - 100:+.0f}% on {day} and no split is recorded: possible unposted split, exit waits for the next session. Check a second source')
+                        for x in [x for x in P['orders'] if x['side'] == 'BUY' and x['sleeve'] == s and x['ticker'] == t and x['signal'] < day]: P['orders'].remove(x); warn.append(f'BUY {t} ({s}) dropped: its old lot could not be sold')   # two lots of one name must never mix
+                        continue
                     add(date=day, sleeve=s, ticker=t, side='SELL', qty=q, price=round(r[1] * after(ev, t, day) * (1 - SLIP), 4), source='Yahoo open', reason=o['reason'] if o else 'timer')
                     if o: P['orders'].remove(o)
         bk = book(P)   # 3. tax of finished years, as soon as a sleeve has the cash
@@ -131,7 +133,7 @@ def run(P, ev=events):
     bench = {}
     if P['benchmark_start']:
         for t in ('SPY', 'XLK'):
-            d0 = P['benchmark_start']['date']; dv = sum(a for d, a in ev(t)[0] if d0 < d <= ASOF); bench[t] = round(((B[t][-1][4] + dv) / P['benchmark_start'][t] - 1) * 100, 2)
+            d0 = P['benchmark_start']['date']; dv = sum(a for d, a in ev(t)[0] if d0 < d <= ASOF); bench[t] = round(((B[t][-1][4] + dv) / (P['benchmark_start'][t] / after(ev, t, d0)) - 1) * 100, 2)   # the start price is restated for later splits
     P['last_mark'] = dict(asof=ASOF, total=round(sum(val.values()), 2), sleeves=val, books=books, bench_pct=bench, bench_pct_after_tax={t: round(x - TAX * max(x, 0), 2) for t, x in bench.items()})
     if warn: P['last_mark']['warnings'] = list(dict.fromkeys(warn))
     return P, log, err, bk
@@ -148,7 +150,7 @@ def unchanged_history():
             if [strip(x) for x in a] != [strip(x) for x in b[:len(a)]] or any(x.get('result') is not None and x != y for x, y in zip(a, b)): bad.append(f'{f} history changed')
             if key == 'forecasts':
                 T = json.load(open(f'{ROOT}/portfolio.json'))['trades']
-                bad += [f"forecast {y['id']} voided after its first fill" for x, y in zip(a, b) if y.get('void') and not x.get('void') and any(t['side'] == 'BUY' and t['sleeve'] == y['sleeve'] and t.get('signal') == y['made'] for t in T)]
+                bad += [f"forecast {y['id']} voided after its first fill" for x, y in zip(a, b) if y.get('void') and not x.get('void') and any(t['side'] == 'BUY' and t['sleeve'] == y['sleeve'] and t.get('signal') == y['made'] and (y['kind'] == 'beats' or t['ticker'] == y['tickers'][0]) for t in T)]
     for f in ('journal.md', 'equity.csv', 'shadow_picks.csv'):
         o = g(f)
         if o.returncode == 0 and not open(f'{ROOT}/{f}', encoding='utf8').read().startswith(o.stdout.rstrip()): bad.append(f'{f} history changed')

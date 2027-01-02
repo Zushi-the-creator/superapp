@@ -1,4 +1,4 @@
-"""Turns the written rules into orders for the next open. Usage: plan.py DATADIR [--veto T1,book:T2] [--write]
+"""Turns the written rules into orders for the next open. Usage: plan.py DATADIR [--veto T1,book:T2] [--why "reason"] [--write]
 Run after fund.py. --veto = names the news/earnings check rejected (give the reason in journal.md). 'book:T' rejects T in that sleeve only. Without --write it only prints."""
 import sys, json, glob, csv, hashlib, datetime as dt
 import fund, scan, signals
@@ -27,11 +27,17 @@ def ranking(F, kind, veto, S, seed):
         return sorted([t for t in ch if ch[t] > 0], key=lambda t: -ch[t])
     return []
 
-def stopped():
-    """Books that fell 50% from their own peak (equity.csv): no new buys."""
+def stopped(P):
+    """Books that ever closed 50% below their own peak, start capital included. Permanent: everything is sold at the next open and nothing is bought again (rules.md)."""
     try: R = list(csv.DictReader(open(f'{ROOT}/equity.csv')))
     except FileNotFoundError: return set()
-    return {b for b in (R[0] if R else {}) if b not in ('date', 'spy_pct', 'xlk_pct', 'state') and float(R[-1][b]) <= .5 * max(float(r[b]) for r in R)}
+    out = set()
+    for b, L in P['books'].items():
+        pk = sum(P['start_capital'][s] for s in L)
+        for r in R:
+            v = float(r[b]); pk = max(pk, v)
+            if v <= .5 * pk: out.add(b)
+    return out
 
 def plan(P, F, mk, S, veto=()):
     nxt = scan.session_after(scan.ASOF, 1); bk = fund.book(P); O, notes = [], []; danger, stop = mk['state'].startswith('DANGER'), mk['state'].startswith('NO BUYS'); half = .5 if mk['state'].startswith('HALF') else 1
@@ -91,19 +97,36 @@ if __name__ == '__main__':
     if P['last_mark']['asof'] != scan.ASOF: sys.exit('run fund.py first')
     if mk['vix_date'] != scan.ASOF: sys.exit(f"STOP: VIX is from {mk['vix_date']}, the market state cannot be set")
     if '--write' in sys.argv and not scan.before_open(): sys.exit('STOP: the next session already opened, orders would be look-ahead')
-    dead = stopped(); busy = {o['sleeve'] for o in P['orders'] if o['side'] == 'BUY'} | {s for b in dead for s in P['books'][b]}   # pending buys are left alone; stopped books buy nothing
+    dead = stopped(P); dsl = {s for b in dead for s in P['books'][b]}; busy = {o['sleeve'] for o in P['orders'] if o['side'] == 'BUY'} | {s for b in dead for s in P['books'][b]}   # pending buys are left alone; stopped books buy nothing
     if dead: print('STOPPED at 50% drawdown:', dead)
+    partial = []   # the rest of this basket is already bought: only the one pending order goes
     redo = {}   # a veto on a name that is still a pending buy of a long book: rebuild that sleeve's orders
     for v in arg('--veto'):
         for o in P['orders']:
-            if o['side'] == 'BUY' and o['ticker'] == v.split(':')[-1] and (':' not in v or v.split(':')[0] == o['sleeve']) and o['sleeve'] not in FAST: redo[o['sleeve']] = [x for x in P['orders'] if x['sleeve'] == o['sleeve'] and x['side'] == 'BUY']
+            if o['side'] == 'BUY' and o['ticker'] == v.split(':')[-1] and (':' not in v or v.split(':')[0] == o['sleeve']) and o['sleeve'] not in FAST:
+                if any(t['side'] == 'BUY' and t['sleeve'] == o['sleeve'] and t.get('signal') == o['signal'] for t in P['trades']): partial.append(o)
+                else: redo[o['sleeve']] = [x for x in P['orders'] if x['sleeve'] == o['sleeve'] and x['side'] == 'BUY']
     P['orders'] = [o for o in P['orders'] if not (o['sleeve'] in redo and o['side'] == 'BUY')]; busy -= set(redo) - {s for b in dead for s in P['books'][b]}
     O, notes = plan(P, scan.feats(), mk, snapshots(), arg('--veto')); O = [o for o in O if o['sleeve'] not in busy]; print(mk['state'])
+    gone = partial + [o for o in P['orders'] if o['side'] == 'BUY' and o['sleeve'] in dsl]; P['orders'] = [o for o in P['orders'] if o not in gone]; bk = fund.book(P)
+    O += [dict(signal=scan.ASOF, sleeve=s, ticker=t, side='SELL', reason='50% stop') for s in dsl for t, q in bk[s]['pos'].items() if q and not any(o['side'] == 'SELL' and o['sleeve'] == s and o['ticker'] == t for o in P['orders'])]
     for o in O: print(f"{o['sleeve']:9} {o['side']:4} {o['ticker']:6} {o.get('budget', ''):>9} hold {o.get('hold')} | {o['reason']}")
     print('\n'.join(notes))
     if '--write' in sys.argv:
         now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); [o.update(created=now) for o in O]; have = {(o['sleeve'], o['ticker'], o['side']) for o in P['orders']}; O = [o for o in O if (o['sleeve'], o['ticker'], o['side']) not in have]
         P['vetoes'] = [v for v in P.get('vetoes', []) if v['until'] >= scan.ASOF] + [dict(name=v, made=scan.ASOF, until=(dt.date.fromisoformat(scan.ASOF) + dt.timedelta(30)).isoformat()) for v in arg('--veto')]
+        P.setdefault('cancelled', []).extend(o | dict(cancelled=now) for o in gone)
+        for f in FC['forecasts']:
+            if f['kind'] == 'up' and any(o['sleeve'] == f['sleeve'] and o['signal'] == f['made'] and o['ticker'] == f['tickers'][0] for o in gone): f['void'] = f.get('void') or f'never bought, {scan.ASOF}'
+        why = sys.argv[sys.argv.index('--why') + 1] if '--why' in sys.argv else ''; assert why or not arg('--veto'), '--veto needs --why "reason, source, link"'
+        with open(f'{ROOT}/vetoes.csv', 'a', newline='') as h:   # kept for ever, so that we can measure whether vetoes help: vetoed name against its replacement
+            w = csv.writer(h, lineterminator='\n')
+            for v in arg('--veto'):
+                t = v.split(':')[-1]
+                for s in ({o['sleeve'] for L in redo.values() for o in L if o['ticker'] == t} | {o['sleeve'] for o in partial if o['ticker'] == t}) or {v.split(':')[0] if ':' in v else ''}:
+                    was = {o['ticker'] for o in redo.get(s, [])}; w.writerow([scan.ASOF, s, t, 'veto', scan.B[t][-1][4] if t in scan.B else '', ' '.join(o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['ticker'] not in was), why])
+            for x in notes:
+                if 'skipped, correlation' in x and x.split(':')[0] not in busy: s, t = x.split(': ')[0], x.split(': ')[1].split()[0]; w.writerow([scan.ASOF, s, t, 'correlation', scan.B[t][-1][4], '', x])
         P['orders'] += O; new = forecasts(P, O, 0)
         for s, L in redo.items():
             P.setdefault('cancelled', []).extend(o | dict(cancelled=now) for o in L if (o['ticker']) not in {x['ticker'] for x in O if x['sleeve'] == s}); keep = {x['ticker'] for x in O if x['sleeve'] == s}

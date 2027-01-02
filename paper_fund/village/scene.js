@@ -1,6 +1,5 @@
 // The 3D village. Everything is built in code: no model files. Exports createScene(canvas, agents, {calm}).
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -29,8 +28,7 @@ export function createScene(canvas, agents, { calm = false } = {}) {
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.02;
   const S = new THREE.Scene(); S.fog = new THREE.Fog('#e9c9a6', 60, 190);
   const pm = new THREE.PMREMGenerator(R); S.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
-  const cam = new THREE.PerspectiveCamera(34, 1, .5, 420), ctl = new OrbitControls(cam, canvas);
-  ctl.enableDamping = true; ctl.maxPolarAngle = 1.36; ctl.minPolarAngle = .5; ctl.minDistance = 9; ctl.maxDistance = 78; ctl.enablePan = false; ctl.rotateSpeed = .55;
+  const cam = new THREE.PerspectiveCamera(34, 1, .5, 420);
   const box = (w, h, d, m, x = 0, y = 0, z = 0, p = S) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   const cyl = (a, b, h, m, x = 0, y = 0, z = 0, p = S, n = 24) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, n), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   const ball = (r, m, x = 0, y = 0, z = 0, p = S, n = 20) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, n, n * .7 | 0), m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; };
@@ -111,15 +109,30 @@ export function createScene(canvas, agents, { calm = false } = {}) {
   for (const r of Object.values(K)) { r.bot = robot(r); r.bot.g.position.copy(r.home); r.bot.g.rotation.y = r.face; }
 
   // ---------- movement ----------
-  const ring = (p, r = 5.2) => { const a = Math.atan2(p.x, p.z); return [a, V(Math.sin(a) * r, 0, Math.cos(a) * r)]; };
-  const route = (from, to) => { const [a, A] = ring(from), [b, B] = ring(to), P = []; if (Math.hypot(from.x, from.z) > 6) P.push(A); let d = ((b - a + 9.4248) % 6.2832) - 3.1416; for (let i = 1, n = Math.ceil(Math.abs(d) / .5); i < n; i++) { const t = a + d * i / n; P.push(V(Math.sin(t) * 5.2, 0, Math.cos(t) * 5.2)); } P.push(B); if (Math.hypot(to.x, to.z) > 6) P.push(to.clone()); return P; };
-  const move = (key, to) => new Promise(done => { const r = K[key]; r.path = route(r.pos, to); r.walking = true; r.done = () => { r.walking = false; r.done = null; done(); }; });
-  const beside = (k, from) => { const h = K[k].home, d = V(0, 0, 0).sub(h).setY(0).normalize(); return h.clone().add(d.multiplyScalar(1.7)); };
-  let shot = null, t0 = performance.now(), W = 1, H = 1, first = true; const wide = V(0, 21.5, 51), look = V(0, 3.6, 1);
-  const fly = (p, l, ms = 1300) => { if (calm || first) { cam.position.copy(p); ctl.target.copy(l); shot = null; } else shot = { p0: cam.position.clone(), l0: ctl.target.clone(), p, l, t: 0, ms }; };
-  const home = () => { const k = Math.max(1, 1.42 / (W / H)); follow = null; fly(wide.clone().multiplyScalar(Math.min(k, 1.5)), look.clone()); }; let follow = null;
+  let ln = 0;
+  const ring = (p, r = 5.2 + ln) => { const a = Math.atan2(p.x, p.z); return [a, V(Math.sin(a) * r, 0, Math.cos(a) * r)]; };
+  const route = (from, to) => { const [a, A] = ring(from), [b, B] = ring(to), P = []; if (Math.hypot(from.x, from.z) > 6) P.push(A); let d = ((b - a + 9.4248) % 6.2832) - 3.1416; for (let i = 1, n = Math.ceil(Math.abs(d) / .5); i < n; i++) { const t = a + d * i / n; P.push(V(Math.sin(t) * (5.2 + ln), 0, Math.cos(t) * (5.2 + ln))); } P.push(B); if (Math.hypot(to.x, to.z) > 6) P.push(to.clone()); return P; };
+  const move = (key, to) => new Promise(done => { const r = K[key]; r.done?.(); r.path = route(r.pos, to); r.walking = true; r.done = () => { r.walking = false; r.done = null; done(); }; });
+  // Every visitor of a station gets its own place in a half circle, so many can come at once.
+  const beside = (k, who) => { const h = K[k].home, used = Object.values(K).filter(r => r.key !== who && r.at === k).map(r => r.slot), s = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(i => !used.includes(i)) ?? 0; K[who].slot = s; const a = Math.atan2(-h.x, -h.z) + [0, .75, -.75, 1.5, -1.5, .38, -.38, 1.12, -1.12][s], r = s > 4 ? 3.1 : 1.9; return h.clone().add(V(Math.sin(a) * r, 0, Math.cos(a) * r)); };
+  const lane = r => r.ln ??= (Object.keys(K).indexOf(r.key) % 5 - 2) * .42;
+  let t0 = performance.now(), W = 1, H = 1, first = true;
+  // ---------- camera: one rig. f = point looked at, d = distance, y = turn, e = height angle. goal3 holds the goals, now3 follows them smoothly ----------
+  const MID = V(0, 3.6, 1), far = () => 50.1 * Math.min(1.5, Math.max(1, 1.42 / (W / H))), goal3 = { f: MID.clone(), d: 50, y: 0, e: .367 }, now3 = { f: MID.clone(), d: 50, y: 0, e: .367 }; let follow = null, lift = 0, tick = 0;
+  const lim = (v, a, b) => Math.min(b, Math.max(a, v)), setFollow = k => { if (follow === k) return; follow = k; lift = 0; api.onfocus?.(k); };
+  const home = () => { setFollow(null); goal3.f.copy(MID); goal3.d = far(); goal3.y = Math.round(now3.y / 6.28319) * 6.28319; goal3.e = .367; };
+  const focus = k => { const r = K[k]; setFollow(k); const y = r.walking ? now3.y : Math.atan2(Math.sin(r.g.rotation.y) * .8, Math.cos(r.g.rotation.y) + .35) + .25; goal3.y = now3.y + (((y - now3.y + 9.42478) % 6.28319 + 6.28319) % 6.28319) - 3.14159; goal3.e = .36; goal3.d = W < 600 ? 15 : 13; };
+  const hit = new THREE.Vector3(), flat = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  // Zoom: around the robot when one is in focus; otherwise towards the spot under the pointer. Zooming far out always ends with the whole village.
+  const zoom = (k, sx, sy) => { const d0 = goal3.d, top = far(); goal3.d = lim(goal3.d * k, follow ? 5.5 : 11, top * 1.15); if (follow) { if (goal3.d > 30) home(); return; } const q = goal3.d / d0;
+    if (k < 1 && sx != null) { const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((sx - b.left) / b.width * 2 - 1, 1 - (sy - b.top) / b.height * 2), cam); if (ray.ray.intersectPlane(flat, hit)) { hit.setY(2); if (hit.length() > 26) hit.setLength(26).setY(2); goal3.f.lerp(hit, 1 - q); } }
+    else if (k > 1) goal3.f.lerp(MID, lim((goal3.d - d0) / Math.max(1, top - d0), 0, 1)); };
+  const rig = dt => { if (follow) { const p = K[follow].pos; goal3.f.set(p.x, 1.9, p.z);   // a wall between the camera and the robot: look from higher up
+      if (tick++ % 8 === 0) { const o = V(p.x, 1.9, p.z), to = cam.position.clone().sub(o), L = to.length(); ray.set(o, to.normalize()); ray.far = L - .5; ray.near = .9; const bad = ray.intersectObjects(stations, true).length; ray.far = Infinity; ray.near = 0; lift = lim(lift + (bad ? .09 : -.012), 0, .75); } } else lift *= .9;
+    const q = calm || first ? 1 : 1 - Math.exp(-dt * 5.5), z = calm || first ? 1 : 1 - Math.exp(-dt * 7); now3.f.lerp(goal3.f, q); now3.d += (goal3.d - now3.d) * z; now3.y += (goal3.y - now3.y) * q; now3.e += (lim(goal3.e + lift, .1, 1.25) - now3.e) * q; const h = Math.cos(now3.e) * now3.d; cam.position.set(now3.f.x + Math.sin(now3.y) * h, Math.max(1.2, now3.f.y + Math.sin(now3.e) * now3.d), now3.f.z + Math.cos(now3.y) * h); cam.lookAt(now3.f); };
   const ang = (a, b, k) => a + (((b - a + 9.42478) % 6.28319) - 3.14159) * k;
-  function step(dt, t) {
+  const P = V(0, 0, 0), stations = Object.values(K).map(r => r.g);
+  function step(dt, t) { stream(t);
     const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })); hands[1].rotation.z = -ny.getMinutes() / 60 * 6.283; hands[0].rotation.z = -(ny.getHours() % 12 + ny.getMinutes() / 60) / 12 * 6.283;
     for (let i = 0; i < N; i++) { const w = wt[i]; w[0] = (w[0] + dt * .75) % 1; const q = w[0], r = q * 1.35 * w[2]; wp[i * 3] = Math.sin(w[1]) * r; wp[i * 3 + 1] = 2 + 3.1 * q * w[2] - 4.4 * q * q; wp[i * 3 + 2] = Math.cos(w[1]) * r; } wg.attributes.position.needsUpdate = true;
     const on = k => K[k].busy || K[k].state === 'work';
@@ -127,24 +140,33 @@ export function createScene(canvas, agents, { calm = false } = {}) {
     for (const k in winMat) winMat[k].emissiveIntensity += ((on(k) ? 1.5 : .05) - winMat[k].emissiveIntensity) * .05;
     for (const [m, k, L] of blink) { m.emissiveIntensity = on(k) ? (L ? 2.2 + Math.sin(t * 9) * .5 + Math.sin(t * 23) * .3 : Math.sin(t * 5) > 0 ? 3 : .3) : .35; if (L) L.intensity = on(k) ? 26 + Math.sin(t * 13) * 6 : 0; }
     for (const [A, k] of smoke) for (const s of A) { const u = s.userData; u.t = (u.t + dt * .13) % 1; s.position.set(u.p.x + u.t * 1.6 + Math.sin(u.t * 7) * .15, u.p.y + u.t * 4, u.p.z); s.scale.setScalar(.5 + u.t * 2.1); s.material.opacity = on(k) ? .55 * (1 - u.t) * Math.min(1, u.t * 8) : 0; }
-    for (const r of Object.values(K)) { const b = r.bot, w = on(r.key), p = t * 1 + r.ph; let yaw = r.face;
+    for (const r of Object.values(K)) { const b = r.bot, w = on(r.key) || r.waiting, p = t * 1 + r.ph; let yaw = r.face;
       if (r.walking) { const q = r.path[0], d = q.clone().sub(r.pos), L = Math.hypot(d.x, d.z), s = 3.6 * dt; yaw = Math.atan2(d.x, d.z); if (L <= s) { r.pos.copy(q); r.path.shift(); if (!r.path.length) r.done(); } else r.pos.add(d.multiplyScalar(s / L)); r.stride = (r.stride || 0) + dt * 8.6; const k = Math.sin(r.stride); b.legs[0][0].rotation.x = k * .62; b.legs[1][0].rotation.x = -k * .62; b.legs[0][1].rotation.x = Math.max(0, -Math.cos(r.stride)) * .8; b.legs[1][1].rotation.x = Math.max(0, Math.cos(r.stride)) * .8; if (b.mail.visible) for (const a of b.arms) { a[0].rotation.x = -.55; a[1].rotation.x = -.85; } else { b.arms[0][0].rotation.x = -k * .5; b.arms[1][0].rotation.x = k * .5; for (const a of b.arms) a[1].rotation.x = -.35; } b.body.position.y = Math.abs(Math.cos(r.stride)) * .05; b.head.rotation.set(0, 0, k * .03); }
       else { for (const l of b.legs) { l[0].rotation.x *= .8; l[1].rotation.x *= .8; } const away = r.pos.distanceTo(r.home) > 1; yaw = r.yaw ?? r.face; if (w && !away) { if (r.key === 'redteam') { const h = Math.pow(Math.abs(Math.sin(p * 2.6)), .6); b.arms[1][0].rotation.x = -.5 - h * 1.5; b.arms[1][1].rotation.x = -.3 - h * .3; b.arms[0][0].rotation.x = -.5; } else { b.arms[1][0].rotation.x = -.75 + Math.sin(p * 1.1) * .05; b.arms[1][1].rotation.x = -.8; b.arms[0][0].rotation.x = -.95 + Math.sin(p * 7) * .1; b.arms[0][1].rotation.x = -.7 + Math.sin(p * 9) * .16; } b.head.rotation.set(.2 + Math.sin(p * .9) * .06, Math.sin(p * .5) * .3, 0); b.body.position.y = Math.sin(p * 2) * .012; } else if (w) { b.head.rotation.set(0, Math.sin(p) * .12, 0); if (b.mail.visible) for (const a of b.arms) { a[0].rotation.x = -.75; a[1].rotation.x = -.8; } } else { for (const a of b.arms) { a[0].rotation.x *= .9; a[1].rotation.x += (-.1 - a[1].rotation.x) * .1; } b.head.rotation.set(.32 + Math.sin(p * .8) * .025, 0, 0); b.body.position.y = -.02 + Math.sin(p * .8) * .008; } }
       b.tool.visible = !b.mail.visible; b.g.position.copy(r.pos); b.g.rotation.y = ang(b.g.rotation.y, yaw, Math.min(1, dt * 9)); const bl = (p % 4.3) < .12; b.eye.emissiveIntensity += ((w || r.walking ? 2.4 : .25) - b.eye.emissiveIntensity) * .08; for (const e of b.eyes) e.scale.y = w || r.walking ? (bl ? .1 : 1) : .18; }
     if (sparks) { const r = K.redteam, h = on('redteam') && !r.walking && r.pos.distanceTo(r.home) < 1; sparks.visible = h; if (h) { const q = ((t + r.ph) * 2.6 / Math.PI) % 1, a = sparks.geometry.attributes.position; for (let i = 0; i < 30; i++) { const g = i * 2.4, s = .5 + (i % 7) * .22; a.setXYZ(i, Math.sin(g) * s * q, s * q * 1.6 - q * q * 1.8, Math.cos(g) * s * q); } a.needsUpdate = true; sparks.material.opacity = 1 - q; } }
   }
   function frame() { const now = performance.now(), dt = Math.min(.05, (now - t0) / 1000); t0 = now; if (document.hidden) return; step(calm ? 0 : dt, calm ? 1 : now / 1000);
-    if (shot) { shot.t = Math.min(1, shot.t + dt * 1000 / shot.ms); const e = shot.t * shot.t * (3 - 2 * shot.t); cam.position.lerpVectors(shot.p0, shot.p, e); ctl.target.lerpVectors(shot.l0, shot.l, e); if (shot.t >= 1) shot = null; } else if (follow && K[follow].walking) { const p = K[follow].pos.clone().setY(1.4), d = p.sub(ctl.target).multiplyScalar(Math.min(1, dt * 2.5)); ctl.target.add(d); cam.position.add(d); }
-    ctl.update(); R.render(S, cam); api.onframe?.(); }
-  const size = () => { W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (first) { home(); first = false; } };
-  const ro = new ResizeObserver(size); ro.observe(canvas); ctl.addEventListener('start', () => { shot = null; follow = null; });
-  const ray = new THREE.Raycaster(), at = (e, f) => { const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam); return ray.intersectObjects(pickables, true)[0]?.object.userData.key; }; let down = null;
-  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; }); canvas.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) { const k = at(e); if (k) api.onpick?.(k); } down = null; });
-  const P = V(0, 0, 0);
+    rig(dt); R.render(S, cam); api.onframe?.(); }
+  const size = () => { W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); if (first) { home(); rig(0); first = false; } else if (!follow && goal3.d > far() * .9) goal3.d = far(); };
+  const ro = new ResizeObserver(size); ro.observe(canvas);
+  const ray = new THREE.Raycaster(); ray.camera = cam; const at = (e, f) => { const b = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), cam); return ray.intersectObjects(pickables, true)[0]?.object.userData.key; }; let down = null;
+  // One finger or the mouse turns the view, two fingers or the wheel zoom. Touching nothing with a tap leaves the focus.
+  const fingers = new Map(); let pinch = 0, moved = 0;
+  canvas.addEventListener('pointerdown', e => { fingers.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); moved = fingers.size > 1 ? 99 : 0; pinch = 0; down = true; });
+  canvas.addEventListener('pointermove', e => { const o = fingers.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; o[0] = e.clientX; o[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy); if (fingers.size === 1) { if (moved > 5) { goal3.y -= dx * .006; goal3.e = lim(goal3.e + dy * .004, .12, 1.2); } } else { const [a, b] = [...fingers.values()], L = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(lim(pinch / L, .8, 1.25), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = L; } });
+  const up = e => { if (down && fingers.size === 1 && moved < 6 && e.type === 'pointerup') { const k = at(e); if (k) api.onpick?.(k); else if (follow) home(); } fingers.delete(e.pointerId); pinch = 0; if (!fingers.size) down = null; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => { const out = e.deltaY > 0; if (out && !follow && goal3.d >= far() * .98 && !e.ctrlKey) return; e.preventDefault(); const u = e.deltaMode === 1 ? 30 : 1; zoom(Math.exp(lim(e.deltaY * u, -120, 120) * (e.ctrlKey ? .009 : .0022)), e.clientX, e.clientY); }, { passive: false });
+  canvas.addEventListener('dblclick', e => { if (!at(e)) zoom(.55, e.clientX, e.clientY); });
+  // Streams of light from the robot that holds the work to the one who gets it next.
+  let links = []; const DOTS = 9, dots = new THREE.InstancedMesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 20 * DOTS), dm = new THREE.Matrix4(), dc = new THREE.Color(), dq = new THREE.Quaternion(), ds = V(1, 1, 1); dots.frustumCulled = false; dots.count = 0; S.add(dots);
+  const stream = t => { let n = 0; for (const l of links) { const a = K[l.from].pos, b = K[l.to].home, h = 3.2 + a.distanceTo(b) * .16; dc.set(l.now ? '#ffd257' : '#7ff0c0'); for (let i = 0; i < DOTS; i++) { const q = (i / DOTS + t * (l.now ? .22 : .08)) % 1, u = 1 - q; P.set(a.x * u + b.x * q, 2.9 + 4 * h * q * u * .5, a.z * u + b.z * q); ds.setScalar(.35 + Math.sin(q * 3.1416) * (l.now ? .9 : .55)); dm.compose(P, dq, ds); dots.setMatrixAt(n, dm); dots.setColorAt(n++, dc); } } dots.count = n; dots.instanceMatrix.needsUpdate = true; if (dots.instanceColor) dots.instanceColor.needsUpdate = true; };
   const api = { onframe: null, onpick: null, home,
     setState(k, s) { K[k].state = s; }, busy(k, b) { K[k].busy = b; }, carry(k, b) { K[k].bot.mail.visible = b; },
-    async visit(k, to) { const r = K[k]; r.yaw = null; await move(k, beside(to, r.pos)); const d = K[to].home.clone().sub(r.pos); r.yaw = Math.atan2(d.x, d.z); }, async back(k) { const r = K[k]; r.yaw = null; await move(k, r.home); },
-    focus(k) { const r = K[k], h = r.pos.clone(), d = V(Math.sin(r.face) * .9, .62, Math.cos(r.face) + .35).normalize().multiplyScalar(W < 600 ? 21 : 17); follow = k; fly(h.clone().add(d), h.clone().lerp(r.g.position, .45).setY(2.3)); }, track(k) { follow = k; },
+    async visit(k, to) { const r = K[k]; r.yaw = null; r.at = to; ln = lane(r); await move(k, beside(to, k)); if (r.at !== to) return; const d = K[to].home.clone().sub(r.pos); r.yaw = Math.atan2(d.x, d.z); }, async back(k) { const r = K[k]; r.yaw = null; r.at = null; ln = lane(r); await move(k, r.home); },
+    place(k, to) { const r = K[k]; r.at = to; r.pos.copy(beside(to, k)); const d = K[to].home.clone().sub(r.pos); r.yaw = Math.atan2(d.x, d.z); }, waiting(k, b) { K[k].waiting = b; }, walking(k) { return K[k].walking; },
+    links(L) { links = L.filter(l => K[l.from] && K[l.to]).slice(0, 20); },
+    focus, onfocus: null, zoom: k => zoom(k), get view() { return { d: now3.d, goal: goal3.d, follow, f: now3.f.toArray(), pos: cam.position.toArray() }; }, pos: k => K[k].pos.toArray(),
     project(k, y = 2.95) { P.copy(K[k].pos).setY(y).project(cam); return { x: (P.x + 1) / 2 * W, y: (1 - P.y) / 2 * H, on: P.z < 1 && Math.abs(P.x) < 1.02 && Math.abs(P.y) < 1.05, d: cam.position.distanceTo(K[k].pos) }; } };
   size(); R.setAnimationLoop(frame); return api;
 }

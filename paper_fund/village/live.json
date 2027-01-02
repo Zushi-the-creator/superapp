@@ -2,16 +2,95 @@
  "next": "Sun 3 Jan, 04:41 Israel",
  "agents": {
   "manager": {
-   "state": "work",
-   "at": "2027-01-02T10:15:45+00:00",
-   "task": "Checking that every agent and every shift is ready for Monday",
-   "since": "2027-01-02T10:15:45+00:00",
-   "found": "The village is live on Vercel, with the money cards on top"
+   "state": "rest",
+   "at": "2027-01-02T10:34:26+00:00",
+   "task": "Fixing the faults the robots found before Monday",
+   "since": "2027-01-02T10:34:26+00:00",
+   "found": "Ready for Monday. Faults found by five robots are fixed and tested",
+   "hist": [
+    {
+     "at": "2027-01-02T10:34:26+00:00",
+     "task": "Fixing the faults the robots found before Monday",
+     "text": "Ready for Monday. Faults found by five robots are fixed and tested",
+     "secs": 624,
+     "job": "W001",
+     "ok": true
+    },
+    {
+     "at": "2027-01-02T10:34:25+00:00",
+     "task": "Fixing the faults the robots found before Monday",
+     "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
+     "secs": 201,
+     "job": "W002",
+     "ok": true
+    },
+    {
+     "at": "2027-01-02T10:10:11+00:00",
+     "task": "Deploying the village to Vercel",
+     "text": "The village is live on Vercel",
+     "secs": null
+    },
+    {
+     "at": "2027-01-02T09:59:24+00:00",
+     "task": "Publishing the live English village",
+     "text": "Village rebuilt in 3D and in English, with live events instead of a replay",
+     "secs": null
+    },
+    {
+     "at": "2027-01-02T09:56:45Z",
+     "task": "Testing momentum outside the US",
+     "text": "Unproven in developed markets. Emerging markets deserve a deeper test",
+     "secs": null
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Run the night lab and check its result"
+    },
+    {
+     "at": "2027-01-04T13:12:00+00:00",
+     "text": "Last check before the open"
+    },
+    {
+     "at": "2027-01-04T22:12:00+00:00",
+     "text": "Book the day, then write the next orders"
+    }
+   ],
+   "avg": 412,
+   "tasks": 2,
+   "first": 2,
+   "waiting": [],
+   "done": "2027-01-02T10:34:26+00:00"
   },
   "researcher": {
    "state": "rest",
    "at": "2027-01-02T09:55:27Z",
-   "found": "Company fundamentals rejected: 6.2% a year in 2022-26 against 14.0% for XLK. Short-selling data rejected too: the edge is smaller than trading costs"
+   "found": "Company fundamentals rejected: 6.2% a year in 2022-26 against 14.0% for XLK. Short-selling data rejected too: the edge is smaller than trading costs",
+   "hist": [
+    {
+     "at": "2027-01-02T09:55:27Z",
+     "task": "Testing company reports as a stock picker",
+     "text": "Rejected. 114 variants, and the chosen one lost to XLK after 2022",
+     "secs": null
+    },
+    {
+     "at": "2027-01-02T09:46:47Z",
+     "task": "Testing short-selling data from FINRA",
+     "text": "Rejected. It gains 0.04% per trade, and a trade costs 0.10%",
+     "secs": null
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-06T02:41:00+00:00",
+     "text": "Test one new idea with a written source"
+    }
+   ],
+   "avg": null,
+   "tasks": 0,
+   "first": 0,
+   "waiting": []
   },
   "backtest": {
    "state": "rest",
@@ -19,56 +98,288 @@
    "found": "With the 50% stop, Breakout falls from 12.5% to 7.2% a year and is stopped in 16 of 18 start dates. Switch is never stopped, but came within 2 points",
    "since": "2027-01-02T10:19:11+00:00",
    "task": "Adding the 50% stop to the tests of the long strategies",
-   "done": "2027-01-02T10:19:11+00:00"
+   "done": "2027-01-02T10:19:11+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:19:11+00:00",
+     "task": "Adding the 50% stop to the tests of the long strategies",
+     "text": "Breakout drops to 7.2% a year with the 50% stop. Switch is unchanged",
+     "secs": null
+    },
+    {
+     "at": "2027-01-02T09:45:22Z",
+     "task": "Looking for what our backtests miss",
+     "text": "The 50% stop was missing. Fast momentum falls from about 20% to 7% a year",
+     "secs": null
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-07T02:41:00+00:00",
+     "text": "Try to break the latest finding"
+    }
+   ],
+   "avg": null,
+   "tasks": 0,
+   "first": 0,
+   "waiting": []
   },
   "lab": {
    "state": "rest",
    "at": "2027-01-02T09:46:00Z",
-   "found": "18 ways to build Switch, none accepted. The winners of 2016-21 were among the weakest afterwards"
+   "found": "18 ways to build Switch, none accepted. The winners of 2016-21 were among the weakest afterwards",
+   "hist": [
+    {
+     "at": "2027-01-02T09:46:00Z",
+     "task": "Testing 18 ways to build Switch",
+     "text": "None is better. The tuning was luck",
+     "secs": null
+    },
+    {
+     "at": "2027-01-02T09:41:37Z",
+     "task": "Testing Switch on real momentum ETFs",
+     "text": "It lost to XLK at every setting",
+     "secs": null
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-05T02:41:00+00:00",
+     "text": "Test one parameter of one rule"
+    }
+   ],
+   "avg": null,
+   "tasks": 0,
+   "first": 0,
+   "waiting": []
   },
   "redteam": {
    "state": "rest",
    "at": "2027-01-02T10:09:16+00:00",
    "found": "Failed the first wording of round 2. Fixed: world momentum, the comparison with XLK, missing companies, the test count",
    "since": "2027-01-02T10:09:16+00:00",
-   "task": "Attacking the conclusions of research round 2"
+   "task": "Attacking the conclusions of research round 2",
+   "hist": [
+    {
+     "at": "2027-01-02T10:09:16+00:00",
+     "task": "Attacking the conclusions of research round 2",
+     "text": "The conclusions were overstated. The main points are fixed",
+     "secs": 177
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Attack the conclusions of the week"
+    }
+   ],
+   "avg": 177,
+   "tasks": 0,
+   "first": 0,
+   "waiting": []
   },
   "news": {
-   "state": "work",
-   "at": "2027-01-02T10:15:45+00:00",
-   "found": "No mandatory veto. On watch: DELL, BE, GSK",
-   "since": "2027-01-02T10:15:45+00:00",
-   "task": "Checking news and earnings before Monday"
+   "state": "rest",
+   "at": "2027-01-02T10:24:02+00:00",
+   "found": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
+   "since": "2027-01-02T10:24:02+00:00",
+   "task": "Is everything ready for the first purchases on Monday?",
+   "done": "2027-01-02T10:24:02+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:24:02+00:00",
+     "task": "Is everything ready for the first purchases on Monday?",
+     "text": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
+     "secs": 399,
+     "job": "W001",
+     "ok": true
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-04T13:12:00+00:00",
+     "text": "Check overnight news and earnings of our stocks"
+    },
+    {
+     "at": "2027-01-04T22:12:00+00:00",
+     "text": "Check news and earnings of holdings and new names"
+    }
+   ],
+   "avg": 399,
+   "tasks": 1,
+   "first": 1,
+   "waiting": []
   },
   "data": {
-   "state": "work",
-   "at": "2027-01-02T10:15:45+00:00",
-   "found": "The filter had dropped real companies such as UNH and UPS by mistake. Fixed",
-   "since": "2027-01-02T10:15:45+00:00",
-   "task": "Checking prices for the 77 orders and the world list"
+   "state": "rest",
+   "at": "2027-01-02T10:24:31+00:00",
+   "found": "Prices match a second source on 14,364 daily bars. Partial data would pass unnoticed, so that is being fixed",
+   "since": "2027-01-02T10:24:31+00:00",
+   "task": "Checking prices for the 77 orders and the world list",
+   "done": "2027-01-02T10:24:31+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:24:31+00:00",
+     "task": "Is everything ready for the first purchases on Monday?",
+     "text": "Prices match a second source on 14,364 daily bars. Partial data would pass unnoticed, so that is being fixed",
+     "secs": 471,
+     "job": "W001",
+     "ok": true
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-04T02:41:00+00:00",
+     "text": "Check the prices of the week and missing stocks"
+    },
+    {
+     "at": "2027-01-04T22:12:00+00:00",
+     "text": "Bring the closing prices and refuse partial data"
+    }
+   ],
+   "avg": 471,
+   "tasks": 1,
+   "first": 1,
+   "waiting": []
   },
   "execution": {
-   "state": "work",
-   "at": "2027-01-02T10:15:45+00:00",
-   "found": "All 77 orders matched an independent calculation",
-   "since": "2027-01-02T10:15:45+00:00",
-   "task": "Rehearsing Monday: fills, missing prices, a split and a crash"
+   "state": "rest",
+   "at": "2027-01-02T10:24:02+00:00",
+   "found": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
+   "since": "2027-01-02T10:24:02+00:00",
+   "task": "Is everything ready for the first purchases on Monday?",
+   "done": "2027-01-02T10:24:02+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:24:02+00:00",
+     "task": "Is everything ready for the first purchases on Monday?",
+     "text": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
+     "secs": 315,
+     "job": "W001",
+     "ok": true
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-04T22:12:00+00:00",
+     "text": "Recompute every trade and compare booked prices with real ones"
+    }
+   ],
+   "avg": 315,
+   "tasks": 1,
+   "first": 1,
+   "waiting": []
   },
   "coach": {
-   "state": "work",
-   "at": "2027-01-02T10:15:45+00:00",
-   "found": "No forecast has finished yet. The first ones end on 5 Jan",
-   "since": "2027-01-02T10:15:45+00:00",
-   "task": "Checking that every forecast can be scored"
+   "state": "rest",
+   "at": "2027-01-02T10:24:02+00:00",
+   "found": "All 43 forecasts can be scored. We must start recording real fill prices on Monday",
+   "since": "2027-01-02T10:24:02+00:00",
+   "task": "Is everything ready for the first purchases on Monday?",
+   "done": "2027-01-02T10:24:02+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:24:02+00:00",
+     "task": "Is everything ready for the first purchases on Monday?",
+     "text": "All 43 forecasts can be scored. We must start recording real fill prices on Monday",
+     "secs": 278,
+     "job": "W001",
+     "ok": true
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Compare forecasts with results and look for fading rules"
+    }
+   ],
+   "avg": 278,
+   "tasks": 1,
+   "first": 1,
+   "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T10:18:42+00:00",
-   "state": "work",
-   "at": "2027-01-02T10:18:42+00:00",
-   "task": "Checking every robot, every shift and every recent claim"
+   "since": "2027-01-02T10:31:04+00:00",
+   "state": "rest",
+   "at": "2027-01-02T10:31:04+00:00",
+   "task": "Checking every robot, every shift and every recent claim",
+   "found": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
+   "done": "2027-01-02T10:31:04+00:00",
+   "hist": [
+    {
+     "at": "2027-01-02T10:31:04+00:00",
+     "task": "Are all robots and shifts doing their job?",
+     "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
+     "secs": 434,
+     "job": "W002",
+     "ok": true
+    }
+   ],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Check every robot and every shift of the week"
+    }
+   ],
+   "avg": 434,
+   "tasks": 1,
+   "first": 1,
+   "waiting": [
+    "Is everything ready for the first purchases on Monday?",
+    "Are all robots and shifts doing their job?"
+   ]
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "qa",
+   "at": "2027-01-02T10:34:26+00:00",
+   "text": "Ready for Monday. Faults found by five robots are fixed and tested",
+   "task": "Fixing the faults the robots found before Monday"
+  },
+  {
+   "who": "manager",
+   "to": "qa",
+   "at": "2027-01-02T10:34:25+00:00",
+   "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
+   "task": "Fixing the faults the robots found before Monday"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T10:31:04+00:00",
+   "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
+   "task": "Checking every robot, every shift and every recent claim"
+  },
+  {
+   "who": "data",
+   "to": "manager",
+   "at": "2027-01-02T10:24:31+00:00",
+   "text": "Prices match a second source on 14,364 daily bars. Partial data would pass unnoticed, so that is being fixed",
+   "task": "Checking prices for the 77 orders and the world list"
+  },
+  {
+   "who": "coach",
+   "to": "manager",
+   "at": "2027-01-02T10:24:02+00:00",
+   "text": "All 43 forecasts can be scored. We must start recording real fill prices on Monday",
+   "task": "Is everything ready for the first purchases on Monday?"
+  },
+  {
+   "who": "execution",
+   "to": "manager",
+   "at": "2027-01-02T10:24:02+00:00",
+   "text": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
+   "task": "Is everything ready for the first purchases on Monday?"
+  },
+  {
+   "who": "news",
+   "to": "manager",
+   "at": "2027-01-02T10:24:02+00:00",
+   "text": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
+   "task": "Is everything ready for the first purchases on Monday?"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -88,7 +399,8 @@
    "to": "manager",
    "at": "2027-01-02T10:09:16+00:00",
    "text": "The conclusions were overstated. The main points are fixed",
-   "task": "Attacking the conclusions of research round 2"
+   "task": "Attacking the conclusions of research round 2",
+   "secs": 177
   },
   {
    "who": "manager",
@@ -138,34 +450,6 @@
    "at": "2027-01-02T09:41:37Z",
    "task": "Testing Switch on real momentum ETFs",
    "text": "It lost to XLK at every setting"
-  },
-  {
-   "who": "redteam",
-   "to": "backtest",
-   "at": "2027-01-01T10:12:00Z",
-   "task": "Attacking the conclusions",
-   "text": "A stock-split bug could create a false loss. Fixed"
-  },
-  {
-   "who": "news",
-   "to": "manager",
-   "at": "2027-01-01T10:00:00Z",
-   "task": "Checking news on 30 stocks",
-   "text": "No mandatory veto. DELL, BE and GSK on watch"
-  },
-  {
-   "who": "execution",
-   "to": "manager",
-   "at": "2027-01-01T10:00:00Z",
-   "task": "Recomputing every order",
-   "text": "77 orders matched"
-  },
-  {
-   "who": "data",
-   "to": "researcher",
-   "at": "2027-01-01T10:00:00Z",
-   "task": "Comparing prices with a second source",
-   "text": "16 stocks match. 72 dropped by mistake are back"
   }
  ],
  "research": [
@@ -174,12 +458,6 @@
    "verdict": "Weaker than XLK.",
    "text": "With our 50% stop it made 7.2% a year in the backtest against 19.8% for XLK, and was stopped in 16 of 18 start dates. It keeps running on paper as a comparison.",
    "mark": "no"
-  },
-  {
-   "mark": "mid",
-   "name": "Momentum around the world",
-   "verdict": "Unproven.",
-   "text": "2009-26, before tax, with an assumed cost of 3% a year. Large winners in developed markets outside the US: 5.4% a year against 8.8% for their market, and about equal before costs. Emerging markets: 10.5% against 9.4%, worth a deeper test."
   },
   {
    "mark": "no",
@@ -237,12 +515,12 @@
   "best_note": "28.3% a year against 19.8% for XLK. Not proven",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
-  "stocks": 13475,
-  "countries": 44,
+  "stocks": 5332,
+  "ranked": 1900,
   "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:19:11+00:00",
+ "updated": "2027-01-02T10:34:26+00:00",
  "books": [
   {
    "name": "Mix",
@@ -305,5 +583,78 @@
    "ref": 1
   }
  ],
- "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. Every strategy includes the 50% stop, then stays in cash."
+ "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. Every strategy includes the 50% stop, then stays in cash.",
+ "jobs": [
+  {
+   "id": "W001",
+   "kind": "ready",
+   "title": "Is everything ready for the first purchases on Monday?",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "news",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "coach",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "qa",
+     "n": 2,
+     "s": "wait"
+    }
+   ],
+   "at": "2027-01-02T10:34:26+00:00",
+   "last": "Ready for Monday. Faults found by five robots are fixed and tested",
+   "by": "manager",
+   "done": null
+  },
+  {
+   "id": "W002",
+   "kind": "fault",
+   "title": "Are all robots and shifts doing their job?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "qa",
+     "n": 2,
+     "s": "wait"
+    }
+   ],
+   "at": "2027-01-02T10:34:25+00:00",
+   "last": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
+   "by": "manager",
+   "done": null
+  }
+ ],
+ "places": {
+  "manager": "qa"
+ },
+ "feeds": {}
 }

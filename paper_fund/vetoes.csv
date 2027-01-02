@@ -1,0 +1,3 @@
+signal_date,book,ticker,type,last_close,replacement,reason
+2026-12-31,breakout,FFIV,veto,,,rating 3.31 on our scale (Finviz)
+2026-12-31,breakout,FTNT,veto,,,rating 3.12 on our scale (Finviz)

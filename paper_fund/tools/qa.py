@@ -12,17 +12,21 @@ def chk(c, ok, no, s='FAIL'): say('OK', ok) if c else say(s, no)
 now = dt.datetime.now(ZoneInfo('America/New_York')); utc = dt.datetime.now(dt.timezone.utc); age = lambda t: (utc - dt.datetime.fromisoformat(t.replace('Z', '+00:00'))).total_seconds() / 86400
 d = now.date() if now.hour >= 19 else now.date() - dt.timedelta(1)          # the 17:12 run must be finished by 19:00
 while d.weekday() > 4 or str(d) in HOL: d -= dt.timedelta(1)
-last = str(d); P = j('portfolio.json'); F = j('forecasts.json'); L = j('village/live.json')
+P = j('portfolio.json')
+if now.hour >= 16 and P['last_mark']['asof'] == str(now.date()): d = now.date()   # the close already ran today
+last = str(d); F = j('forecasts.json'); L = j('village/live.json')
 # 1. shifts
 chk(P['last_mark']['asof'] == last, f'daily close is up to date ({last})', f"daily close did not run: marked {P['last_mark']['asof']}, last session {last}")
 S = [r['signal_date'] for r in csv.DictReader(open(R + '/shadow_picks.csv'))]; chk(max(S) == last, 'shadow lab up to date', f'shadow lab stops at {max(S)}')
 if P['trades']: E = [r['date'] for r in csv.DictReader(open(R + '/equity.csv'))]; chk(E[-1] == last and len(E) == len(set(E)), 'equity.csv up to date', f'equity.csv ends at {E[-1]} or repeats a date')
-sn = sorted(glob.glob(R + '/snapshots/*.csv')); chk(sn and (utc.date() - dt.date.fromisoformat(sn[-1][-14:-4])).days <= 8, f'analyst snapshot is fresh ({len(sn)} saved)', 'weekly analyst snapshot is missing: this history cannot be rebuilt later')
+sn = sorted(glob.glob(R + '/snapshots/*.csv')); chk(sn and (utc.date() - dt.date.fromisoformat(sn[-1][-14:-4])).days <= 8 and len(open(sn[-1]).readlines()) > 500, f'analyst snapshot is fresh ({len(sn)} saved)', 'weekly analyst snapshot is missing: this history cannot be rebuilt later')
 # 2. agents
 A = {os.path.basename(f)[:-3]: open(f).read() for f in glob.glob(G + '/.claude/agents/fund-*.md')}; RT = open(R + '/ROUTINE.md').read()
 for n, s in A.items():
     if not re.match(rf'---\nname: {n}\ndescription: .+\ntools: .+\n---\n', s) or 'READ-ONLY' not in s or n not in RT: say('FAIL', f'{n}: broken header, no read-only limit, or not in ROUTINE.md')
-chk(len(A) == 9, f'{len(A)} agent files', f'{len(A)} agent files, expected 9')
+chk(len(A) == 9 and len(L['agents']) == 10, '9 agent files, 10 robots', f'{len(A)} agent files and {len(L["agents"])} robots, expected 9 and 10')
+fl = subprocess.run([sys.executable, T + '/flow.py', 'check'], capture_output=True, text=True); chk(not fl.returncode, f'no stuck job ({len(fl.stdout.splitlines())} open)', fl.stdout.strip())
+for w in P['last_mark'].get('warnings', []): say('WARN', 'engine: ' + w)
 for k, a in L['agents'].items():
     if a['state'] == 'work' and age(a['at']) > 3 / 24: say('FAIL', f'{k}: marked as working for {age(a["at"]) * 24:.0f} hours')
     elif age(a.get('done', a['at'])) > 9: say('WARN', f'{k}: nothing delivered for {age(a.get("done", a["at"])):.0f} days')
@@ -32,16 +36,20 @@ q = [o for o in P['orders'] if o['side'] == 'BUY']; chk(all(o['signal'] == last 
 by = {}; [by.__setitem__(o['sleeve'], by.get(o['sleeve'], 0) + o['budget']) for o in q]; chk(all(v <= P['start_capital'][s] * 3 for s, v in by.items()) and (P['trades'] or all(v <= P['start_capital'][s] for s, v in by.items())), 'order budgets fit the books', f'order budgets are too large: {by}')
 chk(len({(o['sleeve'], o['ticker'], o['side']) for o in P['orders']}) == len(P['orders']), 'no duplicate orders', 'duplicate orders')
 # 4. history only grows
-H = git('log', '--format=%h', '--reverse', '--', 'paper_fund/portfolio.json').split(); prev = []; pf = []; okh = True
-for h in H[-60:]:
-    t = json.loads(git('show', f'{h}:paper_fund/portfolio.json'))['trades']; okh &= t[:len(prev)] == prev; prev = t
-okh &= P['trades'][:len(prev)] == prev; J = git('log', '--format=%h', '--reverse', '--', 'paper_fund/journal.md').split(); ids = lambda s: re.findall(r'\bJ\d{3}\b', s); a = ids(open(R + '/journal.md').read()); okh &= all(set(ids(git('show', f'{h}:paper_fund/journal.md'))) <= set(a) for h in J)
-chk(okh, 'past trades and journal entries are intact', 'a past trade or journal entry was changed or removed')
+def grows(f, get):   # every committed version, and the file on disk, must begin with the version before it
+    prev = None
+    for h in git('log', '--format=%h', '--reverse', '--', f'paper_fund/{f}').split() + [None]:
+        t = get(git('show', f'{h}:paper_fund/{f}') if h else open(f'{R}/{f}', encoding='utf8').read())
+        if prev is not None and t[:len(prev)] != prev and f'{f}@{h}' not in KNOWN: return f'{f} at {h or "disk"}'
+        prev = t
+KNOWN = set(); txt = lambda s: s.rstrip(); fc = lambda s: [{k: v for k, v in x.items() if k not in ('result', 'brier', 'void')} for x in json.loads(s)['forecasts']]
+H = [x for x in (grows('portfolio.json', lambda s: json.loads(s)['trades']), grows('forecasts.json', fc), *(grows(f, txt) for f in ('journal.md', 'equity.csv', 'shadow_picks.csv', 'vetoes.csv', 'fills_quotes.csv') if os.path.exists(f'{R}/{f}')), grows('flow.json', lambda s: [e for x in json.loads(s)[:1] for e in x['events']])) if x]; okh = not H
+chk(okh, 'history only grows: trades, forecasts, journal, equity, picks, vetoes', f'history was changed: {H}')
 def sessions(a):   # trading sessions after day a, up to the last finished one
     x = dt.date.fromisoformat(a); return sum(1 for i in range(1, (d - x).days + 1) if (y := x + dt.timedelta(i)).weekday() < 5 and str(y) not in HOL)
 late = [f for f in F['forecasts'] if 'result' not in f and 'void' not in f and sessions(f['made']) > f['hold'] + 2]; chk(not late, f"{len(F['forecasts'])} forecasts, none overdue", f'{len(late)} forecasts are overdue and not scored')
 # 5. saved and visible
-subprocess.run(['git', '-C', G, 'fetch', '-q', 'origin', BR]); chk(not git('status', '--porcelain', 'paper_fund', '.claude/agents').strip(), 'all work is committed', 'uncommitted work: it is lost if the container closes', 'WARN')
+net = subprocess.run(['git', '-C', G, 'fetch', '-q', 'origin', BR]).returncode == 0; chk(net, 'GitHub answers', 'GitHub does not answer: cannot tell whether the work is saved'); chk(not git('status', '--porcelain', 'paper_fund', '.claude/agents').strip(), 'all work is committed', 'uncommitted work: it is lost if the container closes', 'WARN')
 chk(git('rev-parse', 'HEAD') == git('rev-parse', f'origin/{BR}'), 'everything is pushed', 'local and remote branches differ')
 sha = lambda b: hashlib.sha1(b).hexdigest()
 try:

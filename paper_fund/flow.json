@@ -1,0 +1,119 @@
+[
+ {
+  "id": "W001",
+  "kind": "ready",
+  "title": "Is everything ready for the first purchases on Monday?",
+  "who": null,
+  "events": [
+   {
+    "at": "2027-01-02T10:15:45+00:00",
+    "who": "manager",
+    "act": "open",
+    "text": "Is everything ready for the first purchases on Monday?"
+   },
+   {
+    "at": "2027-01-02T10:24:02+00:00",
+    "who": "news",
+    "act": "send",
+    "n": 0,
+    "text": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
+    "to": "manager",
+    "evidence": "report of 2027-01-02, 30 names checked",
+    "secs": 399
+   },
+   {
+    "at": "2027-01-02T10:24:02+00:00",
+    "who": "execution",
+    "act": "send",
+    "n": 0,
+    "text": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
+    "to": "manager",
+    "evidence": "231 rows matched against a separate ledger",
+    "secs": 315
+   },
+   {
+    "at": "2027-01-02T10:24:02+00:00",
+    "who": "coach",
+    "act": "send",
+    "n": 0,
+    "text": "All 43 forecasts can be scored. We must start recording real fill prices on Monday",
+    "to": "manager",
+    "evidence": "simulation of 93 sessions",
+    "secs": 278
+   },
+   {
+    "at": "2027-01-02T10:24:02+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Fixing the faults the robots found before Monday"
+   },
+   {
+    "at": "2027-01-02T10:24:31+00:00",
+    "who": "data",
+    "act": "send",
+    "n": 0,
+    "text": "Prices match a second source on 14,364 daily bars. Partial data would pass unnoticed, so that is being fixed",
+    "to": "manager",
+    "evidence": "55 ordered tickers against stockanalysis.com",
+    "secs": 471
+   },
+   {
+    "at": "2027-01-02T10:24:31+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Fixing the faults the robots found before Monday"
+   },
+   {
+    "at": "2027-01-02T10:34:26+00:00",
+    "who": "manager",
+    "act": "send",
+    "n": 1,
+    "text": "Ready for Monday. Faults found by five robots are fixed and tested",
+    "to": "qa",
+    "evidence": "four engine tests and qa.py"
+   }
+  ]
+ },
+ {
+  "id": "W002",
+  "kind": "fault",
+  "title": "Are all robots and shifts doing their job?",
+  "who": "qa",
+  "events": [
+   {
+    "at": "2027-01-02T10:24:02+00:00",
+    "who": "qa",
+    "act": "open",
+    "text": "Are all robots and shifts doing their job?"
+   },
+   {
+    "at": "2027-01-02T10:31:04+00:00",
+    "who": "qa",
+    "act": "send",
+    "n": 0,
+    "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
+    "to": "manager",
+    "evidence": "18 deliberate breaks in a copy, 5 claims reproduced",
+    "secs": 434
+   },
+   {
+    "at": "2027-01-02T10:31:04+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Fixing the faults the robots found before Monday"
+   },
+   {
+    "at": "2027-01-02T10:34:25+00:00",
+    "who": "manager",
+    "act": "send",
+    "n": 1,
+    "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
+    "to": "qa",
+    "evidence": "four engine tests pass, test_edge.py extended"
+   }
+  ]
+ }
+]
