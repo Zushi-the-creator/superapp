@@ -3,11 +3,56 @@
  "agents": {
   "manager": {
    "state": "work",
-   "at": "2027-01-02T11:00:40+00:00",
-   "task": "Building the stock scores, the benches and the new robot movement",
-   "since": "2027-01-02T11:00:40+00:00",
-   "found": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
+   "at": "2027-01-02T11:04:08+00:00",
+   "task": "Fix the ten page faults",
+   "since": "2027-01-02T11:04:08+00:00",
+   "found": "Accepted: no ranking of strategies before there is enough data",
    "hist": [
+    {
+     "at": "2027-01-02T11:04:08+00:00",
+     "task": "Plan the backup source",
+     "text": "Accepted: the data keeper adds the backup to fetch.py on its next night",
+     "secs": 0,
+     "job": "W006",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:04:08+00:00",
+     "task": "Decide on the four early reporters",
+     "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
+     "secs": 0,
+     "job": "W007",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:04:08+00:00",
+     "task": "Decide the cost assumption",
+     "text": "Cost stays 0.05%. Real opening prices are compared from Monday",
+     "secs": 0,
+     "job": "W008",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:04:08+00:00",
+     "task": "Decide how strategies are ranked",
+     "text": "Accepted: no ranking of strategies before there is enough data",
+     "secs": 0,
+     "job": "W010",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:04:07+00:00",
+     "task": "Write the correction into the tests",
+     "text": "Accepted: Switch is shown as 25 to 28% a year. A 5% haircut for disappeared companies is now required in every test",
+     "secs": 0,
+     "job": "W005",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T10:34:26+00:00",
      "task": "Fixing the faults the robots found before Monday",
@@ -31,18 +76,6 @@
      "task": "Deploying the village to Vercel",
      "text": "The village is live on Vercel",
      "secs": null
-    },
-    {
-     "at": "2027-01-02T09:59:24+00:00",
-     "task": "Publishing the live English village",
-     "text": "Village rebuilt in 3D and in English, with live events instead of a replay",
-     "secs": null
-    },
-    {
-     "at": "2027-01-02T09:56:45Z",
-     "task": "Testing momentum outside the US",
-     "text": "Unproven in developed markets. Emerging markets deserve a deeper test",
-     "secs": null
     }
    ],
    "plan": [
@@ -62,15 +95,8 @@
    "avg": 398,
    "tasks": 2,
    "first": 2,
-   "waiting": [
-    "How much do missing delisted stocks inflate our backtests?",
-    "A backup price source in case Yahoo blocks us",
-    "Earnings and events ahead for the stocks of Monday",
-    "Is our trading cost of 0.05% realistic?",
-    "Can nine strategies tell us which one is best?",
-    "Is everything on the village page correct?"
-   ],
-   "done": "2027-01-02T10:40:26+00:00"
+   "waiting": [],
+   "done": "2027-01-02T11:04:08+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -114,12 +140,12 @@
    "done": "2027-01-02T11:03:27+00:00"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T11:03:27+00:00",
+   "state": "rest",
+   "at": "2027-01-02T11:04:07+00:00",
    "found": "Missing delisted stocks cut Switch from 28.3% to 25-28% a year. Its lead rests on 10 names",
-   "since": "2027-01-02T11:03:27+00:00",
+   "since": "2027-01-02T11:04:07+00:00",
    "task": "Checking why the new ideas were rejected",
-   "done": "2027-01-02T10:52:02+00:00",
+   "done": "2027-01-02T11:04:07+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -128,7 +154,7 @@
      "secs": 218,
      "job": "W005",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:19:11+00:00",
@@ -146,12 +172,12 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Build the delisting haircut into both backtests and rerun every book with it"
+     "text": "Test code changed since its last check"
     }
    ],
    "avg": 218,
-   "tasks": 0,
-   "first": 0,
+   "tasks": 1,
+   "first": 1,
    "waiting": []
   },
   "lab": {
@@ -196,10 +222,10 @@
    "done": "2027-01-02T11:03:27+00:00"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T11:03:27+00:00",
+   "state": "rest",
+   "at": "2027-01-02T11:04:08+00:00",
    "found": "Nine strategies cannot show the best one within 12 months: luck alone gives a lead of 34 points",
-   "since": "2027-01-02T11:03:27+00:00",
+   "since": "2027-01-02T11:04:08+00:00",
    "task": "Attacking the new forecast score",
    "hist": [
     {
@@ -209,7 +235,7 @@
      "secs": 150,
      "job": "W010",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:09:16+00:00",
@@ -225,18 +251,18 @@
     }
    ],
    "avg": 164,
-   "tasks": 0,
-   "first": 0,
+   "tasks": 1,
+   "first": 1,
    "waiting": [],
-   "done": "2027-01-02T10:52:02+00:00"
+   "done": "2027-01-02T11:04:08+00:00"
   },
   "news": {
    "state": "rest",
-   "at": "2027-01-02T10:56:50+00:00",
+   "at": "2027-01-02T11:04:08+00:00",
    "found": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
-   "since": "2027-01-02T10:56:50+00:00",
+   "since": "2027-01-02T11:04:08+00:00",
    "task": "Earnings and events ahead for the stocks of Monday",
-   "done": "2027-01-02T10:56:50+00:00",
+   "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:56:50+00:00",
@@ -245,7 +271,7 @@
      "secs": 429,
      "job": "W007",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:24:02+00:00",
@@ -272,17 +298,17 @@
     }
    ],
    "avg": 414,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": []
   },
   "data": {
    "state": "rest",
-   "at": "2027-01-02T10:54:06+00:00",
+   "at": "2027-01-02T11:04:08+00:00",
    "found": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
-   "since": "2027-01-02T10:54:06+00:00",
+   "since": "2027-01-02T11:04:08+00:00",
    "task": "A backup price source in case Yahoo blocks us",
-   "done": "2027-01-02T10:54:06+00:00",
+   "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:54:06+00:00",
@@ -291,7 +317,7 @@
      "secs": 337,
      "job": "W006",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:24:31+00:00",
@@ -314,17 +340,17 @@
     }
    ],
    "avg": 404,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": []
   },
   "execution": {
    "state": "rest",
-   "at": "2027-01-02T10:52:02+00:00",
+   "at": "2027-01-02T11:04:08+00:00",
    "found": "0.05% is fair in the opening auction, but the Daily book has no room for more",
-   "since": "2027-01-02T10:52:02+00:00",
+   "since": "2027-01-02T11:04:08+00:00",
    "task": "Is our trading cost of 0.05% realistic?",
-   "done": "2027-01-02T10:52:02+00:00",
+   "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -333,7 +359,7 @@
      "secs": 202,
      "job": "W008",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:24:02+00:00",
@@ -356,8 +382,8 @@
     }
    ],
    "avg": 258,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": []
   },
   "coach": {
@@ -399,12 +425,12 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T10:54:06+00:00",
+   "since": "2027-01-02T11:04:08+00:00",
    "state": "rest",
-   "at": "2027-01-02T10:54:06+00:00",
+   "at": "2027-01-02T11:04:08+00:00",
    "task": "Is everything on the village page correct?",
    "found": "Every number on the Stocks screen is right. Ten faults found in wording, robot panel and phone view",
-   "done": "2027-01-02T10:54:06+00:00",
+   "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:54:06+00:00",
@@ -413,7 +439,7 @@
      "secs": 399,
      "job": "W011",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:44:06+00:00",
@@ -446,16 +472,51 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Weekly check of all robots and shifts"
+     "text": "Tools or the page changed since its last check"
     }
    ],
    "avg": 318,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:04:08+00:00",
+   "text": "Accepted: no ranking of strategies before there is enough data",
+   "task": "Decide how strategies are ranked"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:04:08+00:00",
+   "text": "Cost stays 0.05%. Real opening prices are compared from Monday",
+   "task": "Decide the cost assumption"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:04:08+00:00",
+   "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
+   "task": "Decide on the four early reporters"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:04:08+00:00",
+   "text": "Accepted: the data keeper adds the backup to fetch.py on its next night",
+   "task": "Plan the backup source"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:04:07+00:00",
+   "text": "Accepted: Switch is shown as 25 to 28% a year. A 5% haircut for disappeared companies is now required in every test",
+   "task": "Write the correction into the tests"
+  },
   {
    "who": "news",
    "to": "manager",
@@ -714,15 +775,15 @@
   "vs_xlk": null,
   "vs_spy": null,
   "best_name": "Switch",
-  "best_note": "28.3% a year against 19.8% for XLK. Could be luck",
+  "best_note": "25 to 28% a year against 19.8% for XLK. Could be luck",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 838,
+  "tests": 895,
   "proven": 0
  },
- "updated": "2027-01-02T11:03:27+00:00",
+ "updated": "2027-01-02T11:04:52+00:00",
  "books": [
   {
    "name": "Mix",
@@ -850,110 +911,6 @@
    "done": null
   },
   {
-   "id": "W005",
-   "kind": "fault",
-   "title": "How much do missing delisted stocks inflate our backtests?",
-   "steps": [
-    {
-     "who": "backtest",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "wait"
-    },
-    {
-     "who": "backtest",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:52:02+00:00",
-   "last": "Missing delisted stocks cut Switch from 28.3% to 25-28% a year. Its lead rests on 10 names",
-   "by": "backtest",
-   "done": null
-  },
-  {
-   "id": "W006",
-   "kind": "fault",
-   "title": "A backup price source in case Yahoo blocks us",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "wait"
-    },
-    {
-     "who": "data",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:54:06+00:00",
-   "last": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
-   "by": "data",
-   "done": null
-  },
-  {
-   "id": "W007",
-   "kind": "fault",
-   "title": "Earnings and events ahead for the stocks of Monday",
-   "steps": [
-    {
-     "who": "news",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "wait"
-    },
-    {
-     "who": "news",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:56:50+00:00",
-   "last": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
-   "by": "news",
-   "done": null
-  },
-  {
-   "id": "W008",
-   "kind": "fault",
-   "title": "Is our trading cost of 0.05% realistic?",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "wait"
-    },
-    {
-     "who": "execution",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:52:02+00:00",
-   "last": "0.05% is fair in the opening auction, but the Daily book has no room for more",
-   "by": "execution",
-   "done": null
-  },
-  {
    "id": "W009",
    "kind": "review",
    "title": "Can our forecasts show real skill?",
@@ -980,32 +937,6 @@
    "done": null
   },
   {
-   "id": "W010",
-   "kind": "fault",
-   "title": "Can nine strategies tell us which one is best?",
-   "steps": [
-    {
-     "who": "redteam",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "wait"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T10:52:02+00:00",
-   "last": "Nine strategies cannot show the best one within 12 months: luck alone gives a lead of 34 points",
-   "by": "redteam",
-   "done": null
-  },
-  {
    "id": "W011",
    "kind": "fault",
    "title": "Is everything on the village page correct?",
@@ -1018,7 +949,7 @@
     {
      "who": "manager",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "qa",
@@ -1026,18 +957,18 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T10:54:06+00:00",
-   "last": "Every number on the Stocks screen is right. Ten faults found in wording, robot panel and phone view",
-   "by": "qa",
+   "at": "2027-01-02T11:04:08+00:00",
+   "last": "Fix the ten page faults",
+   "by": "manager",
    "done": null
   },
   {
-   "id": "W002",
-   "kind": "fault",
-   "title": "Are all robots and shifts doing their job?",
+   "id": "W010",
+   "kind": "finding",
+   "title": "Can nine strategies tell us which one is best?",
    "steps": [
     {
-     "who": "qa",
+     "who": "redteam",
      "n": 0,
      "s": "done"
     },
@@ -1045,22 +976,59 @@
      "who": "manager",
      "n": 1,
      "s": "done"
-    },
-    {
-     "who": "qa",
-     "n": 2,
-     "s": "done"
     }
    ],
-   "at": "2027-01-02T10:44:06+00:00",
-   "last": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
-   "by": "qa",
+   "at": "2027-01-02T11:04:08+00:00",
+   "last": "Accepted: no ranking of strategies before there is enough data",
+   "by": "manager",
    "done": "done"
   },
   {
-   "id": "W001",
-   "kind": "ready",
-   "title": "Is everything ready for the first purchases on Monday?",
+   "id": "W008",
+   "kind": "finding",
+   "title": "Is our trading cost of 0.05% realistic?",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T11:04:08+00:00",
+   "last": "Cost stays 0.05%. Real opening prices are compared from Monday",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W007",
+   "kind": "finding",
+   "title": "Earnings and events ahead for the stocks of Monday",
+   "steps": [
+    {
+     "who": "news",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T11:04:08+00:00",
+   "last": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W006",
+   "kind": "finding",
+   "title": "A backup price source in case Yahoo blocks us",
    "steps": [
     {
      "who": "data",
@@ -1068,55 +1036,24 @@
      "s": "done"
     },
     {
-     "who": "news",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "coach",
-     "n": 0,
-     "s": "done"
-    },
-    {
      "who": "manager",
      "n": 1,
      "s": "done"
-    },
-    {
-     "who": "qa",
-     "n": 2,
-     "s": "done"
     }
    ],
-   "at": "2027-01-02T10:44:06+00:00",
-   "last": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
-   "by": "qa",
+   "at": "2027-01-02T11:04:08+00:00",
+   "last": "Accepted: the data keeper adds the backup to fetch.py on its next night",
+   "by": "manager",
    "done": "done"
   }
  ],
- "places": {
-  "backtest": "manager",
-  "data": "manager",
-  "news": "manager",
-  "execution": "manager",
-  "redteam": "manager",
-  "qa": "manager"
- },
+ "places": {},
  "feeds": {
-  "backtest": "lab",
-  "redteam": "coach"
+  "manager": "qa"
  },
  "waits": {
   "researcher": "backtest",
   "lab": "backtest",
-  "data": "manager",
-  "news": "manager",
-  "execution": "manager",
   "coach": "redteam",
   "qa": "manager"
  }

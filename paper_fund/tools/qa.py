@@ -45,7 +45,7 @@ def grows(f, get):   # every committed version, and the file on disk, must begin
         prev = t
 KNOWN = {'audits.md@728ab8e'};   # a section was inserted in the middle, no line was removed
 txt = lambda s: s.rstrip(); fc = lambda s: [{k: v for k, v in x.items() if k not in ('result', 'brier', 'void')} for x in json.loads(s)['forecasts']]
-H = [x for x in (grows('portfolio.json', lambda s: json.loads(s)['trades']), grows('forecasts.json', fc), *(grows(f, txt) for f in ('journal.md', 'equity.csv', 'shadow_picks.csv', 'vetoes.csv', 'fills_quotes.csv') if os.path.exists(f'{R}/{f}')), grows('audits.md', txt), *(grows('flow.json', lambda s, i=i: (json.loads(s)[i:i + 1] or [dict(events=[])])[0]['events']) for i in range(len(j('flow.json'))))) if x] + [f'{f} is missing' for f in git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'paper_fund').split() if f.startswith('paper_fund/') and not os.path.exists(f"{R}/{f[11:]}")]; okh = not H
+H = [x for x in (grows('portfolio.json', lambda s: json.loads(s)['trades']), grows('forecasts.json', fc), *(grows(f, txt) for f in ('journal.md', 'equity.csv', 'shadow_picks.csv', 'vetoes.csv', 'odds.csv', 'fills_quotes.csv') if os.path.exists(f'{R}/{f}')), grows('audits.md', txt), *(grows('flow.json', lambda s, i=i: (json.loads(s)[i:i + 1] or [dict(events=[])])[0]['events']) for i in range(len(j('flow.json'))))) if x] + [f'{f} is missing' for f in git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'paper_fund').split() if f.startswith('paper_fund/') and not os.path.exists(f"{R}/{f[11:]}")]; okh = not H
 chk(okh, 'history only grows: trades, forecasts, journal, equity, picks, vetoes', f'history was changed: {H}')
 def sessions(a):   # trading sessions after day a, up to the last finished one
     x = dt.date.fromisoformat(a); return sum(1 for i in range(1, (d - x).days + 1) if (y := x + dt.timedelta(i)).weekday() < 5 and str(y) not in HOL)
@@ -55,7 +55,7 @@ net = subprocess.run(['git', '-C', G, 'fetch', '-q', 'origin', BR]).returncode =
 chk(git('rev-parse', 'HEAD') == git('rev-parse', f'origin/{BR}'), 'everything is pushed', 'local and remote branches differ')
 sha = lambda b: hashlib.sha1(b).hexdigest()
 try:
-    V = 'https://robot-village.vercel.app/'; x = {f: requests.get(V + f, timeout=20) for f in ('', 'scene.js')}; chk(all(r.ok for r in x.values()), 'public page answers', 'public page is down')
+    V = 'https://robot-village.vercel.app/'; x = {f: requests.get(V + f, timeout=20) for f in ('', 'scene.js', 'robot.js')}; chk(all(r.ok for r in x.values()), 'public page answers', 'public page is down')
     chk(all(sha(r.content) == sha(open(f'{R}/village/{f or "index.html"}', 'rb').read()) for f, r in x.items()), 'public page runs the current code', 'public page runs older code than the repository', 'WARN')
     r = requests.get(f'https://raw.githubusercontent.com/Zushi-the-creator/superapp/{BR}/paper_fund/village/live.json', timeout=20).json(); chk(abs(age(r['updated']) - age(L['updated'])) < 1 / 48, 'public data is current', 'public data is behind by more than 30 minutes', 'WARN')
 except Exception as e: say('WARN', f'public page not checked: {type(e).__name__}')

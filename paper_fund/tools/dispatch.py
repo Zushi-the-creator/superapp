@@ -3,7 +3,7 @@
   dispatch.py add WHO VALUE "task" "why"        new improvement item (value 1-3), from a report or from the robot itself
   dispatch.py done ID "result"                  close an item (also a negative result)
 Order for each robot: 1 need = something happened that only it can handle; 2 self = its own work was returned too often, so it improves its method; 3 improve = the most valuable open item of research/backlog.json;
-4 propose = no item is left, so it suggests its next improvement (at most once in 7 days); 5 rest. A robot is never sent twice for the same event: an event counts only if it is newer than the robot's last delivery."""
+4 propose = no item is left, so it suggests its next improvement (at most once in 7 days; the researcher every night, it always searches); 5 rest. A robot is never sent twice for the same event: an event counts only if it is newer than the robot's last delivery."""
 import sys, os, json, csv, subprocess, datetime as dt
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, R + '/tools'); FN = R + '/research/backlog.json'
 import flow
@@ -40,7 +40,7 @@ def choose(k, J=None):
     B = sorted((b for b in B if not b.get('done')), key=lambda b: (-b['value'], b['made']))
     if B: return dict(who=k, mode='improve', task=B[0]['task'], why=B[0]['why'], id=B[0]['id'])
     p = max((stamp(b['made']) for b in backlog() if b['who'] == k), default=None)
-    if p is None or (dt.datetime.now(dt.timezone.utc) - p).days >= 7: return dict(who=k, mode='propose', task='Look for the next improvement in its field', why='its list is empty')
+    if k == 'researcher' or p is None or (dt.datetime.now(dt.timezone.utc) - p).days >= 7: return dict(who=k, mode='propose', task='Look for the next improvement in its field', why='its list is empty')
     return dict(who=k, mode='rest', task='', why='nothing needs it')
 def main(a):
     B = backlog(); now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')

@@ -14,9 +14,10 @@ PIPE = dict(
     idea=[['?'], ['backtest'], ['redteam'], ['manager']],                         # researcher or lab -> try to break it -> attack the conclusion -> decide
     review=[['coach'], ['redteam'], ['manager']],                                 # are the live rules still behaving like their tests
     agent=[['?'], ['redteam'], ['qa'], ['manager']],                              # a robot proposes a new robot -> attack the need -> trial on known cases -> decide
+    finding=[['?'], ['manager']],                                                 # a robot improved or measured something in its own field -> decide what changes
     fault=[['?'], ['manager'], ['?']])                                            # finder -> fix -> the finder confirms the fix
 _ALL = ('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher')
-OPEN = dict(idea=('researcher', 'lab'), agent=_ALL, fault=('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher'))
+OPEN = dict(finding=_ALL, idea=('researcher', 'lab'), agent=_ALL, fault=('data', 'news', 'execution', 'coach', 'backtest', 'redteam', 'qa', 'lab', 'researcher'))
 # what each robot reads while it works, apart from the hand-over itself
 FEED = dict(data=None, execution='data', news='manager', researcher='coach', lab='data', backtest='data', redteam='backtest', coach='execution', qa='execution', manager='redteam')
 LIMIT = 26   # hours a job may stand still

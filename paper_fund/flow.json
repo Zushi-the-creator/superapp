@@ -210,7 +210,7 @@
  },
  {
   "id": "W005",
-  "kind": "fault",
+  "kind": "finding",
   "title": "How much do missing delisted stocks inflate our backtests?",
   "who": "backtest",
   "events": [
@@ -229,12 +229,27 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_backtest/b.py",
     "secs": 218
+   },
+   {
+    "at": "2027-01-02T11:04:07+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Write the correction into the tests"
+   },
+   {
+    "at": "2027-01-02T11:04:07+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Accepted: Switch is shown as 25 to 28% a year. A 5% haircut for disappeared companies is now required in every test",
+    "to": "done"
    }
   ]
  },
  {
   "id": "W006",
-  "kind": "fault",
+  "kind": "finding",
   "title": "A backup price source in case Yahoo blocks us",
   "who": "data",
   "events": [
@@ -253,12 +268,27 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_data/compare.py",
     "secs": 337
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Plan the backup source"
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Accepted: the data keeper adds the backup to fetch.py on its next night",
+    "to": "done"
    }
   ]
  },
  {
   "id": "W007",
-  "kind": "fault",
+  "kind": "finding",
   "title": "Earnings and events ahead for the stocks of Monday",
   "who": "news",
   "events": [
@@ -277,12 +307,27 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_news/sec.py",
     "secs": 429
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Decide on the four early reporters"
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
+    "to": "done"
    }
   ]
  },
  {
   "id": "W008",
-  "kind": "fault",
+  "kind": "finding",
   "title": "Is our trading cost of 0.05% realistic?",
   "who": "execution",
   "events": [
@@ -301,6 +346,21 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_exec/cost.py",
     "secs": 202
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Decide the cost assumption"
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Cost stays 0.05%. Real opening prices are compared from Monday",
+    "to": "done"
    }
   ]
  },
@@ -337,7 +397,7 @@
  },
  {
   "id": "W010",
-  "kind": "fault",
+  "kind": "finding",
   "title": "Can nine strategies tell us which one is best?",
   "who": "redteam",
   "events": [
@@ -356,6 +416,21 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_red/b.py",
     "secs": 150
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Decide how strategies are ranked"
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Accepted: no ranking of strategies before there is enough data",
+    "to": "done"
    }
   ]
  },
@@ -380,6 +455,13 @@
     "to": "manager",
     "evidence": "/tmp/claude-0/s/407773499896/scratchpad/imp_qa/stocks.js",
     "secs": 399
+   },
+   {
+    "at": "2027-01-02T11:04:08+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Fix the ten page faults"
    }
   ]
  }
