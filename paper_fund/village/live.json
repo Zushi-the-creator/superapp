@@ -302,7 +302,12 @@
      "ok": null
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Test code changed since its last check"
+    }
+   ],
    "avg": 98,
    "tasks": 8,
    "first": 8,
@@ -585,11 +590,11 @@
    "waiting": []
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-02T15:29:40+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:46:00+00:00",
    "found": "The stop sells everything once and buys nothing back. The February patch is ready",
-   "since": "2027-01-02T15:29:40+00:00",
-   "task": "A frozen score for a stopped book, ready for February",
+   "since": "2027-01-02T15:46:00+00:00",
+   "task": "The one rule change for 1 February",
    "done": "2027-01-02T15:29:40+00:00",
    "hist": [
     {
@@ -1278,7 +1283,7 @@
   "tests": 1884,
   "proven": 0
  },
- "updated": "2027-01-02T15:45:39+00:00",
+ "updated": "2027-01-02T15:46:00+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1372,6 +1377,27 @@
    "at": "2027-01-02T15:45:39+00:00",
    "last": "Where should Switch wait: XLK, SPY or both?",
    "by": "researcher",
+   "done": null
+  },
+  {
+   "id": "W050",
+   "kind": "finding",
+   "title": "The one rule change for 1 February",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:46:00+00:00",
+   "last": "The one rule change for 1 February",
+   "by": "execution",
    "done": null
   },
   {
@@ -1471,7 +1497,8 @@
  ],
  "places": {},
  "feeds": {
-  "researcher": "coach"
+  "researcher": "coach",
+  "execution": "data"
  },
  "waits": {}
 }

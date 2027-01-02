@@ -2102,5 +2102,19 @@
     "text": "Where should Switch wait: XLK, SPY or both?"
    }
   ]
+ },
+ {
+  "id": "W050",
+  "kind": "finding",
+  "title": "The one rule change for 1 February",
+  "who": "execution",
+  "events": [
+   {
+    "at": "2027-01-02T15:46:00+00:00",
+    "who": "execution",
+    "act": "open",
+    "text": "The one rule change for 1 February"
+   }
+  ]
  }
 ]
