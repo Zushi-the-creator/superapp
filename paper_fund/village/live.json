@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T15:20:22+00:00",
-   "task": "Applying the fix",
-   "since": "2027-01-02T15:20:22+00:00",
-   "found": "History and live now share one filter",
+   "at": "2027-01-02T15:22:29+00:00",
+   "task": "Applying both patches",
+   "since": "2027-01-02T15:22:29+00:00",
+   "found": "Applied. The rule for changing Daily's cost is fixed before the first trade",
    "hist": [
+    {
+     "at": "2027-01-02T15:22:29+00:00",
+     "task": "Applying both patches",
+     "text": "Applied. The rule for changing Daily's cost is fixed before the first trade",
+     "secs": 0,
+     "job": "W038",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:20:22+00:00",
      "task": "Applying the fix",
@@ -70,15 +79,6 @@
      "job": "W024",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:44:54+00:00",
-     "task": "Putting the review dates in place",
-     "text": "Nightly skill score and fixed review dates are in place",
-     "secs": 0,
-     "job": "W019",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,7 +127,7 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T15:20:22+00:00"
+   "done": "2027-01-02T15:22:29+00:00"
   },
   "researcher": {
    "state": "work",
@@ -573,12 +573,21 @@
   },
   "execution": {
    "state": "work",
-   "at": "2027-01-02T15:17:51+00:00",
-   "found": "Each book can now be measured against SPY at the same risk. The test with a known answer passes",
-   "since": "2027-01-02T15:17:51+00:00",
-   "task": "Record the opening spread of our stocks",
-   "done": "2027-01-02T15:04:48+00:00",
+   "at": "2027-01-02T15:22:29+00:00",
+   "found": "The SPY test now handles splits and New Year tax, and the opening spread is recorded from Monday",
+   "since": "2027-01-02T15:22:29+00:00",
+   "task": "A frozen score for a stopped book, ready for February",
+   "done": "2027-01-02T15:22:29+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:22:29+00:00",
+     "task": "Record the opening spread of our stocks",
+     "text": "The SPY test now handles splits and New Year tax, and the opening spread is recorded from Monday",
+     "secs": 242,
+     "job": "W038",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:04:48+00:00",
      "task": "Measure each book against SPY at the same risk",
@@ -610,16 +619,16 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Record the opening spread of our stocks in fills.py and decide the cost after 20 sessions"
+     "text": "Ready by 2027-02-01: a stopped book gets a frozen score and its money is parked; plan.py, fund.py, hurdle.py, village.py and tests"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
      "text": "Recompute every trade"
     }
    ],
-   "avg": 247,
-   "tasks": 3,
-   "first": 3,
+   "avg": 246,
+   "tasks": 4,
+   "first": 4,
    "waiting": []
   },
   "coach": {
@@ -758,6 +767,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:22:29+00:00",
+   "text": "Applied. The rule for changing Daily's cost is fixed before the first trade",
+   "task": "Applying both patches"
+  },
+  {
+   "who": "execution",
+   "to": "manager",
+   "at": "2027-01-02T15:22:29+00:00",
+   "text": "The SPY test now handles splits and New Year tax, and the opening spread is recorded from Monday",
+   "task": "Record the opening spread of our stocks"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1163,20 +1186,6 @@
    "at": "2027-01-02T11:32:15+00:00",
    "text": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
    "task": "Price history that includes the companies that disappeared"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T11:29:00+00:00",
-   "text": "Entering in steps has no proven gain in return or risk",
-   "task": "Last attack on the rejected ideas"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T11:29:00+00:00",
-   "text": "No idea is proven better than XLK. The bonds and gold mix gets no shadow",
-   "task": "Last attack on the rejected ideas"
   }
  ],
  "research": [
@@ -1247,7 +1256,7 @@
   "tests": 1794,
   "proven": 0
  },
- "updated": "2027-01-02T15:21:54+00:00",
+ "updated": "2027-01-02T15:22:29+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1344,27 +1353,6 @@
    "done": null
   },
   {
-   "id": "W038",
-   "kind": "finding",
-   "title": "Record the opening spread of our stocks",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:17:51+00:00",
-   "last": "Record the opening spread of our stocks",
-   "by": "execution",
-   "done": null
-  },
-  {
    "id": "W040",
    "kind": "idea",
    "title": "More market risk instead of stock picking",
@@ -1396,6 +1384,27 @@
    "done": null
   },
   {
+   "id": "W041",
+   "kind": "finding",
+   "title": "A frozen score for a stopped book, ready for February",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:22:29+00:00",
+   "last": "A frozen score for a stopped book, ready for February",
+   "by": "execution",
+   "done": null
+  },
+  {
    "id": "W039",
    "kind": "finding",
    "title": "Same stock-name filter for history and live",
@@ -1413,6 +1422,27 @@
    ],
    "at": "2027-01-02T15:20:22+00:00",
    "last": "History and live now share one filter",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W038",
+   "kind": "finding",
+   "title": "Record the opening spread of our stocks",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:22:29+00:00",
+   "last": "Applied. The rule for changing Daily's cost is fixed before the first trade",
    "by": "manager",
    "done": "done"
   },
@@ -1477,44 +1507,13 @@
    "last": "Same numbers on a rerun. No timing skill",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W034",
-   "kind": "idea",
-   "title": "Does the 50% stop help or hurt?",
-   "steps": [
-    {
-     "who": "lab",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:18:21+00:00",
-   "last": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
   "backtest": "researcher",
-  "execution": "data",
-  "researcher": "coach"
+  "researcher": "coach",
+  "execution": "data"
  },
  "waits": {}
 }

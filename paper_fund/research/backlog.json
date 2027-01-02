@@ -83,7 +83,9 @@
   "value": 3,
   "task": "Record the opening spread of our stocks in fills.py and decide the cost after 20 sessions",
   "why": "W008: 0.05% may be too low for Daily",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T15:22:29+00:00",
+  "result": "W038"
  },
  {
   "id": "I010",
@@ -276,7 +278,9 @@
   "value": 2,
   "task": "Handle a split inside a round of mix and breakout in hurdle.py",
   "why": "Needed before the first review",
-  "made": "2027-01-02T15:04:48+00:00"
+  "made": "2027-01-02T15:04:48+00:00",
+  "done": "2027-01-02T15:22:29+00:00",
+  "result": "W038"
  },
  {
   "id": "I030",
@@ -294,7 +298,9 @@
   "value": 2,
   "task": "hurdle.py: a round that crosses New Year with an open loss taxes the benchmark on nothing; show the time waiting in XLK",
   "why": "Found by the backtest auditor; lowers the bar for Mix and Breakout",
-  "made": "2027-01-02T15:10:02+00:00"
+  "made": "2027-01-02T15:10:02+00:00",
+  "done": "2027-01-02T15:22:29+00:00",
+  "result": "W038"
  },
  {
   "id": "I032",
