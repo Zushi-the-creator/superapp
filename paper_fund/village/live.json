@@ -221,19 +221,30 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
+     "text": "Results are waiting for it: Is momentum better without each stock's best single day?"
     }
    ],
    "avg": 203,
    "tasks": 3,
    "first": 3,
-   "waiting": []
+   "waiting": [
+    "Is momentum better without each stock's best single day?"
+   ]
   },
   "lab": {
-   "state": "work",
-   "at": "2027-01-02T14:34:09+00:00",
-   "found": "Paused, usage limit",
+   "state": "rest",
+   "at": "2027-01-02T14:35:42+00:00",
+   "found": "No proven gain from removing the best day. Keep the present ranks",
    "hist": [
+    {
+     "at": "2027-01-02T14:35:42+00:00",
+     "task": "Is momentum better without each stock's best single day?",
+     "text": "No proven gain from removing the best day. Keep the present ranks",
+     "secs": 9590,
+     "job": "W014",
+     "act": "send",
+     "ok": null
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "Does entering in steps reduce luck in the start date?",
@@ -259,16 +270,16 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test momentum without each stock's best single day"
+     "text": "Test the 15% ATR limit of the momentum rule against no limit"
     }
    ],
-   "avg": 198,
+   "avg": 4894,
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T14:34:09+00:00",
+   "since": "2027-01-02T14:35:42+00:00",
    "task": "Is momentum better without each stock's best single day?",
-   "done": "2027-01-02T14:34:09+00:00"
+   "done": "2027-01-02T14:35:42+00:00"
   },
   "redteam": {
    "state": "rest",
@@ -510,9 +521,9 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T14:34:09+00:00",
-   "state": "rest",
-   "at": "2027-01-02T14:34:09+00:00",
+   "since": "2027-01-02T14:35:43+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:35:43+00:00",
    "task": "Confirming the fixes of the village page",
    "found": "Paused, usage limit",
    "done": "2027-01-02T14:34:09+00:00",
@@ -588,6 +599,13 @@
   }
  },
  "log": [
+  {
+   "who": "lab",
+   "to": "backtest",
+   "at": "2027-01-02T14:35:42+00:00",
+   "text": "No proven gain from removing the best day. Keep the present ranks",
+   "task": "Is momentum better without each stock's best single day?"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -970,10 +988,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 903,
+  "tests": 915,
   "proven": 0
  },
- "updated": "2027-01-02T14:34:09+00:00",
+ "updated": "2027-01-02T14:35:43+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1103,12 +1121,12 @@
     {
      "who": "lab",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "wait"
     },
     {
      "who": "redteam",
@@ -1121,8 +1139,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:55:52+00:00",
-   "last": "Is momentum better without each stock's best single day?",
+   "at": "2027-01-02T14:35:42+00:00",
+   "last": "No proven gain from removing the best day. Keep the present ranks",
    "by": "lab",
    "done": null
   },
@@ -1258,13 +1276,16 @@
    "done": "done"
   }
  ],
- "places": {},
+ "places": {
+  "lab": "backtest"
+ },
  "feeds": {
+  "qa": "manager",
   "researcher": "coach",
-  "lab": "data",
   "backtest": "data"
  },
  "waits": {
-  "manager": "qa"
+  "manager": "qa",
+  "lab": "backtest"
  }
 }

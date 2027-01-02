@@ -643,6 +643,15 @@
     "who": "lab",
     "act": "open",
     "text": "Is momentum better without each stock's best single day?"
+   },
+   {
+    "at": "2027-01-02T14:35:42+00:00",
+    "who": "lab",
+    "act": "send",
+    "n": 0,
+    "text": "No proven gain from removing the best day. Keep the present ranks",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/dang.py"
    }
   ]
  },
