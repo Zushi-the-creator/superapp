@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T15:42:43+00:00",
+   "at": "2027-01-02T15:51:11+00:00",
    "task": "Deciding",
-   "since": "2027-01-02T15:42:43+00:00",
-   "found": "Mix stays as it is",
+   "since": "2027-01-02T15:51:11+00:00",
+   "found": "Chosen for 1 February. Mix's idle cash stays as it is",
    "hist": [
+    {
+     "at": "2027-01-02T15:51:11+00:00",
+     "task": "Deciding",
+     "text": "Chosen for 1 February. Mix's idle cash stays as it is",
+     "secs": 0,
+     "job": "W050",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:42:43+00:00",
      "task": "Deciding",
@@ -70,15 +79,6 @@
      "job": "W039",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:17:50+00:00",
-     "task": "Fixing the five faults",
-     "text": "All five fixed, tests pass",
-     "secs": 0,
-     "job": "W032",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,7 +127,7 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T15:42:43+00:00"
+   "done": "2027-01-02T15:51:11+00:00"
   },
   "researcher": {
    "state": "work",
@@ -585,13 +585,22 @@
    "waiting": []
   },
   "execution": {
-   "state": "work",
-   "at": "2027-01-02T15:46:00+00:00",
-   "found": "The stop sells everything once and buys nothing back. The February patch is ready",
-   "since": "2027-01-02T15:46:00+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:51:11+00:00",
+   "found": "For 1 February: freeze the score of a stopped portfolio and hold its money in SPY",
+   "since": "2027-01-02T15:51:11+00:00",
    "task": "The one rule change for 1 February",
-   "done": "2027-01-02T15:29:40+00:00",
+   "done": "2027-01-02T15:51:11+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:51:11+00:00",
+     "task": "The one rule change for 1 February",
+     "text": "For 1 February: freeze the score of a stopped portfolio and hold its money in SPY",
+     "secs": 290,
+     "job": "W050",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:29:40+00:00",
      "task": "A frozen score for a stopped book, ready for February",
@@ -648,9 +657,9 @@
      "text": "Recompute every trade"
     }
    ],
-   "avg": 315,
-   "tasks": 5,
-   "first": 5,
+   "avg": 311,
+   "tasks": 6,
+   "first": 6,
    "waiting": []
   },
   "coach": {
@@ -789,6 +798,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:51:11+00:00",
+   "text": "Chosen for 1 February. Mix's idle cash stays as it is",
+   "task": "Deciding"
+  },
+  {
+   "who": "execution",
+   "to": "manager",
+   "at": "2027-01-02T15:51:11+00:00",
+   "text": "For 1 February: freeze the score of a stopped portfolio and hold its money in SPY",
+   "task": "The one rule change for 1 February"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1194,20 +1217,6 @@
    "at": "2027-01-02T14:52:38+00:00",
    "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
    "task": "How much must each strategy earn above XLK to win?"
-  },
-  {
-   "who": "researcher",
-   "to": "backtest",
-   "at": "2027-01-02T14:49:51+00:00",
-   "text": "Delaying tax adds about 0.06% a year in the one book that could use it",
-   "task": "How much can we keep by delaying tax?"
-  },
-  {
-   "who": "lab",
-   "to": "backtest",
-   "at": "2027-01-02T14:48:43+00:00",
-   "text": "The volatility limit has no measurable effect. It stays",
-   "task": "Does the volatility limit on momentum help?"
   }
  ],
  "research": [
@@ -1278,7 +1287,7 @@
   "tests": 1887,
   "proven": 0
  },
- "updated": "2027-01-02T15:47:52+00:00",
+ "updated": "2027-01-02T15:51:11+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1344,27 +1353,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 8 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W050",
-   "kind": "finding",
-   "title": "The one rule change for 1 February",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:46:00+00:00",
-   "last": "The one rule change for 1 February",
-   "by": "execution",
-   "done": null
-  },
-  {
    "id": "W051",
    "kind": "idea",
    "title": "A published idea we have not tested yet",
@@ -1394,6 +1382,27 @@
    "last": "A published idea we have not tested yet",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W050",
+   "kind": "finding",
+   "title": "The one rule change for 1 February",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:51:11+00:00",
+   "last": "Chosen for 1 February. Mix's idle cash stays as it is",
+   "by": "manager",
+   "done": "done"
   },
   {
    "id": "W049",
@@ -1477,32 +1486,10 @@
    "last": "Mix stays as it is",
    "by": "manager",
    "done": "rejected"
-  },
-  {
-   "id": "W046",
-   "kind": "finding",
-   "title": "Price history that includes disappeared companies",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:42:28+00:00",
-   "last": "Not needed now. Free list first",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "execution": "data",
   "researcher": "coach"
  },
  "waits": {}
