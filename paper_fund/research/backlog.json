@@ -99,7 +99,9 @@
   "value": 2,
   "task": "Find a rule that moves differently from the others to replace Monthly in February",
   "why": "W010: Monthly and Weekly momentum hold the same ten stocks",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T15:00:47+00:00",
+  "result": "No good replacement; Monthly and Weekly momentum count as one bet until the 2027-04-01 gate"
  },
  {
   "id": "I012",

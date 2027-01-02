@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T14:54:29+00:00",
-   "task": "A second price source if the first one fails",
-   "since": "2027-01-02T14:54:29+00:00",
-   "found": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
+   "at": "2027-01-02T15:00:47+00:00",
+   "task": "Writing the end dates into the rules",
+   "since": "2027-01-02T15:00:47+00:00",
+   "found": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
    "hist": [
+    {
+     "at": "2027-01-02T15:00:47+00:00",
+     "task": "Writing the end dates into the rules",
+     "text": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
+     "secs": 0,
+     "job": "W025",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T14:54:29+00:00",
      "task": "Deciding on the second price source",
@@ -70,15 +79,6 @@
      "job": "W011",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T11:08:01+00:00",
-     "task": "Decide how the score is used",
-     "text": "The score runs as a monthly screen. It is not proof of skill",
-     "secs": 0,
-     "job": "W009",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,11 +127,11 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T14:54:29+00:00"
+   "done": "2027-01-02T15:00:47+00:00"
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T14:58:49+00:00",
+   "at": "2027-01-02T15:00:47+00:00",
    "found": "Winning industries held a year or two earned less than the market since 1999",
    "hist": [
     {
@@ -141,7 +141,7 @@
      "secs": 110,
      "job": "W026",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T14:52:38+00:00",
@@ -214,19 +214,19 @@
     }
    ],
    "avg": 1408,
-   "tasks": 7,
-   "first": 7,
+   "tasks": 8,
+   "first": 8,
    "waiting": [],
    "since": "2027-01-02T14:58:49+00:00",
    "task": "Which data must we start recording on Monday?",
    "done": "2027-01-02T14:58:49+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T14:58:49+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:00:47+00:00",
    "found": "Arithmetic confirmed. Daily cannot win even if its past edge is real",
-   "since": "2027-01-02T14:58:49+00:00",
-   "task": "How much must each strategy earn above XLK to win?",
+   "since": "2027-01-02T15:00:47+00:00",
+   "task": "Checking the test of long holds",
    "done": "2027-01-02T14:58:49+00:00",
    "hist": [
     {
@@ -302,18 +302,11 @@
      "ok": true
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Does holding winners for one or two years pay?"
-    }
-   ],
+   "plan": [],
    "avg": 227,
    "tasks": 7,
    "first": 7,
-   "waiting": [
-    "Does holding winners for one or two years pay?"
-   ]
+   "waiting": []
   },
   "lab": {
    "state": "rest",
@@ -363,12 +356,21 @@
    "done": "2027-01-02T14:52:39+00:00"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T14:58:49+00:00",
-   "found": "Removing the best day has no proven gain. The ranks stay",
-   "since": "2027-01-02T14:58:49+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:00:47+00:00",
+   "found": "Start Daily on Monday, with its end on 1 April written in advance",
+   "since": "2027-01-02T15:00:47+00:00",
    "task": "Should Daily leave the live books in February?",
    "hist": [
+    {
+     "at": "2027-01-02T15:00:47+00:00",
+     "task": "Should Daily leave the live books in February?",
+     "text": "Start Daily on Monday, with its end on 1 April written in advance",
+     "secs": 250,
+     "job": "W025",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:43:53+00:00",
      "task": "Last attack on trend following and the momentum change",
@@ -424,17 +426,12 @@
      "ok": true
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Find a rule that moves differently from the others to replace Monthly in February"
-    }
-   ],
-   "avg": 152,
-   "tasks": 2,
-   "first": 2,
+   "plan": [],
+   "avg": 166,
+   "tasks": 3,
+   "first": 3,
    "waiting": [],
-   "done": "2027-01-02T14:43:53+00:00"
+   "done": "2027-01-02T15:00:47+00:00"
   },
   "news": {
    "state": "rest",
@@ -719,6 +716,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:00:47+00:00",
+   "text": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
+   "task": "Writing the end dates into the rules"
+  },
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T15:00:47+00:00",
+   "text": "Start Daily on Monday, with its end on 1 April written in advance",
+   "task": "Should Daily leave the live books in February?"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1124,20 +1135,6 @@
    "at": "2027-01-02T10:44:06+00:00",
    "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
    "task": "Checking that the fixes really hold"
-  },
-  {
-   "who": "manager",
-   "to": "qa",
-   "at": "2027-01-02T10:34:26+00:00",
-   "text": "Ready for Monday. Faults found by five robots are fixed and tested",
-   "task": "Fixing the faults the robots found before Monday"
-  },
-  {
-   "who": "manager",
-   "to": "qa",
-   "at": "2027-01-02T10:34:25+00:00",
-   "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
-   "task": "Fixing the faults the robots found before Monday"
   }
  ],
  "research": [
@@ -1208,7 +1205,7 @@
   "tests": 1010,
   "proven": 0
  },
- "updated": "2027-01-02T14:58:49+00:00",
+ "updated": "2027-01-02T15:00:47+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1274,37 +1271,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W025",
-   "kind": "idea",
-   "title": "How much must each strategy earn above XLK to win?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:58:49+00:00",
-   "last": "Should Daily leave the live books in February?",
-   "by": "redteam",
-   "done": null
-  },
-  {
    "id": "W026",
    "kind": "idea",
    "title": "Does holding winners for one or two years pay?",
@@ -1317,7 +1283,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1330,9 +1296,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:58:49+00:00",
-   "last": "Winning industries held a year or two earned less than the market since 1999",
-   "by": "researcher",
+   "at": "2027-01-02T15:00:47+00:00",
+   "last": "Checking the test of long holds",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1386,6 +1352,37 @@
    "last": "Measure each book against SPY at the same risk",
    "by": "execution",
    "done": null
+  },
+  {
+   "id": "W025",
+   "kind": "idea",
+   "title": "How much must each strategy earn above XLK to win?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:00:47+00:00",
+   "last": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
+   "by": "manager",
+   "done": "adopted"
   },
   {
    "id": "W024",
@@ -1459,48 +1456,13 @@
    "last": "Confirmed: no measurable effect. The limit stays",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W021",
-   "kind": "idea",
-   "title": "How much can we keep by delaying tax?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:58:49+00:00",
-   "last": "Confirmed: tax delay adds too little",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
- "places": {
-  "researcher": "backtest"
- },
+ "places": {},
  "feeds": {
-  "redteam": "backtest",
+  "backtest": "researcher",
   "researcher": "coach",
   "execution": "data"
  },
- "waits": {
-  "backtest": "redteam"
- }
+ "waits": {}
 }

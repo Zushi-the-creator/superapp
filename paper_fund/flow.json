@@ -1164,6 +1164,31 @@
     "act": "accept",
     "n": 2,
     "text": "Should Daily leave the live books in February?"
+   },
+   {
+    "at": "2027-01-02T15:00:47+00:00",
+    "who": "redteam",
+    "act": "send",
+    "n": 2,
+    "text": "Start Daily on Monday, with its end on 1 April written in advance",
+    "to": "manager",
+    "evidence": "paper_fund/rules.md",
+    "secs": 250
+   },
+   {
+    "at": "2027-01-02T15:00:47+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 3,
+    "text": "Writing the end dates into the rules"
+   },
+   {
+    "at": "2027-01-02T15:00:47+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 3,
+    "text": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
+    "to": "adopted"
    }
   ]
  },
@@ -1188,6 +1213,13 @@
     "to": "backtest",
     "evidence": "paper_fund/research/day_2027-01-02/w026_hold.py",
     "secs": 110
+   },
+   {
+    "at": "2027-01-02T15:00:47+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking the test of long holds"
    }
   ]
  },
