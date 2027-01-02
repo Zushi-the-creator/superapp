@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T15:05:15+00:00",
-   "task": "Deciding what the revision book does",
-   "since": "2027-01-02T15:05:15+00:00",
-   "found": "Analyst revisions stays in XLK, shown as not tested",
+   "at": "2027-01-02T15:17:50+00:00",
+   "task": "Fixing the five faults",
+   "since": "2027-01-02T15:17:50+00:00",
+   "found": "All five fixed, tests pass",
    "hist": [
+    {
+     "at": "2027-01-02T15:17:50+00:00",
+     "task": "Fixing the five faults",
+     "text": "All five fixed, tests pass",
+     "secs": 0,
+     "job": "W032",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:05:15+00:00",
      "task": "Deciding what the revision book does",
@@ -70,15 +79,6 @@
      "job": "W016",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:37:48+00:00",
-     "task": "Fixing both test engines",
-     "text": "Both engines fixed: a share that disappears no longer counts as a zero loss",
-     "secs": 0,
-     "job": "W015",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,13 +127,22 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T15:05:15+00:00"
+   "done": "2027-01-02T15:17:50+00:00"
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:15:31+00:00",
-   "found": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
+   "at": "2027-01-02T15:17:51+00:00",
+   "found": "Leaving stocks when the yield curve inverts lost to a fixed mix of equal risk",
    "hist": [
+    {
+     "at": "2027-01-02T15:17:50+00:00",
+     "task": "Hold less when the market is stormy",
+     "text": "Leaving stocks when the yield curve inverts lost to a fixed mix of equal risk",
+     "secs": 402,
+     "job": "W036",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:15:30+00:00",
      "task": "A rule from another family, no missing companies",
@@ -196,39 +205,39 @@
      "job": "W025",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:49:51+00:00",
-     "task": "How much can we keep by delaying tax?",
-     "text": "Delaying tax adds about 0.06% a year in the one book that could use it",
-     "secs": 157,
-     "job": "W021",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Hold less when the market is stormy: does it still work after tax and after the critics?"
+     "text": "Which published stock groups still beat the market after they were published?"
     }
    ],
-   "avg": 259,
-   "tasks": 13,
-   "first": 13,
+   "avg": 290,
+   "tasks": 14,
+   "first": 14,
    "waiting": [],
-   "since": "2027-01-02T15:15:31+00:00",
-   "task": "Hold less when the market is stormy",
-   "done": "2027-01-02T15:15:30+00:00"
+   "since": "2027-01-02T15:17:51+00:00",
+   "task": "Which published rules still work after publication?",
+   "done": "2027-01-02T15:17:51+00:00"
   },
   "backtest": {
    "state": "work",
-   "at": "2027-01-02T15:16:17+00:00",
+   "at": "2027-01-02T15:17:51+00:00",
    "found": "Same numbers on a rerun. No timing skill",
    "since": "2027-01-02T15:16:17+00:00",
-   "task": "Checking the 12 cells",
+   "task": "Does the 50% stop help or hurt?",
    "done": "2027-01-02T15:15:30+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:17:51+00:00",
+     "task": "Rerunning the script",
+     "text": "Rerun done, it lost after 2002",
+     "secs": 0,
+     "job": "W036",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:15:30+00:00",
      "task": "Rerunning the script",
@@ -291,24 +300,10 @@
      "job": "W021",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:58:49+00:00",
-     "task": "Checking three results",
-     "text": "Confirmed: no measurable effect. The limit stays",
-     "secs": 370,
-     "job": "W022",
-     "act": "close",
-     "ok": null
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
-    }
-   ],
-   "avg": 198,
+   "plan": [],
+   "avg": 169,
    "tasks": 7,
    "first": 7,
    "waiting": []
@@ -358,7 +353,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Does the 50% stop help or hurt the ten-stock books?"
+     "text": "Shadow-test Switch held 105 to 135 days beside 90, rule written before the first buy"
     }
    ],
    "avg": 2584,
@@ -568,11 +563,11 @@
    "waiting": []
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-02T15:04:48+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:17:51+00:00",
    "found": "Each book can now be measured against SPY at the same risk. The test with a known answer passes",
-   "since": "2027-01-02T15:04:48+00:00",
-   "task": "Measure each book against SPY at the same risk",
+   "since": "2027-01-02T15:17:51+00:00",
+   "task": "Record the opening spread of our stocks",
    "done": "2027-01-02T15:04:48+00:00",
    "hist": [
     {
@@ -661,13 +656,22 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T15:10:22+00:00",
-   "state": "work",
-   "at": "2027-01-02T15:10:22+00:00",
+   "since": "2027-01-02T15:17:50+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:17:50+00:00",
    "task": "Check every tool changed today",
-   "found": "The rehearsal works, also with a full day without prices. Five small fixes needed",
-   "done": "2027-01-02T14:54:28+00:00",
+   "found": "Monday works end to end. Five small faults found",
+   "done": "2027-01-02T15:17:50+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:17:50+00:00",
+     "task": "Check every tool changed today",
+     "text": "Monday works end to end. Five small faults found",
+     "secs": 384,
+     "job": "W032",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:54:28+00:00",
      "task": "Is everything ready for the first trading day?",
@@ -724,30 +728,49 @@
      "job": "W001",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T10:44:06+00:00",
-     "task": "Checking that the fixes really hold",
-     "text": "The fixes hold. The one that would have blocked a veto before the open is fixed too",
-     "secs": 220,
-     "job": "W002",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Tools or the page changed since its last check"
+     "text": "Weekly check of all robots and shifts"
     }
    ],
-   "avg": 1922,
-   "tasks": 3,
-   "first": 3,
+   "avg": 1950,
+   "tasks": 4,
+   "first": 4,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:17:51+00:00",
+   "text": "Rerun done, it lost after 2002",
+   "task": "Does the 50% stop help or hurt?"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:17:50+00:00",
+   "text": "Leaving stocks when the yield curve inverts lost to a fixed mix of equal risk",
+   "task": "Hold less when the market is stormy"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:17:50+00:00",
+   "text": "All five fixed, tests pass",
+   "task": "Fixing the five faults"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T15:17:50+00:00",
+   "text": "Monday works end to end. Five small faults found",
+   "task": "Check every tool changed today"
+  },
   {
    "who": "lab",
    "to": "backtest",
@@ -1139,34 +1162,6 @@
    "at": "2027-01-02T11:08:01+00:00",
    "text": "All ten page faults are fixed. Please check again",
    "task": "Decide how the score is used"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:08:01+00:00",
-   "text": "The score runs as a monthly screen. It is not proof of skill",
-   "task": "Decide how the score is used"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T11:08:01+00:00",
-   "text": "The score is fair, but 48 baskets are enough only for a very large edge",
-   "task": "Attacking the new forecast score"
-  },
-  {
-   "who": "backtest",
-   "to": "redteam",
-   "at": "2027-01-02T11:08:01+00:00",
-   "text": "Rejection upheld: no proven gain from entering in steps",
-   "task": "Checking why the new ideas were rejected"
-  },
-  {
-   "who": "backtest",
-   "to": "redteam",
-   "at": "2027-01-02T11:08:01+00:00",
-   "text": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
-   "task": "Checking why the new ideas were rejected"
   }
  ],
  "research": [
@@ -1234,10 +1229,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1124,
+  "tests": 1132,
   "proven": 0
  },
- "updated": "2027-01-02T15:16:17+00:00",
+ "updated": "2027-01-02T15:17:51+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1303,27 +1298,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W032",
-   "kind": "finding",
-   "title": "Check every tool changed today",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:10:22+00:00",
-   "last": "Check every tool changed today",
-   "by": "qa",
-   "done": null
-  },
-  {
    "id": "W034",
    "kind": "idea",
    "title": "Does the 50% stop help or hurt?",
@@ -1355,9 +1329,9 @@
    "done": null
   },
   {
-   "id": "W036",
+   "id": "W037",
    "kind": "idea",
-   "title": "Hold less when the market is stormy",
+   "title": "Which published rules still work after publication?",
    "steps": [
     {
      "who": "researcher",
@@ -1380,10 +1354,62 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:15:30+00:00",
-   "last": "Hold less when the market is stormy",
+   "at": "2027-01-02T15:17:51+00:00",
+   "last": "Which published rules still work after publication?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W038",
+   "kind": "finding",
+   "title": "Record the opening spread of our stocks",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:17:51+00:00",
+   "last": "Record the opening spread of our stocks",
+   "by": "execution",
+   "done": null
+  },
+  {
+   "id": "W036",
+   "kind": "idea",
+   "title": "Hold less when the market is stormy",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:17:51+00:00",
+   "last": "Rerun done, it lost after 2002",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W035",
@@ -1448,73 +1474,32 @@
    "done": "rejected"
   },
   {
-   "id": "W031",
-   "kind": "idea",
-   "title": "How should money be split when nothing is proven?",
+   "id": "W032",
+   "kind": "finding",
+   "title": "Check every tool changed today",
    "steps": [
     {
-     "who": "researcher",
+     "who": "qa",
      "n": 0,
      "s": "done"
     },
     {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
      "who": "manager",
-     "n": 3,
+     "n": 1,
      "s": "done"
     }
    ],
-   "at": "2027-01-02T15:13:18+00:00",
-   "last": "No split is proven. The 50% stop would probably end Switch within ten years, so it gets its own test",
-   "by": "backtest",
-   "done": "rejected"
-  },
-  {
-   "id": "W030",
-   "kind": "idea",
-   "title": "Would wider baskets show sooner what works?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:10:03+00:00",
-   "last": "Confirmed: stay with 10 names. Proof takes even longer than we said",
-   "by": "backtest",
-   "done": "rejected"
+   "at": "2027-01-02T15:17:50+00:00",
+   "last": "All five fixed, tests pass",
+   "by": "manager",
+   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "qa": "execution",
   "backtest": "lab",
-  "researcher": "coach"
+  "researcher": "coach",
+  "execution": "data"
  },
  "waits": {
   "lab": "backtest"

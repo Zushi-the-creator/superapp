@@ -1,0 +1,16 @@
+W036 DESIGN, written before any result. Volatility scaling (Moreira & Muir 2017) is ALREADY tested: E018 (W003 part A), 16 variants on XLK, no-trade bands, caps 1 and 1.5.
+So another rule: YIELD CURVE TIMING. Leave stocks for T-bills when the curve is inverted.
+ORIGINAL: Resnick & Shoesmith, FAJ 58(3), 2002. OTHERS LATER: Goyal & Welch 2008 (term spread among the predictors); Fama & French 2019, "Inverted Yield Curves and Expected Stock Returns" (no evidence).
+DATA on disk: FRED DGS10 daily from 1962, French market and 1-month T-bill, SPY, XLK from 1999. 1-month bills usually yield a bit less than 3-month bills, so fewer inversions.
+SIGNAL month end: spread = DGS10 of the day BEFORE the last trading day (published in time) minus 12 x T-bill return of the month just ended (annual %).
+TRADE at the close of the first trading day of the next month, only when the target changes. 0-100% in stocks, rest in T-bills.
+VARIANTS (8): V1 PRIMARY out when spread < 0, back when > +0.25 (no-trade band); V2 out < 0, no band; V3 out < 0, back 12 months after the last inverted month;
+ V4 as V1 but only 50% out; V5 V1 applied 6 months late; V6 out < +0.5, back > +0.75; V7 out when the curve is positive again but was inverted in the last 12 months;
+ V8 w = spread/1.5 clipped 0-100%, trades only when 25 points off.
+COST 0.05% a side on both legs. TAX as W035: 25% yearly on net realised gains, dividends and interest, losses carried, all sold at the end.
+SPLIT: select 1962-03..2002-05 (highest alpha t); check 2002-06..2026-10.
+BENCHMARKS same tax: market held; FIXED market/T-bill mix of same beta and of same volatility (rebalanced yearly); same with SPY and XLK since 1999.
+CONTROL: same weight path shifted in time around the circle, every 3 months. REPORT: 10-year starts mean/median, worst fall, t (Newey-West 12), number of inversion episodes, crashes one by one.
+ 1929 cannot be covered: the 10-year yield on disk starts in 1962.
+PASS = ALL in the check period for V1 or the selected variant: (a) after-tax return > both fixed market mixes; (b) alpha t >= 2; (c) since 1999 > SPY and XLK mixes, same beta and same vol;
+ (d) beats >= 90% of shifts; (e) alpha t 1962-2026 >= 3.2. Otherwise REJECT. Also say if it ends below the market held.

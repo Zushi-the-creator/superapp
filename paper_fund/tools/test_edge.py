@@ -37,8 +37,8 @@ B['MU'], B['XLK'] = B0['MU'], B0['XLK']; P = until(d3, mk([o('MU', h=None)]))[0]
 for d, x in r[:-1]: assert abs(until(d, mk([o('MU', h=None)]))[0]['last_mark']['books']['a']['value'] - x['a']) < .02   # the same as if every shift had run
 late = lambda h: until(d1, mk([dict(o('DELL'), created=f'{d1}T{h}+00:00')]))[0]; assert late('14:20:00')['trades'] and not late('14:31:00')['trades']   # 09:20 and 09:31 in New York, winter time
 scan.B = fund.B = B0; fund.ASOF = scan.ASOF = cal[-1]; old = {'2020-01-01': {t: dict(recom='5', target='1') for t in F}}; assert plan.plan(live(), F, dict(state='FULL'), old)[0] == plan.plan(live(), F, dict(state='FULL'), {})[0]   # analyst data older than 10 days is ignored
-print('ALL TESTS PASSED')
 # tax: a loss of the same year offsets dividends, a carried loss offsets gains only
 for y, d, want in [({'2027': 100}, {'2027': 20}, 30), ({'2027': -100}, {'2027': 20}, 0), ({'2027': -100}, {'2028': 20}, 5), ({'2027': -100, '2028': 150}, {'2028': 20}, 17.5), ({'2027': -100, '2028': 50}, {'2027': 20, '2028': 8}, 2)]:
     got = fund.tax_owed({'a': dict(year=y, div=d, tax=0)}, ['a']); assert got == want, (y, d, got)
 print('dividend tax ok')
+print('ALL TESTS PASSED')

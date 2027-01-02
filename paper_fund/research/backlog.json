@@ -326,6 +326,16 @@
   "value": 3,
   "task": "Hold less when the market is stormy: does it still work after tax and after the critics?",
   "why": "Different mechanism, daily data since 1926 on disk",
-  "made": "2027-01-02T15:15:30+00:00"
+  "made": "2027-01-02T15:15:30+00:00",
+  "done": "2027-01-02T15:17:51+00:00",
+  "result": "W036 rejected"
+ },
+ {
+  "id": "I036",
+  "who": "researcher",
+  "value": 3,
+  "task": "Which published stock groups still beat the market after they were published?",
+  "why": "One broad, corrected sweep beats testing one idea at a time",
+  "made": "2027-01-02T15:17:51+00:00"
  }
 ]

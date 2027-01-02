@@ -1,6 +1,6 @@
 """Hurdle 1 (rules.md "two hurdles"): does a book beat SPY, plain and at the same risk, after costs and tax? Read-only, every night after skill.py.
 OPEN (before 2027-05): a split after a round of mix or breakout has begun is not handled.
-Usage: python3 tools/hurdle.py PAPER_FUND_DIR DATADIR     needs equity.csv, portfolio.json, bars.json (SPY, held names, ^IRX; ^IRX is asked from Yahoo if absent)
+Usage: python3 tools/hurdle.py PAPER_FUND_DIR DATADIR     needs equity.csv, portfolio.json, bars.json (SPY, held names, ^IRX)
 ROUND, from one open to another, value taken after the sells and before the buys:
   switch, random, revision: first buy of a stock basket -> all sold, or the next basket's first buy. Waiting in XLK is NOT a round (no stock was chosen): shown apart.
   daily, weekly_*, monthly: same definition, so 1, 5, 5, 21 sessions.   mix, breakout: slots refill one by one, so fixed back-to-back windows of 90 sessions from the first fill.
@@ -87,9 +87,7 @@ if __name__ == '__main__':
     try: E = list(csv.DictReader(open(root + '/equity.csv')))
     except FileNotFoundError: E = []
     B = json.load(open(data + '/bars.json'))
-    if '^IRX' not in B:
-        import requests; x = requests.get('https://query1.finance.yahoo.com/v8/finance/chart/%5EIRX', params=dict(range='2y', interval='1d'), headers={'User-Agent': 'Mozilla/5.0'}, timeout=15); x.raise_for_status(); x = x.json()['chart']['result'][0]
-        B['^IRX'] = [[dt.datetime.fromtimestamp(s, dt.timezone.utc).strftime('%Y-%m-%d'), 0, 0, 0, c] for s, c in zip(x['timestamp'], x['indicators']['quote'][0]['close']) if c is not None]
+    if not B.get('^IRX'): sys.exit('NOT CHECKED: no ^IRX in bars.json, run again with the next fetch')
     for g, o in analyse(P, E, B).items():
         R = o['rounds']; ok = [r for r in R if 'risk' in r]
         if not ok: print(f'{g:12} finished rounds {len(R)} | ' + o.get('note', f"no beta before {MIN} daily returns (now {o['pool'][2]})") + ' | TOO EARLY'); continue

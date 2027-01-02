@@ -71,6 +71,7 @@ if len(miss) > .02 * len(b): bad.append(f'{len(miss)} of {len(b)} histories are 
 if any(k != 404 for k in fails) and [t for t in miss if (t in OURS or t in EXTRA) and t != '^IRX']: bad.append(f'our own names are missing: {[t for t in miss if t in OURS or t in EXTRA][:10]}')
 if spy != str(d): bad.append(f'SPY ends {spy or "nowhere"}, the last session is {d}')
 if any(lastbar.get(t) != spy for t in ('XLK', '^VIX')): bad.append('XLK or VIX is not up to date')
+if lastbar.get('^IRX') != spy: print('WARNING ^IRX (T-bill rate) ends', lastbar.get('^IRX'), 'not', spy)
 if sum(x == spy for x in lastbar.values()) < .97 * len(lastbar): bad.append(f'only {sum(x == spy for x in lastbar.values())} of {len(lastbar)} names have the last session')
 if bad: sys.exit('DATA NOT USABLE, nothing written. Wait 20 minutes and try again: ' + '; '.join(bad) + f'; errors {fails}')
 json.dump({t: v for t, v in b.items() if v}, open(OUT + '/bars.json', 'w'))
