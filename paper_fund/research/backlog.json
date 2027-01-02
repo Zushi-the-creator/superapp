@@ -4,7 +4,7 @@
   "who": "researcher",
   "value": 3,
   "task": "Extend the XLK 60, bonds 20, gold 20 mix back to 1975 and start it as a shadow without money",
-  "why": "Only by-product of W003 that held up at equal risk, t 2.1",
+  "why": "By-product of W003. Unproven: t 1.0 in 2015-26",
   "made": "2027-01-02T10:57:36+00:00"
  },
  {
@@ -94,5 +94,13 @@
   "task": "Test the page on a slow phone",
   "why": "W011: not checked",
   "made": "2027-01-02T10:57:37+00:00"
+ },
+ {
+  "id": "I013",
+  "who": "coach",
+  "value": 3,
+  "task": "Set the number of baskets each book needs and give each book one look only",
+  "why": "Red team on W009",
+  "made": "2027-01-02T11:08:02+00:00"
  }
 ]

@@ -2,12 +2,30 @@
  "next": "Sun 3 Jan, 04:41 Israel",
  "agents": {
   "manager": {
-   "state": "work",
-   "at": "2027-01-02T11:04:08+00:00",
-   "task": "Fix the ten page faults",
-   "since": "2027-01-02T11:04:08+00:00",
-   "found": "Accepted: no ranking of strategies before there is enough data",
+   "state": "rest",
+   "at": "2027-01-02T11:09:46+00:00",
+   "task": "Decide how the score is used",
+   "since": "2027-01-02T11:09:46+00:00",
+   "found": "All ten page faults are fixed. Please check again",
    "hist": [
+    {
+     "at": "2027-01-02T11:08:01+00:00",
+     "task": "Decide how the score is used",
+     "text": "The score runs as a monthly screen. It is not proof of skill",
+     "secs": 0,
+     "job": "W009",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:08:01+00:00",
+     "task": "Fix the ten page faults",
+     "text": "All ten page faults are fixed. Please check again",
+     "secs": 233,
+     "job": "W011",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T11:04:08+00:00",
      "task": "Plan the backup source",
@@ -61,27 +79,24 @@
      "job": "W001",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T10:34:25+00:00",
-     "task": "Fixing the faults the robots found before Monday",
-     "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
-     "secs": 201,
-     "job": "W002",
-     "act": "send",
-     "ok": true
-    },
-    {
-     "at": "2027-01-02T10:10:11+00:00",
-     "task": "Deploying the village to Vercel",
-     "text": "The village is live on Vercel",
-     "secs": null
     }
    ],
    "plan": [
     {
+     "at": "2027-01-02T18:23:00+00:00",
+     "text": "Check that everything works and wake only the robots that are needed"
+    },
+    {
      "at": "2027-01-03T02:41:00+00:00",
      "text": "Lead the night shift and check every result"
+    },
+    {
+     "at": "2027-01-03T06:23:00+00:00",
+     "text": "Check that everything works and wake only the robots that are needed"
+    },
+    {
+     "at": "2027-01-03T10:23:00+00:00",
+     "text": "Check that everything works and wake only the robots that are needed"
     },
     {
      "at": "2027-01-04T13:12:00+00:00",
@@ -92,11 +107,11 @@
      "text": "Book the day, then write the next orders"
     }
    ],
-   "avg": 398,
-   "tasks": 2,
-   "first": 2,
+   "avg": 414,
+   "tasks": 3,
+   "first": 3,
    "waiting": [],
-   "done": "2027-01-02T11:04:08+00:00"
+   "done": "2027-01-02T11:09:46+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -141,12 +156,30 @@
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T11:04:07+00:00",
-   "found": "Missing delisted stocks cut Switch from 28.3% to 25-28% a year. Its lead rests on 10 names",
-   "since": "2027-01-02T11:04:07+00:00",
+   "at": "2027-01-02T11:08:02+00:00",
+   "found": "Both rejections upheld",
+   "since": "2027-01-02T11:08:02+00:00",
    "task": "Checking why the new ideas were rejected",
-   "done": "2027-01-02T11:04:07+00:00",
+   "done": "2027-01-02T11:08:02+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T11:08:01+00:00",
+     "task": "Check the three ideas and their rejection",
+     "text": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
+     "secs": 195,
+     "job": "W003",
+     "act": "send",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:08:01+00:00",
+     "task": "Check the staggered entry test",
+     "text": "Rejection upheld: no proven gain from entering in steps",
+     "secs": 195,
+     "job": "W004",
+     "act": "send",
+     "ok": null
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "How much do missing delisted stocks inflate our backtests?",
@@ -172,10 +205,10 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
+     "text": "Build the delisting haircut into both backtests and rerun every book with it"
     }
    ],
-   "avg": 218,
+   "avg": 203,
    "tasks": 1,
    "first": 1,
    "waiting": []
@@ -223,11 +256,20 @@
   },
   "redteam": {
    "state": "rest",
-   "at": "2027-01-02T11:04:08+00:00",
-   "found": "Nine strategies cannot show the best one within 12 months: luck alone gives a lead of 34 points",
-   "since": "2027-01-02T11:04:08+00:00",
+   "at": "2027-01-02T11:08:02+00:00",
+   "found": "Chance model and forecast score attacked, six faults found",
+   "since": "2027-01-02T11:08:02+00:00",
    "task": "Attacking the new forecast score",
    "hist": [
+    {
+     "at": "2027-01-02T11:08:01+00:00",
+     "task": "Attack the percentile score",
+     "text": "The score is fair, but 48 baskets are enough only for a very large edge",
+     "secs": 141,
+     "job": "W009",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "Can nine strategies tell us which one is best?",
@@ -247,14 +289,17 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Find a rule that moves differently from the others to replace Monthly in February"
+     "text": "Results are waiting for it: Is there a strategy that beats XLK after costs and tax?"
     }
    ],
-   "avg": 164,
-   "tasks": 1,
-   "first": 1,
-   "waiting": [],
-   "done": "2027-01-02T11:04:08+00:00"
+   "avg": 156,
+   "tasks": 2,
+   "first": 2,
+   "waiting": [
+    "Is there a strategy that beats XLK after costs and tax?",
+    "Does entering in steps reduce luck in the start date?"
+   ],
+   "done": "2027-01-02T11:08:02+00:00"
   },
   "news": {
    "state": "rest",
@@ -345,11 +390,11 @@
    "waiting": []
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-02T11:04:08+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:09:46+00:00",
    "found": "0.05% is fair in the opening auction, but the Daily book has no room for more",
-   "since": "2027-01-02T11:04:08+00:00",
-   "task": "Is our trading cost of 0.05% realistic?",
+   "since": "2027-01-02T11:09:46+00:00",
+   "task": "Checking that the code follows every written rule",
    "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
@@ -425,10 +470,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T11:04:08+00:00",
-   "state": "rest",
-   "at": "2027-01-02T11:04:08+00:00",
-   "task": "Is everything on the village page correct?",
+   "since": "2027-01-02T11:09:46+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:09:46+00:00",
+   "task": "Checking the whole system: robots, rules, logic, connections",
    "found": "Every number on the Stocks screen is right. Ten faults found in wording, robot panel and phone view",
    "done": "2027-01-02T11:04:08+00:00",
    "hist": [
@@ -482,6 +527,41 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "qa",
+   "at": "2027-01-02T11:08:01+00:00",
+   "text": "All ten page faults are fixed. Please check again",
+   "task": "Decide how the score is used"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T11:08:01+00:00",
+   "text": "The score runs as a monthly screen. It is not proof of skill",
+   "task": "Decide how the score is used"
+  },
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T11:08:01+00:00",
+   "text": "The score is fair, but 48 baskets are enough only for a very large edge",
+   "task": "Attacking the new forecast score"
+  },
+  {
+   "who": "backtest",
+   "to": "redteam",
+   "at": "2027-01-02T11:08:01+00:00",
+   "text": "Rejection upheld: no proven gain from entering in steps",
+   "task": "Checking why the new ideas were rejected"
+  },
+  {
+   "who": "backtest",
+   "to": "redteam",
+   "at": "2027-01-02T11:08:01+00:00",
+   "text": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
+   "task": "Checking why the new ideas were rejected"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -780,10 +860,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 895,
+  "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:04:52+00:00",
+ "updated": "2027-01-02T11:09:46+00:00",
  "books": [
   {
    "name": "Mix",
@@ -861,12 +941,12 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "redteam",
      "n": 2,
-     "s": "todo"
+     "s": "wait"
     },
     {
      "who": "manager",
@@ -874,8 +954,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:03:27+00:00",
-   "last": "Check the three ideas and their rejection",
+   "at": "2027-01-02T11:08:01+00:00",
+   "last": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
    "by": "backtest",
    "done": null
   },
@@ -892,12 +972,12 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "redteam",
      "n": 2,
-     "s": "todo"
+     "s": "wait"
     },
     {
      "who": "manager",
@@ -905,35 +985,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:03:27+00:00",
-   "last": "Check the staggered entry test",
+   "at": "2027-01-02T11:08:01+00:00",
+   "last": "Rejection upheld: no proven gain from entering in steps",
    "by": "backtest",
-   "done": null
-  },
-  {
-   "id": "W009",
-   "kind": "review",
-   "title": "Can our forecasts show real skill?",
-   "steps": [
-    {
-     "who": "coach",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 2,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T11:03:27+00:00",
-   "last": "Attack the percentile score",
-   "by": "redteam",
    "done": null
   },
   {
@@ -949,17 +1003,17 @@
     {
      "who": "manager",
      "n": 1,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "qa",
      "n": 2,
-     "s": "todo"
+     "s": "work"
     }
    ],
-   "at": "2027-01-02T11:04:08+00:00",
-   "last": "Fix the ten page faults",
-   "by": "manager",
+   "at": "2027-01-02T11:09:46+00:00",
+   "last": "Confirm the fixes and check the whole system",
+   "by": "qa",
    "done": null
   },
   {
@@ -980,6 +1034,32 @@
    ],
    "at": "2027-01-02T11:04:08+00:00",
    "last": "Accepted: no ranking of strategies before there is enough data",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W009",
+   "kind": "review",
+   "title": "Can our forecasts show real skill?",
+   "steps": [
+    {
+     "who": "coach",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 2,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T11:08:01+00:00",
+   "last": "The score runs as a monthly screen. It is not proof of skill",
    "by": "manager",
    "done": "done"
   },
@@ -1024,37 +1104,18 @@
    "last": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W006",
-   "kind": "finding",
-   "title": "A backup price source in case Yahoo blocks us",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T11:04:08+00:00",
-   "last": "Accepted: the data keeper adds the backup to fetch.py on its next night",
-   "by": "manager",
-   "done": "done"
   }
  ],
- "places": {},
+ "places": {
+  "backtest": "redteam"
+ },
  "feeds": {
-  "manager": "qa"
+  "qa": "manager"
  },
  "waits": {
-  "researcher": "backtest",
-  "lab": "backtest",
-  "coach": "redteam",
-  "qa": "manager"
+  "researcher": "redteam",
+  "backtest": "redteam",
+  "lab": "redteam",
+  "manager": "qa"
  }
 }

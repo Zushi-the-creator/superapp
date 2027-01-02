@@ -85,13 +85,15 @@ def plan(P, F, mk, S, veto=()):
         if len(L) < 10: notes.append(f'{s}: only {len(L)} names')
     return O, notes
 
-def p_up(t, reason): return round(odds.chance(odds.kind(reason), odds.vol(scan.B[t]), 90)[0], 2) if len(scan.B.get(t, [])) > 61 else .5
+def p_beat(b): c = odds.basket(b, odds.danger(scan.B, scan.ASOF)); return round(c[1], 2) if c else P_BEAT[b]   # the chance model; revision has no history yet
+
+def p_up(t, reason): return round(odds.chance(odds.kind(reason), odds.vol(scan.B[t]), 90, danger=odds.danger(scan.B, scan.ASOF))[0], 2) if len(scan.B.get(t, [])) > 61 else .5
 
 def forecasts(P, O, start):
     out = []
     for s in P['start_capital']:
         L = [o['ticker'] for o in O if o['sleeve'] == s and o['side'] == 'BUY' and o['hold']]; hold = FAST[s][1] if s in FAST else 90
-        if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=hold, p=P_BEAT[fund.group(P, s)]))
+        if L: out.append(dict(made=scan.ASOF, sleeve=s, kind='beats', tickers=L, bench='XLK', hold=hold, p=p_beat(fund.group(P, s))))
         if L and hold == 90: out += [dict(made=scan.ASOF, sleeve=s, kind='up', tickers=[t], bench='SPY', hold=90, p=p_up(t, next(o['reason'] for o in O if o['sleeve'] == s and o['ticker'] == t))) for t in L]
     return [dict(id=start + i, **f) for i, f in enumerate(out, 1)]
 
