@@ -130,10 +130,19 @@
    "done": "2027-01-02T15:51:11+00:00"
   },
   "researcher": {
-   "state": "work",
-   "at": "2027-01-02T16:18:03+00:00",
-   "found": "Keep a stock that stays on the list. Weekly momentum saves 4 to 5 points a year",
+   "state": "rest",
+   "at": "2027-01-02T16:20:12+00:00",
+   "found": "Not tested: no source clearly allows the 3-month VIX history",
    "hist": [
+    {
+     "at": "2027-01-02T16:20:12+00:00",
+     "task": "Does the VIX curve tell us when to buy?",
+     "text": "Not tested: no source clearly allows the 3-month VIX history",
+     "secs": 300,
+     "job": "W055",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T16:18:02+00:00",
      "task": "Less tax and cost in every portfolio",
@@ -196,15 +205,6 @@
      "job": "W043",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:29:39+00:00",
-     "task": "More market risk instead of stock picking",
-     "text": "More market risk usually ends above SPY with a worse bad case. It is risk, not skill",
-     "secs": 398,
-     "job": "W040",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
@@ -213,22 +213,31 @@
      "text": "Does the VIX curve warn of falls or mark good entries?"
     }
    ],
-   "avg": 324,
-   "tasks": 23,
-   "first": 23,
+   "avg": 311,
+   "tasks": 24,
+   "first": 24,
    "waiting": [],
-   "since": "2027-01-02T16:18:03+00:00",
+   "since": "2027-01-02T16:20:12+00:00",
    "task": "Does the VIX curve tell us when to buy?",
-   "done": "2027-01-02T16:18:03+00:00"
+   "done": "2027-01-02T16:20:12+00:00"
   },
   "backtest": {
    "state": "work",
-   "at": "2027-01-02T16:18:03+00:00",
+   "at": "2027-01-02T16:20:12+00:00",
    "found": "Minus 0.7 points a year after costs since 2004",
    "since": "2027-01-02T16:18:03+00:00",
-   "task": "Checking the saving with separate code",
+   "task": "Less tax and cost in every portfolio",
    "done": "2027-01-02T16:13:27+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T16:20:12+00:00",
+     "task": "Parking the idea",
+     "text": "Parked until the data is allowed",
+     "secs": 0,
+     "job": "W055",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T16:13:27+00:00",
      "task": "Filing",
@@ -291,24 +300,10 @@
      "job": "W040",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:30:07+00:00",
-     "task": "Rerunning",
-     "text": "Switch rerun matches. Rules stay",
-     "secs": 28,
-     "job": "W042",
-     "act": "close",
-     "ok": null
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
-    }
-   ],
-   "avg": 85,
+   "plan": [],
+   "avg": 114,
    "tasks": 8,
    "first": 8,
    "waiting": []
@@ -804,6 +799,20 @@
  },
  "log": [
   {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T16:20:12+00:00",
+   "text": "Parked until the data is allowed",
+   "task": "Less tax and cost in every portfolio"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T16:20:12+00:00",
+   "text": "Not tested: no source clearly allows the 3-month VIX history",
+   "task": "Does the VIX curve tell us when to buy?"
+  },
+  {
    "who": "researcher",
    "to": "backtest",
    "at": "2027-01-02T16:18:02+00:00",
@@ -1208,20 +1217,6 @@
    "at": "2027-01-02T14:58:49+00:00",
    "text": "Arithmetic confirmed. Daily cannot win even if its past edge is real",
    "task": "How much must each strategy earn above XLK to win?"
-  },
-  {
-   "who": "backtest",
-   "to": "manager",
-   "at": "2027-01-02T14:58:49+00:00",
-   "text": "Confirmed: no measurable effect. The limit stays",
-   "task": "How much must each strategy earn above XLK to win?"
-  },
-  {
-   "who": "backtest",
-   "to": "manager",
-   "at": "2027-01-02T14:58:49+00:00",
-   "text": "Confirmed: tax delay adds too little",
-   "task": "How much must each strategy earn above XLK to win?"
   }
  ],
  "research": [
@@ -1292,7 +1287,7 @@
   "tests": 1908,
   "proven": 0
  },
- "updated": "2027-01-02T16:18:03+00:00",
+ "updated": "2027-01-02T16:20:12+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1417,28 +1412,28 @@
     {
      "who": "researcher",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "done"
     },
     {
      "who": "redteam",
      "n": 2,
-     "s": "todo"
+     "s": "done"
     },
     {
      "who": "manager",
      "n": 3,
-     "s": "todo"
+     "s": "done"
     }
    ],
-   "at": "2027-01-02T16:18:03+00:00",
-   "last": "Does the VIX curve tell us when to buy?",
-   "by": "researcher",
-   "done": null
+   "at": "2027-01-02T16:20:12+00:00",
+   "last": "Parked until the data is allowed",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W052",
@@ -1522,44 +1517,14 @@
    "last": "Chosen for 1 February. Mix's idle cash stays as it is",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W049",
-   "kind": "idea",
-   "title": "Where should Switch wait: XLK, SPY or both?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:47:52+00:00",
-   "last": "Rerun done. Switch keeps waiting in XLK",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
   "backtest": "researcher",
-  "execution": "data",
-  "researcher": "coach"
+  "execution": "data"
  },
- "waits": {}
+ "waits": {
+  "researcher": "backtest"
+ }
 }

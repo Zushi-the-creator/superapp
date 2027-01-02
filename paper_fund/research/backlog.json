@@ -505,6 +505,7 @@
   "value": 2,
   "task": "Does the VIX curve warn of falls or mark good entries?",
   "why": "Free data, never tested here",
-  "made": "2027-01-02T16:18:03+00:00"
+  "made": "2027-01-02T16:18:03+00:00",
+  "wait": "needs VXVCLS history with permission"
  }
 ]

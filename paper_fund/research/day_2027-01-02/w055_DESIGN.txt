@@ -1,0 +1,7 @@
+W055, written before any curve data was seen (none was obtained). Curve = VIX close / 3-month VIX close; inverted = ratio >= 1.
+6 variants: A1 SPY, T-bills while inverted; A2 SPY only while inverted, else T-bills; B1,B2 same with XLK (French tech 2008-14, XLK from 2015);
+C1 switch round may start only if inverted on the DANGER close; C2 only if not inverted (otherwise wait in XLK, recheck daily).
+Action: signal at close t, trade next open (French part: return of t+2 close-to-close as the cautious stand-in), .05%/side, 25% tax per calendar year, losses carried.
+Select on data to 2016, check 2017-2026 once. Control: 1,000 circular shifts of the same signal. Benchmark: SPY/T-bill (XLK for B,C) mix of equal volatility.
+PASS: after tax beats the same-risk mix in BOTH halves, above 95% of shifts in both, same sign one more day late, and t>=3.2 on the full period for "proven" (else shadow lab at most).
+C cannot be selected to 2016 (rounds.py: one round by then), so C is descriptive only, whatever it shows.
