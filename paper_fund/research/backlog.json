@@ -296,6 +296,24 @@
   "value": 3,
   "task": "Find one new rule that can be tested on data with no missing companies",
   "why": "Survivor bias weakens every stock result we have",
-  "made": "2027-01-02T15:10:22+00:00"
+  "made": "2027-01-02T15:10:22+00:00",
+  "done": "2027-01-02T15:13:18+00:00",
+  "result": "W033 rejected"
+ },
+ {
+  "id": "I033",
+  "who": "lab",
+  "value": 3,
+  "task": "Does the 50% stop help or hurt the ten-stock books?",
+  "why": "The auditor found it likely to fire within ten years",
+  "made": "2027-01-02T15:13:18+00:00"
+ },
+ {
+  "id": "I034",
+  "who": "researcher",
+  "value": 3,
+  "task": "Find a rule from a different family, testable with no missing companies",
+  "why": "No rule is proven yet",
+  "made": "2027-01-02T15:13:18+00:00"
  }
 ]

@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:10:23+00:00",
-   "found": "Without proof, most of the money belongs in SPY. The 50% stop hurts Switch in most simulated paths",
+   "at": "2027-01-02T15:13:18+00:00",
+   "found": "Industries that issue few shares beat the market before the 2012 paper and lost to it after",
    "hist": [
+    {
+     "at": "2027-01-02T15:12:40+00:00",
+     "task": "A new rule on data with no missing companies",
+     "text": "Industries that issue few shares beat the market before the 2012 paper and lost to it after",
+     "secs": 480,
+     "job": "W033",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:10:03+00:00",
      "task": "How should money be split when nothing is proven?",
@@ -196,39 +205,48 @@
      "job": "W020",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:44:21+00:00",
-     "task": "A better strategy on a century of data",
-     "text": "Cheap and profitable companies beat the market until 2013 and lose to it since",
-     "secs": 110,
-     "job": "W018",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Find one new rule that can be tested on data with no missing companies"
+     "text": "Find a rule from a different family, testable with no missing companies"
     }
    ],
-   "avg": 183,
-   "tasks": 11,
-   "first": 11,
+   "avg": 229,
+   "tasks": 12,
+   "first": 12,
    "waiting": [],
-   "since": "2027-01-02T15:10:23+00:00",
-   "task": "A new rule on data with no missing companies",
-   "done": "2027-01-02T15:10:03+00:00"
+   "since": "2027-01-02T15:13:18+00:00",
+   "task": "A rule from another family, no missing companies",
+   "done": "2027-01-02T15:12:40+00:00"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T15:10:03+00:00",
-   "found": "Confirmed: stay with 10 names. Proof takes even longer than we said",
-   "since": "2027-01-02T15:10:03+00:00",
-   "task": "Is a 96% stop rate real?",
-   "done": "2027-01-02T15:10:03+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:13:18+00:00",
+   "found": "Same numbers on a rerun. It lost to the market after publication",
+   "since": "2027-01-02T15:13:18+00:00",
+   "task": "A new rule on data with no missing companies",
+   "done": "2027-01-02T15:13:18+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:13:18+00:00",
+     "task": "Is a 96% stop rate real?",
+     "text": "No split is proven. The 50% stop would probably end Switch within ten years, so it gets its own test",
+     "secs": 195,
+     "job": "W031",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T15:13:18+00:00",
+     "task": "Rerunning the script",
+     "text": "Same numbers on a rerun. It lost to the market after publication",
+     "secs": 38,
+     "job": "W033",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:10:03+00:00",
      "task": "Checking the basket width test",
@@ -282,35 +300,17 @@
      "job": "W025",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:48:07+00:00",
-     "task": "Checking two tests on a century of data",
-     "text": "Confirmed: cheap and profitable companies trail the market since 2013",
-     "secs": 127,
-     "job": "W018",
-     "act": "close",
-     "ok": null
-    },
-    {
-     "at": "2027-01-02T14:48:07+00:00",
-     "task": "Checking two tests on a century of data",
-     "text": "Confirmed: no significant edge over the market",
-     "secs": 127,
-     "job": "W020",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [],
-   "avg": 192,
+   "avg": 189,
    "tasks": 7,
    "first": 7,
    "waiting": []
   },
   "lab": {
-   "state": "rest",
-   "at": "2027-01-02T14:52:39+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:13:18+00:00",
    "found": "The volatility limit has no measurable effect. It stays",
    "hist": [
     {
@@ -344,15 +344,15 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Shadow-test Switch held 105 to 135 days beside 90, rule written before the first buy"
+     "text": "Does the 50% stop help or hurt the ten-stock books?"
     }
    ],
    "avg": 3306,
    "tasks": 3,
    "first": 3,
    "waiting": [],
-   "since": "2027-01-02T14:52:39+00:00",
-   "task": "Does the volatility limit on momentum help?",
+   "since": "2027-01-02T15:13:18+00:00",
+   "task": "Does the 50% stop help or hurt?",
    "done": "2027-01-02T14:52:39+00:00"
   },
   "redteam": {
@@ -734,6 +734,27 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:13:18+00:00",
+   "text": "Same numbers on a rerun. It lost to the market after publication",
+   "task": "A new rule on data with no missing companies"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:13:18+00:00",
+   "text": "No split is proven. The 50% stop would probably end Switch within ten years, so it gets its own test",
+   "task": "A new rule on data with no missing companies"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:12:40+00:00",
+   "text": "Industries that issue few shares beat the market before the 2012 paper and lost to it after",
+   "task": "A new rule on data with no missing companies"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1132,27 +1153,6 @@
    "at": "2027-01-02T11:04:08+00:00",
    "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
    "task": "Decide on the four early reporters"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:04:08+00:00",
-   "text": "Accepted: the data keeper adds the backup to fetch.py on its next night",
-   "task": "Plan the backup source"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:04:07+00:00",
-   "text": "Accepted: Switch is shown as 25 to 28% a year. A 5% haircut for disappeared companies is now required in every test",
-   "task": "Write the correction into the tests"
-  },
-  {
-   "who": "news",
-   "to": "manager",
-   "at": "2027-01-02T10:56:50+00:00",
-   "text": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
-   "task": "Earnings and events ahead for the stocks of Monday"
   }
  ],
  "research": [
@@ -1220,10 +1220,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1103,
+  "tests": 1111,
   "proven": 0
  },
- "updated": "2027-01-02T15:10:23+00:00",
+ "updated": "2027-01-02T15:13:18+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1289,37 +1289,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W031",
-   "kind": "idea",
-   "title": "How should money be split when nothing is proven?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:10:03+00:00",
-   "last": "Is a 96% stop rate real?",
-   "by": "backtest",
-   "done": null
-  },
-  {
    "id": "W032",
    "kind": "finding",
    "title": "Check every tool changed today",
@@ -1341,9 +1310,40 @@
    "done": null
   },
   {
-   "id": "W033",
+   "id": "W034",
    "kind": "idea",
-   "title": "A new rule on data with no missing companies",
+   "title": "Does the 50% stop help or hurt?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:13:18+00:00",
+   "last": "Does the 50% stop help or hurt?",
+   "by": "lab",
+   "done": null
+  },
+  {
+   "id": "W035",
+   "kind": "idea",
+   "title": "A rule from another family, no missing companies",
    "steps": [
     {
      "who": "researcher",
@@ -1366,10 +1366,72 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:10:23+00:00",
-   "last": "A new rule on data with no missing companies",
+   "at": "2027-01-02T15:13:18+00:00",
+   "last": "A rule from another family, no missing companies",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W033",
+   "kind": "idea",
+   "title": "A new rule on data with no missing companies",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:13:18+00:00",
+   "last": "Same numbers on a rerun. It lost to the market after publication",
+   "by": "backtest",
+   "done": "rejected"
+  },
+  {
+   "id": "W031",
+   "kind": "idea",
+   "title": "How should money be split when nothing is proven?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:13:18+00:00",
+   "last": "No split is proven. The 50% stop would probably end Switch within ten years, so it gets its own test",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W030",
@@ -1422,64 +1484,12 @@
    "last": "Analyst revisions stays in XLK, shown as not tested",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W028",
-   "kind": "finding",
-   "title": "Measure each book against SPY at the same risk",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:04:48+00:00",
-   "last": "Definitions fixed before the first buy. It runs every night",
-   "by": "manager",
-   "done": "adopted"
-  },
-  {
-   "id": "W027",
-   "kind": "idea",
-   "title": "Which data must we start recording on Monday?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:02:39+00:00",
-   "last": "Power arithmetic recomputed and right. Nothing worth recording",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
-  "backtest": "researcher",
   "qa": "execution",
+  "lab": "data",
   "researcher": "coach"
  },
  "waits": {}

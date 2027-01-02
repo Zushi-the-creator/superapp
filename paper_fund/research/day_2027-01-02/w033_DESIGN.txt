@@ -1,0 +1,19 @@
+W033 DESIGN, written before any result. Seen so far: file headers and raw rows only.
+SOURCE: Greenwood & Hanson, "Share Issuance and Factor Timing", J. Finance 67(2), April 2012 (NBER w15948, 2010): firms issue shares when their
+ characteristic (incl. INDUSTRY) is overpriced; heavy issuance in an industry is followed by low returns. Capital cycle, not momentum.
+ New vs E026: E026 ranked single firms on buybacks. Here whole industries are ranked; includes IPOs/new listings; tradable as industry ETFs/baskets.
+DATA: French 49 and 12 industries, monthly, with/without dividends, firms, average size (CRSP, delisted companies included).
+SIGNAL: ISS = log(total ME July row t / July row t-1) - sum log(1+price return) Jul t-1..Jun t. Rows give cap at start of month, so known end of June t.
+ Includes IPO, mergers, industry reclassification at the June reconstitution (noise, cannot be removed; Nasdaq joined in 1972-73).
+TRADE: French data is monthly, so instead of one day we wait one whole month: in the book from August t to July t+1. Annual rebalance.
+UNIVERSE: industries with at least 10 firms at July t and a full history for the signal.
+VARIANTS (8, none added later): V1 PRIMARY 10 lowest ISS of 49, equal weight, 12 months; V2 5 lowest; V3 15 lowest; V4 10 lowest, 36-month ISS;
+ V5 V1 cap weighted; V6 3 lowest of 12 wide industries (sector ETF like); V7 all 49 cap weighted WITHOUT the 10 highest issuers; V8 10 lowest growth in number of firms.
+COSTS: 0.05% a side on real traded amounts. TAX 25% each year on net realised gains (average cost) and dividends (measured: with minus without dividend);
+ same-year losses offset dividends, carried losses offset gains only; everything sold and taxed at the end. Same tax for market, tech, SPY, XLK held.
+SPLIT: select (highest alpha t to market, after cost before tax) on 1965-08..2012-04; check 2012-05..2026-10, V1 and the selected one.
+BENCHMARKS: French market, 12-industry BusEq (tech), SPY and XLK adjusted closes 1999-01+, each also at same beta and same volatility (T-bill financing).
+CONTROLS: 500 random books with the same number of industries/mechanics; equal weight of all eligible industries.
+REPORT: mean after-tax return, mean and median over all start months of 10-year holds, worst fall (monthly), t (Newey-West 6).
+PASS = ALL in the check period, for V1 or the selected variant: (a) after-tax return > market; (b) alpha t >= 2; (c) beats >= 90% of random books;
+ (d) after-tax return > SPY and XLK at the same beta; (e) full-period alpha t >= 3.2. Otherwise REJECT. (b) failing alone = not proven, no shadow.
