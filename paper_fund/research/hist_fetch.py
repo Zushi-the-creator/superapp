@@ -1,10 +1,10 @@
 """Long history for research. Usage: hist_fetch.py OUTDIR  -> hist.npz (dates, tickers, O, C adjusted for splits+dividends; DV = raw close x volume)
 Covers every stock listed TODAY (~5,270), so names that were delisted are missing: survivorship-biased, compare only with random picks from the same data."""
-import sys, re, time, random, datetime as dt, numpy as np, requests
+import sys, os, re, time, random, datetime as dt, numpy as np, requests
 from concurrent.futures import ThreadPoolExecutor
 OUT = sys.argv[1]; P1 = int(dt.datetime(2015, 1, 1).timestamp()); P2 = int(time.time())
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
-DROP = re.compile(r'\bwarrants?\b|\brights?\b|\bunits?\b|\bpreferred\b|\bpreference\b|\bnotes?\b|\bdebentures?\b|depositary shares? (each )?representing .*(prefer|series)|%|\bfund\b|trust certificates|\bacquisition\b', re.I); ALLOW = {'ITUB', 'PFBC'}   # whole words only: "United", "Community", "Wright" are companies
+_F = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'fetch.py')).read(); exec(re.search(r'^DROP = .*$', _F, re.M)[0])   # DROP and ALLOW: the live name filter, one source only
 def get(u, **k):
     for i in range(4):
         try:

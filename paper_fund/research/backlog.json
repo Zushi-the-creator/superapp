@@ -148,7 +148,9 @@
   "value": 1,
   "task": "Use the same name filter for the history as for the live list",
   "why": "ET, MPLX, PAA, AMX and CIB are missing from the history",
-  "made": "2027-01-02T11:32:06+00:00"
+  "made": "2027-01-02T11:32:06+00:00",
+  "done": "2027-01-02T15:20:22+00:00",
+  "result": "W039: one filter, 0.0 points for Switch"
  },
  {
   "id": "I017",
