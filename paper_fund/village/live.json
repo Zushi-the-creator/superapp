@@ -3,11 +3,29 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T15:29:40+00:00",
-   "task": "Filing the patch",
-   "since": "2027-01-02T15:29:40+00:00",
-   "found": "Nothing to fix for Monday. The patch waits for February",
+   "at": "2027-01-02T15:34:04+00:00",
+   "task": "Closing both gaps",
+   "since": "2027-01-02T15:34:04+00:00",
+   "found": "Both closed, and quality control now catches them",
    "hist": [
+    {
+     "at": "2027-01-02T15:34:04+00:00",
+     "task": "Closing both gaps",
+     "text": "Both closed, and quality control now catches them",
+     "secs": 0,
+     "job": "W044",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T15:32:10+00:00",
+     "task": "Fixing the page",
+     "text": "Page fixed: 0 of 9 proven, stocks sorted by amount",
+     "secs": 0,
+     "job": "W045",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:29:40+00:00",
      "task": "Filing the patch",
@@ -61,24 +79,6 @@
      "job": "W028",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:00:47+00:00",
-     "task": "Writing the end dates into the rules",
-     "text": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
-     "secs": 0,
-     "job": "W025",
-     "act": "close",
-     "ok": null
-    },
-    {
-     "at": "2027-01-02T14:54:29+00:00",
-     "task": "Deciding on the second price source",
-     "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
-     "secs": 110,
-     "job": "W023",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -123,17 +123,26 @@
      "text": "Book the day, then write the next orders"
     }
    ],
-   "avg": 110,
+   "avg": null,
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T15:29:40+00:00"
+   "done": "2027-01-02T15:34:04+00:00"
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:30:08+00:00",
-   "found": "More market risk usually ends above SPY with a worse bad case. It is risk, not skill",
+   "at": "2027-01-02T15:34:05+00:00",
+   "found": "Scoring 600 stocks daily proves nothing sooner: they move together like 26",
    "hist": [
+    {
+     "at": "2027-01-02T15:34:04+00:00",
+     "task": "Scoring all 600 stocks daily: faster proof?",
+     "text": "Scoring 600 stocks daily proves nothing sooner: they move together like 26",
+     "secs": 136,
+     "job": "W043",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:29:39+00:00",
      "task": "More market risk instead of stock picking",
@@ -196,15 +205,6 @@
      "job": "W030",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:02:16+00:00",
-     "task": "Which data must we start recording on Monday?",
-     "text": "No new source is worth recording. Two sites we read do not allow robots, so we stopped",
-     "secs": 170,
-     "job": "W027",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
@@ -213,22 +213,31 @@
      "text": "Does scoring every stock each day prove a rule sooner than watching ten-stock baskets?"
     }
    ],
-   "avg": 308,
-   "tasks": 16,
-   "first": 16,
+   "avg": 304,
+   "tasks": 17,
+   "first": 17,
    "waiting": [],
-   "since": "2027-01-02T15:30:08+00:00",
-   "task": "Scoring all 600 stocks daily: faster proof?",
-   "done": "2027-01-02T15:29:39+00:00"
+   "since": "2027-01-02T15:34:05+00:00",
+   "task": "Price history that includes disappeared companies",
+   "done": "2027-01-02T15:34:04+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T15:30:07+00:00",
-   "found": "Switch rerun matches. Rules stay",
-   "since": "2027-01-02T15:30:07+00:00",
-   "task": "Dropping the wildest stocks: does it help?",
-   "done": "2027-01-02T15:30:07+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:34:05+00:00",
+   "found": "Agrees with the earlier basket study. No new record",
+   "since": "2027-01-02T15:34:05+00:00",
+   "task": "Mix: XLK instead of Breakout in calm markets",
+   "done": "2027-01-02T15:34:04+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:34:04+00:00",
+     "task": "Filing",
+     "text": "Agrees with the earlier basket study. No new record",
+     "secs": 0,
+     "job": "W043",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:30:07+00:00",
      "task": "Rerunning",
@@ -291,19 +300,15 @@
      "job": "W031",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:13:18+00:00",
-     "task": "Rerunning the script",
-     "text": "Same numbers on a rerun. It lost to the market after publication",
-     "secs": 38,
-     "job": "W033",
-     "act": "close",
-     "ok": null
     }
    ],
-   "plan": [],
-   "avg": 88,
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Mix: hold XLK instead of Breakout outside DANGER"
+    }
+   ],
+   "avg": 97,
    "tasks": 7,
    "first": 7,
    "waiting": []
@@ -369,12 +374,21 @@
    "done": "2027-01-02T15:29:39+00:00"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T15:30:08+00:00",
-   "found": "Start Daily on Monday, with its end on 1 April written in advance",
-   "since": "2027-01-02T15:30:08+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:32:10+00:00",
+   "found": "Start Monday. No strategy can be proven in 2027, and the page praised Switch too much",
+   "since": "2027-01-02T15:32:10+00:00",
    "task": "Is our plan still right after today's findings?",
    "hist": [
+    {
+     "at": "2027-01-02T15:32:10+00:00",
+     "task": "Is our plan still right after today's findings?",
+     "text": "Start Monday. No strategy can be proven in 2027, and the page praised Switch too much",
+     "secs": 92,
+     "job": "W045",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:00:47+00:00",
      "task": "Should Daily leave the live books in February?",
@@ -440,11 +454,11 @@
     }
    ],
    "plan": [],
-   "avg": 166,
-   "tasks": 3,
-   "first": 3,
+   "avg": 157,
+   "tasks": 4,
+   "first": 4,
    "waiting": [],
-   "done": "2027-01-02T15:00:47+00:00"
+   "done": "2027-01-02T15:32:10+00:00"
   },
   "news": {
    "state": "rest",
@@ -632,7 +646,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Before 2027-02-01: decide on research/pending/stop_and_cost_2027-02.patch, rules wording, and show parked money on the page"
+     "text": "1 Feb rule change: put the idle 20,000 dollars of Mix in XLK, or the frozen score of a stopped book"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
@@ -687,13 +701,22 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T15:30:08+00:00",
-   "state": "work",
-   "at": "2027-01-02T15:30:08+00:00",
+   "since": "2027-01-02T15:34:04+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:34:04+00:00",
    "task": "Rehearse Monday with the new cost and SPY tools",
-   "found": "Monday works end to end. Five small faults found",
-   "done": "2027-01-02T15:17:50+00:00",
+   "found": "Monday rehearsed again. Two silent gaps found",
+   "done": "2027-01-02T15:34:04+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:34:04+00:00",
+     "task": "Rehearse Monday with the new cost and SPY tools",
+     "text": "Monday rehearsed again. Two silent gaps found",
+     "secs": 160,
+     "job": "W044",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:17:50+00:00",
      "task": "Check every tool changed today",
@@ -756,30 +779,63 @@
      "job": "W002",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T10:31:04+00:00",
-     "task": "Are all robots and shifts doing their job?",
-     "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
-     "secs": 434,
-     "job": "W002",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Tools or the page changed since its last check"
+     "text": "Weekly check of all robots and shifts"
     }
    ],
-   "avg": 1544,
-   "tasks": 4,
-   "first": 4,
+   "avg": 1510,
+   "tasks": 5,
+   "first": 5,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:34:04+00:00",
+   "text": "Both closed, and quality control now catches them",
+   "task": "Closing both gaps"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T15:34:04+00:00",
+   "text": "Monday rehearsed again. Two silent gaps found",
+   "task": "Rehearse Monday with the new cost and SPY tools"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:34:04+00:00",
+   "text": "Agrees with the earlier basket study. No new record",
+   "task": "Filing"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:34:04+00:00",
+   "text": "Scoring 600 stocks daily proves nothing sooner: they move together like 26",
+   "task": "Scoring all 600 stocks daily: faster proof?"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:32:11+00:00",
+   "text": "Page fixed: 0 of 9 proven, stocks sorted by amount",
+   "task": "Fixing the page"
+  },
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T15:32:10+00:00",
+   "text": "Start Monday. No strategy can be proven in 2027, and the page praised Switch too much",
+   "task": "Is our plan still right after today's findings?"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1157,48 +1213,6 @@
    "at": "2027-01-02T14:43:53+00:00",
    "text": "Removing the best day has no proven gain. The ranks stay",
    "task": "Is momentum better without each stock's best single day?"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T14:43:53+00:00",
-   "text": "No proven edge over XLK in trend following or low beta",
-   "task": "Is momentum better without each stock's best single day?"
-  },
-  {
-   "who": "researcher",
-   "to": "backtest",
-   "at": "2027-01-02T14:42:31+00:00",
-   "text": "Insider data refused by the source. Buying before Fed decisions tested instead: no gain",
-   "task": "Does insider buying predict returns?"
-  },
-  {
-   "who": "backtest",
-   "to": "redteam",
-   "at": "2027-01-02T14:42:31+00:00",
-   "text": "Recomputed with new code and confirmed: not proven",
-   "task": "Is momentum better without each stock's best single day?"
-  },
-  {
-   "who": "backtest",
-   "to": "redteam",
-   "at": "2027-01-02T14:42:30+00:00",
-   "text": "Recomputed with new code and confirmed: not proven",
-   "task": "Is momentum better without each stock's best single day?"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T14:42:30+00:00",
-   "text": "The earnings rule stays; a longer test waits for data",
-   "task": "Deciding on the earnings rule"
-  },
-  {
-   "who": "news",
-   "to": "manager",
-   "at": "2027-01-02T14:42:30+00:00",
-   "text": "No proven gain in return; fewer early large losses. The rule stays",
-   "task": "Does avoiding earnings dates really help?"
   }
  ],
  "research": [
@@ -1261,15 +1275,15 @@
   "vs_xlk": null,
   "vs_spy": null,
   "best_name": "Switch",
-  "best_note": "26 to 28% a year against 19.8% for XLK. Could be luck, and could lose half",
+  "best_note": "20 to 28% a year against 19.8% for XLK. Could be luck, and could lose half",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1806,
+  "tests": 1848,
   "proven": 0
  },
- "updated": "2027-01-02T15:30:08+00:00",
+ "updated": "2027-01-02T15:34:05+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1332,12 +1346,12 @@
    "ref": 1
   }
  ],
- "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
+ "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 8 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W043",
-   "kind": "idea",
-   "title": "Scoring all 600 stocks daily: faster proof?",
+   "id": "W046",
+   "kind": "finding",
+   "title": "Price history that includes disappeared companies",
    "steps": [
     {
      "who": "researcher",
@@ -1345,33 +1359,23 @@
      "s": "work"
     },
     {
-     "who": "backtest",
-     "n": 1,
-     "s": "todo"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
      "who": "manager",
-     "n": 3,
+     "n": 1,
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:30:08+00:00",
-   "last": "Scoring all 600 stocks daily: faster proof?",
+   "at": "2027-01-02T15:34:05+00:00",
+   "last": "Price history that includes disappeared companies",
    "by": "researcher",
    "done": null
   },
   {
-   "id": "W044",
+   "id": "W047",
    "kind": "finding",
-   "title": "Rehearse Monday with the new cost and SPY tools",
+   "title": "Mix: XLK instead of Breakout in calm markets",
    "steps": [
     {
-     "who": "qa",
+     "who": "backtest",
      "n": 0,
      "s": "work"
     },
@@ -1381,9 +1385,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:30:08+00:00",
-   "last": "Rehearse Monday with the new cost and SPY tools",
-   "by": "qa",
+   "at": "2027-01-02T15:34:05+00:00",
+   "last": "Mix: XLK instead of Breakout in calm markets",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1394,18 +1398,70 @@
     {
      "who": "redteam",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "manager",
      "n": 1,
-     "s": "todo"
+     "s": "done"
     }
    ],
-   "at": "2027-01-02T15:30:08+00:00",
-   "last": "Is our plan still right after today's findings?",
-   "by": "redteam",
-   "done": null
+   "at": "2027-01-02T15:32:10+00:00",
+   "last": "Page fixed: 0 of 9 proven, stocks sorted by amount",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W044",
+   "kind": "finding",
+   "title": "Rehearse Monday with the new cost and SPY tools",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:34:04+00:00",
+   "last": "Both closed, and quality control now catches them",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W043",
+   "kind": "idea",
+   "title": "Scoring all 600 stocks daily: faster proof?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:34:04+00:00",
+   "last": "Agrees with the earlier basket study. No new record",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W042",
@@ -1437,86 +1493,12 @@
    "last": "Switch rerun matches. Rules stay",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W041",
-   "kind": "finding",
-   "title": "A frozen score for a stopped book, ready for February",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:29:40+00:00",
-   "last": "Nothing to fix for Monday. The patch waits for February",
-   "by": "manager",
-   "done": "done"
-  },
-  {
-   "id": "W040",
-   "kind": "idea",
-   "title": "More market risk instead of stock picking",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:30:07+00:00",
-   "last": "Rerun identical. No tenth book",
-   "by": "backtest",
-   "done": "rejected"
-  },
-  {
-   "id": "W039",
-   "kind": "finding",
-   "title": "Same stock-name filter for history and live",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:20:22+00:00",
-   "last": "History and live now share one filter",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
   "researcher": "coach",
-  "qa": "execution",
-  "redteam": "backtest"
+  "backtest": "data"
  },
  "waits": {}
 }

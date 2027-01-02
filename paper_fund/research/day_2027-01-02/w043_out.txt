@@ -1,0 +1,100 @@
+days 2755 2016-01-14 sector label share 0.80 sec 22
+
+mom252 h21
+  PLAIN   | S IC -0.0185 sd 0.218 t -0.94 months inf | V IC +0.0268 sd 0.197 t +1.28 months 589 | A IC +0.0019 sd 0.210 t +0.07 months 462377
+  BETA    | S IC +0.0081 sd 0.187 t +0.37 months 8407 | V IC +0.0270 sd 0.164 t +1.60 months 374 | A IC +0.0166 sd 0.177 t +1.32 months 1216
+  SECTOR  | S IC +0.0034 sd 0.177 t +0.11 months 90246 | V IC +0.0223 sd 0.155 t +1.39 months 495 | A IC +0.0119 sd 0.168 t +1.02 months 2034
+  TOP10   | S +88.2bp (+10.6%/y) t +0.73 months 2214 | V +245.8bp (+29.5%/y) t +1.48 months 435 | A +159.2bp (+19.1%/y) t +1.61 months 825
+  TOP60   | S +34.5bp (+4.1%/y) t +0.56 months 3731 | V +107.2bp (+12.9%/y) t +1.25 months 614 | A +67.3bp (+8.1%/y) t +1.32 months 1225
+  BOT60   | S +46.1bp (+5.5%/y) t +0.82 months 1745 | V -75.1bp (-9.0%/y) t -1.28 months inf | A -8.5bp (-1.0%/y) t -0.11 months inf
+  IC inside top 60 | S -0.0163 t -0.63 | V -0.0029 t -0.12 | A -0.0103 t -0.60
+
+mom252 h90
+  PLAIN   | S IC -0.0338 sd 0.188 t -0.87 months inf | V IC +0.0305 sd 0.168 t +0.91 months 1103 | A IC -0.0058 sd 0.182 t -0.03 months inf
+  BETA    | S IC +0.0217 sd 0.152 t +0.81 months 1768 | V IC +0.0459 sd 0.123 t +1.90 months 249 | A IC +0.0323 sd 0.141 t +1.72 months 702
+  SECTOR  | S IC +0.0076 sd 0.144 t +0.33 months 10734 | V IC +0.0352 sd 0.116 t +1.70 months 315 | A IC +0.0197 sd 0.133 t +1.21 months 1424
+  TOP10   | S +93.8bp (+2.6%/y) t +0.20 months 28497 | V +1007.6bp (+28.2%/y) t +1.58 months 364 | A +492.4bp (+13.8%/y) t +1.22 months 1392
+  TOP60   | S +74.6bp (+2.1%/y) t +0.36 months 8929 | V +359.0bp (+10.1%/y) t +1.25 months 578 | A +198.6bp (+5.6%/y) t +1.13 months 1635
+  BOT60   | S +143.4bp (+4.0%/y) t +0.63 months 2983 | V -157.0bp (-4.4%/y) t -0.78 months inf | A +12.3bp (+0.3%/y) t +0.07 months 399444
+  IC inside top 60 | S -0.0327 t -0.77 | V -0.0034 t -0.08 | A -0.0199 t -0.49
+
+mom252_over_vol h5
+  PLAIN   | S IC +0.0062 sd 0.240 t +0.34 months 10378 | V IC +0.0229 sd 0.209 t +1.80 months 300 | A IC +0.0138 sd 0.226 t +1.40 months 1084
+  BETA    | S IC +0.0166 sd 0.203 t +1.43 months 572 | V IC +0.0214 sd 0.187 t +1.87 months 277 | A IC +0.0188 sd 0.196 t +2.33 months 395
+  SECTOR  | S IC +0.0132 sd 0.191 t +1.16 months 866 | V IC +0.0176 sd 0.175 t +1.61 months 376 | A IC +0.0152 sd 0.184 t +1.95 months 563
+  TOP10   | S +28.7bp (+14.5%/y) t +1.01 months 1144 | V +68.3bp (+34.4%/y) t +1.99 months 246 | A +46.7bp (+23.5%/y) t +2.14 months 468
+  TOP60   | S +9.7bp (+4.9%/y) t +0.75 months 2053 | V +23.4bp (+11.8%/y) t +1.45 months 460 | A +15.9bp (+8.0%/y) t +1.59 months 849
+  BOT60   | S -0.3bp (-0.1%/y) t -0.02 months inf | V -17.6bp (-8.9%/y) t -1.63 months inf | A -8.1bp (-4.1%/y) t -0.71 months inf
+  IC inside top 60 | S -0.0077 t -0.83 | V +0.0175 t +1.62 | A +0.0037 t +0.50
+
+mom252_over_vol h21
+  PLAIN   | S IC -0.0107 sd 0.217 t -0.54 months inf | V IC +0.0290 sd 0.187 t +1.45 months 458 | A IC +0.0072 sd 0.205 t +0.43 months 11293
+  BETA    | S IC +0.0131 sd 0.187 t +0.67 months 2589 | V IC +0.0277 sd 0.165 t +1.62 months 364 | A IC +0.0197 sd 0.177 t +1.57 months 859
+  SECTOR  | S IC +0.0060 sd 0.177 t +0.28 months 15389 | V IC +0.0233 sd 0.158 t +1.42 months 475 | A IC +0.0138 sd 0.169 t +1.17 months 1560
+  TOP10   | S +62.1bp (+7.5%/y) t +0.67 months 2597 | V +291.3bp (+35.0%/y) t +2.10 months 217 | A +165.4bp (+19.8%/y) t +2.02 months 519
+  TOP60   | S +14.8bp (+1.8%/y) t +0.32 months 11568 | V +82.4bp (+9.9%/y) t +1.31 months 557 | A +45.3bp (+5.4%/y) t +1.20 months 1475
+  BOT60   | S +0.8bp (+0.1%/y) t +0.02 months 4243048 | V -80.8bp (-9.7%/y) t -2.09 months inf | A -36.0bp (-4.3%/y) t -1.09 months inf
+  IC inside top 60 | S -0.0176 t -0.86 | V +0.0336 t +1.79 | A +0.0055 t +0.40
+
+rev5 h1
+  PLAIN   | S IC +0.0093 sd 0.183 t +1.99 months 296 | V IC +0.0099 sd 0.209 t +2.13 months 215 | A IC +0.0096 sd 0.195 t +2.92 months 250
+  BETA    | S IC +0.0054 sd 0.147 t +1.38 months 616 | V IC +0.0051 sd 0.155 t +1.38 months 512 | A IC +0.0053 sd 0.151 t +1.95 months 562
+  SECTOR  | S IC +0.0049 sd 0.129 t +1.34 months 646 | V IC +0.0050 sd 0.137 t +1.48 months 446 | A IC +0.0049 sd 0.133 t +1.98 months 545
+  TOP10   | S +10.5bp (+26.4%/y) t +1.55 months 488 | V +14.4bp (+36.3%/y) t +2.31 months 182 | A +12.3bp (+30.9%/y) t +2.66 months 302
+  TOP60   | S +3.3bp (+8.3%/y) t +0.98 months 1210 | V +6.3bp (+15.8%/y) t +1.77 months 312 | A +4.6bp (+11.7%/y) t +1.91 months 590
+  BOT60   | S -4.5bp (-11.3%/y) t -1.68 months inf | V -6.4bp (-16.2%/y) t -1.91 months inf | A -5.4bp (-13.5%/y) t -2.61 months inf
+  IC inside top 60 | S -0.0022 t -0.37 | V -0.0092 t -1.88 | A -0.0054 t -1.45
+
+volspike_down h5
+  PLAIN   | S IC +0.0053 sd 0.121 t +1.36 months 634 | V IC +0.0038 sd 0.138 t +0.71 months 1913 | A IC +0.0046 sd 0.129 t +1.42 months 1052
+  BETA    | S IC +0.0033 sd 0.098 t +1.08 months 1002 | V IC +0.0023 sd 0.099 t +0.66 months 2199 | A IC +0.0029 sd 0.099 t +1.24 months 1398
+  SECTOR  | S IC +0.0046 sd 0.085 t +1.77 months 372 | V IC +0.0032 sd 0.085 t +1.10 months 800 | A IC +0.0040 sd 0.085 t +2.04 months 515
+  TOP10   | S +8.1bp (+4.1%/y) t +0.87 months 1542 | V +23.5bp (+11.8%/y) t +2.09 months 222 | A +15.1bp (+7.6%/y) t +2.08 months 492
+  TOP60   | S +12.1bp (+6.1%/y) t +1.39 months 603 | V +10.3bp (+5.2%/y) t +1.11 months 780 | A +11.3bp (+5.7%/y) t +1.77 months 680
+  BOT60   | S -7.9bp (-4.0%/y) t -2.15 months inf | V -11.3bp (-5.7%/y) t -2.72 months inf | A -9.4bp (-4.8%/y) t -3.49 months inf
+  IC inside top 60 | S +0.0072 t +0.64 | V +0.0110 t +1.40 | A +0.0090 t +1.34
+
+high52 h21
+  PLAIN   | S IC -0.0011 sd 0.229 t -0.05 months inf | V IC +0.0293 sd 0.215 t +1.29 months 576 | A IC +0.0126 sd 0.223 t +0.80 months 3335
+  BETA    | S IC +0.0124 sd 0.183 t +0.61 months 3180 | V IC +0.0248 sd 0.158 t +1.45 months 453 | A IC +0.0180 sd 0.172 t +1.46 months 997
+  SECTOR  | S IC -0.0008 sd 0.169 t -0.05 months inf | V IC +0.0155 sd 0.148 t +0.98 months 1004 | A IC +0.0066 sd 0.160 t +0.52 months 7910
+  TOP10   | S -21.0bp (-2.5%/y) t -0.67 months inf | V -25.7bp (-3.1%/y) t -0.56 months inf | A -23.2bp (-2.8%/y) t -0.87 months inf
+  TOP60   | S -21.7bp (-2.6%/y) t -0.86 months inf | V -16.5bp (-2.0%/y) t -0.45 months inf | A -19.4bp (-2.3%/y) t -0.89 months inf
+  BOT60   | S -0.4bp (-0.0%/y) t -0.00 months inf | V -17.5bp (-2.1%/y) t -0.23 months inf | A -8.1bp (-1.0%/y) t -0.07 months inf
+  IC inside top 60 | S -0.0088 t -1.00 | V -0.0093 t -0.52 | A -0.0090 t -0.98
+
+high52 h90
+  PLAIN   | S IC +0.0162 sd 0.194 t +0.39 months 7775 | V IC +0.0486 sd 0.181 t +1.02 months 877 | A IC +0.0303 sd 0.189 t +0.93 months 2384
+  BETA    | S IC +0.0451 sd 0.142 t +1.64 months 432 | V IC +0.0558 sd 0.114 t +2.73 months 122 | A IC +0.0498 sd 0.131 t +2.85 months 254
+  SECTOR  | S IC +0.0084 sd 0.129 t +0.34 months 10202 | V IC +0.0305 sd 0.110 t +1.45 months 430 | A IC +0.0180 sd 0.122 t +1.10 months 1700
+  TOP10   | S +14.2bp (+0.4%/y) t +0.16 months 45154 | V +3.9bp (+0.1%/y) t +0.03 months 935062 | A +9.7bp (+0.3%/y) t +0.01 months 26483771
+  TOP60   | S -26.0bp (-0.7%/y) t -0.30 months inf | V -3.1bp (-0.1%/y) t -0.03 months inf | A -16.0bp (-0.4%/y) t -0.24 months inf
+  BOT60   | S -66.7bp (-1.9%/y) t -0.18 months inf | V -65.0bp (-1.8%/y) t -0.04 months inf | A -66.0bp (-1.8%/y) t -0.18 months inf
+  IC inside top 60 | S +0.0021 t +0.10 | V -0.0113 t -1.04 | A -0.0042 t -0.54
+
+SELECTED (('rev5', 1), 'PLAIN') select t 1.99 | check IC +0.0099 t +2.13 months 215 | top10 check months 182
+
+LINK mean z of top 10 2.46, tax drag 0.91%/y
+('mom252', 21)  | S sd 8.53% need IC cost 0.0048 +tax 0.0084 have -0.0185; top10 by line -39bp real +88bp needed 18bp | V sd 10.29% need IC cost 0.0039 +tax 0.0069 have +0.0268; top10 by line +68bp real +246bp needed 18bp | A sd 9.32% need IC cost 0.0044 +tax 0.0077 have +0.0019; top10 by line +4bp real +159bp needed 18bp
+('mom252', 90)  | S sd 18.63% need IC cost 0.0022 +tax 0.0092 have -0.0338; top10 by line -155bp real +94bp needed 42bp | V sd 21.60% need IC cost 0.0019 +tax 0.0080 have +0.0305; top10 by line +162bp real +1008bp needed 42bp | A sd 19.93% need IC cost 0.0020 +tax 0.0086 have -0.0058; top10 by line -28bp real +492bp needed 42bp
+('mom252_over_vol', 5)  | S sd 4.05% need IC cost 0.0100 +tax 0.0118 have +0.0062; top10 by line +6bp real +29bp needed 12bp | V sd 4.94% need IC cost 0.0082 +tax 0.0097 have +0.0229; top10 by line +28bp real +68bp needed 12bp | A sd 4.45% need IC cost 0.0091 +tax 0.0108 have +0.0138; top10 by line +15bp real +47bp needed 12bp
+('mom252_over_vol', 21)  | S sd 8.53% need IC cost 0.0048 +tax 0.0084 have -0.0107; top10 by line -22bp real +62bp needed 18bp | V sd 10.29% need IC cost 0.0039 +tax 0.0069 have +0.0290; top10 by line +73bp real +291bp needed 18bp | A sd 9.32% need IC cost 0.0044 +tax 0.0077 have +0.0072; top10 by line +16bp real +165bp needed 18bp
+('rev5', 1)  | S sd 1.78% need IC cost 0.0228 +tax 0.0236 have +0.0093; top10 by line +4bp real +10bp needed 10bp | V sd 2.18% need IC cost 0.0187 +tax 0.0193 have +0.0099; top10 by line +5bp real +14bp needed 10bp | A sd 1.96% need IC cost 0.0207 +tax 0.0215 have +0.0096; top10 by line +5bp real +12bp needed 10bp
+('volspike_down', 5)  | S sd 4.05% need IC cost 0.0100 +tax 0.0118 have +0.0053; top10 by line +5bp real +8bp needed 12bp | V sd 4.94% need IC cost 0.0082 +tax 0.0097 have +0.0038; top10 by line +5bp real +23bp needed 12bp | A sd 4.45% need IC cost 0.0091 +tax 0.0108 have +0.0046; top10 by line +5bp real +15bp needed 12bp
+('high52', 21)  | S sd 8.53% need IC cost 0.0048 +tax 0.0084 have -0.0011; top10 by line -2bp real -21bp needed 18bp | V sd 10.29% need IC cost 0.0039 +tax 0.0069 have +0.0293; top10 by line +74bp real -26bp needed 18bp | A sd 9.32% need IC cost 0.0044 +tax 0.0077 have +0.0126; top10 by line +29bp real -23bp needed 18bp
+('high52', 90)  | S sd 18.63% need IC cost 0.0022 +tax 0.0092 have +0.0162; top10 by line +74bp real +14bp needed 42bp | V sd 21.60% need IC cost 0.0019 +tax 0.0080 have +0.0486; top10 by line +259bp real +4bp needed 42bp | A sd 19.93% need IC cost 0.0020 +tax 0.0086 have +0.0303; top10 by line +149bp real +10bp needed 42bp
+
+PLACEBO fixed random scores, sd of t and share |t|>2
+5 1.28 0.123
+21 1.28 0.123
+90 1.33 0.13
+
+SURVIVORS momentum deciles, daily, %/y
+ours EW 2016 top +7.2 t 0.8 | bottom +5.8 t 0.7 | rank slope -0.7 t -0.1
+ours EW 2022 top +19.6 t 1.5 | bottom -11.7 t -1.1 | rank slope +7.6 t 1.3
+French VW 2016 top -1.4 t -0.2 | bottom +5.5 t 0.7 | rank slope -3.6 t -0.7
+French VW 2022 top +11.6 t 1.1 | bottom -4.0 t -0.4 | rank slope +4.3 t 0.8
+1%/y failures, score in top tenth, h1: IC change -0.00011; top 10 if they get 1/6 of them: -6.0%/y at -60% each
+1%/y failures, score in top tenth, h5: IC change -0.00054; top 10 if they get 1/6 of them: -6.0%/y at -60% each
+1%/y failures, score in top tenth, h21: IC change -0.00225; top 10 if they get 1/6 of them: -6.0%/y at -60% each
+sec 23

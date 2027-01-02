@@ -388,7 +388,9 @@
   "value": 2,
   "task": "Before 2027-02-01: decide on research/pending/stop_and_cost_2027-02.patch, rules wording, and show parked money on the page",
   "why": "W041",
-  "made": "2027-01-02T15:30:07+00:00"
+  "made": "2027-01-02T15:30:07+00:00",
+  "done": "2027-01-02T15:34:04+00:00",
+  "result": "W043 rejected"
  },
  {
   "id": "I041",
@@ -397,5 +399,29 @@
   "task": "Does scoring every stock each day prove a rule sooner than watching ten-stock baskets?",
   "why": "Proof by baskets takes decades; 600 names a day carry more information",
   "made": "2027-01-02T15:30:08+00:00"
+ },
+ {
+  "id": "I042",
+  "who": "backtest",
+  "value": 2,
+  "task": "Mix: hold XLK instead of Breakout outside DANGER",
+  "why": "W045 runner-up, in-sample only",
+  "made": "2027-01-02T15:32:11+00:00"
+ },
+ {
+  "id": "I043",
+  "who": "researcher",
+  "value": 3,
+  "task": "Which price history with disappeared companies can we buy or use, at what cost and terms?",
+  "why": "Missing companies is the largest hole in every stock test",
+  "made": "2027-01-02T15:34:04+00:00"
+ },
+ {
+  "id": "I044",
+  "who": "execution",
+  "value": 2,
+  "task": "1 Feb rule change: put the idle 20,000 dollars of Mix in XLK, or the frozen score of a stopped book",
+  "why": "W045: one change a month",
+  "made": "2027-01-02T15:34:05+00:00"
  }
 ]

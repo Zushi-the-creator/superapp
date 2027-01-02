@@ -1,0 +1,14 @@
+W043 DESIGN, written before any IC was computed. Known before: E032 basket results on the same data (rev5 best of 75 cells), so the check period is not fresh for these rules.
+QUESTION: does the daily rank correlation (IC) over ~600 names reach a verdict sooner than the top-10 basket?
+DATA h3/hist.npz (survivors only). Top 600 by 63d dollar volume, signal close i, buy open i+1, sell open i+1+h, every day. Dead in the window: last close.
+RULE x HOLD (8): mom252 h21, mom252 h90 (live switch/mix), mom252_over_vol h5, same h21 (monthly), rev5 h1, volspike_down h5, high52 h21, high52 h90 (live breakout).
+IC (3): PLAIN Spearman; BETA = partial rank correlation after trailing 252d beta (to the 600 average) taken out of signal and return; SECTOR = beta + today's Finviz sector dummies. 8x3 = 24 tests.
+ volspike_down: names not down 2% tie at the bottom (average rank).
+ALSO COUNTED: top-10 basket minus universe, gross and net (8 tests), IC inside the top 60 (8 tests). Total 40.
+TIME: noise = larger of (a) block means: month (h<=5), 2 months (h21), 6 months (h90) and (b) Newey-West lag max(21, 2h). IR = yearly mean/noise. Months for t 3.2 with 80% power = 12*((3.2+0.84)/IR)^2. Same formula for the baskets.
+SELECT 2016-2021: the cell with the highest IC IR. CHECK 2022-2026 once for that cell; all others printed for information only.
+PASS "IC decides sooner" = for the selected cell in the check: (a) IC > 0 with t >= 2; (b) months <= 36 AND <= half of the same rule's top-10 basket months, both with check-period numbers.
+PASS "money" (separate): (c) the same rule's top 10 beats the universe in the check after 0.05% a side and the tax hurdle below.
+ a+b without c: recording is allowed as a tool to STOP rules, never to adopt one. a or b fails: no new record.
+LINK: needed excess of the top 10 = cost 0.10% a trade + tax drag (market 10% a year, taxed yearly at 25% vs taxed once after 10 years). IC needed = that / (mean z of top 10 of 600 x cross-section sd of returns over h), if the signal works evenly over all ranks.
+CONTROLS: 300 fixed random scores per ticker (never change, the hardest case for the t) -> spread of t must be about 1. Survivors: French daily momentum deciles (disappeared included) against ours, same dates, top minus average and rank slope; and the effect of 1% failures a year (E022 middle case: 5% vanish, 20% of them failures) on IC and on the top 10.

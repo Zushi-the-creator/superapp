@@ -36,6 +36,8 @@ say('OK', 'last delivery, days: ' + ', '.join(f'{k} {age(a.get("done", a["at"]))
 q = [o for o in P['orders'] if o['side'] == 'BUY']; chk(all(o['signal'] == last for o in q), f'{len(q)} buy orders, all from {last}', 'some buy orders are older than the last session', 'WARN')
 by = {}; [by.__setitem__(o['sleeve'], by.get(o['sleeve'], 0) + o['budget']) for o in q]; chk(all(v <= P['start_capital'][s] * 3 for s, v in by.items()) and (P['trades'] or all(v <= P['start_capital'][s] for s, v in by.items())), 'order budgets fit the books', f'order budgets are too large: {by}')
 chk(len({(o['sleeve'], o['ticker'], o['side']) for o in P['orders']}) == len(P['orders']), 'no duplicate orders', 'duplicate orders')
+OD = {(r[0], r[1], r[2]) for r in csv.reader(open(R + '/odds.csv'))}; BK = {s: b for b, S in P['books'].items() for s in S}; no = [o['ticker'] for o in q if o['ticker'] not in ('XLK', 'SPY') and (o['signal'], BK.get(o['sleeve'], o['sleeve']), o['ticker']) not in OD]; chk(not no, 'every waiting stock has a stored chance', f'no stored chance, run odds.py --write before the open: {no[:8]}')
+FQ = {r[0] for r in csv.reader(open(R + '/fills_quotes.csv'))} if os.path.exists(R + '/fills_quotes.csv') else set(); mf = [t for t in P['trades'] if t['side'] in ('BUY', 'SELL') and str(t['id']) not in FQ and (utc.date() - dt.date.fromisoformat(t['date'])).days <= 6]; chk(not mf, 'opening prices of recent fills are recorded', f'{len(mf)} recent fills have no opening prices, run fills.py (it can only look back 6 days)', 'WARN')
 # 4. history only grows
 def grows(f, get):   # every committed version, and the file on disk, must begin with the version before it
     prev = None
