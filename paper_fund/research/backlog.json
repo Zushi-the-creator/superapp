@@ -314,6 +314,16 @@
   "value": 3,
   "task": "Find a rule from a different family, testable with no missing companies",
   "why": "No rule is proven yet",
-  "made": "2027-01-02T15:13:18+00:00"
+  "made": "2027-01-02T15:13:18+00:00",
+  "done": "2027-01-02T15:15:30+00:00",
+  "result": "W035 rejected"
+ },
+ {
+  "id": "I035",
+  "who": "researcher",
+  "value": 3,
+  "task": "Hold less when the market is stormy: does it still work after tax and after the critics?",
+  "why": "Different mechanism, daily data since 1926 on disk",
+  "made": "2027-01-02T15:15:30+00:00"
  }
 ]

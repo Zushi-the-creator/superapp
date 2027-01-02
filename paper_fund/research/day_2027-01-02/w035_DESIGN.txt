@@ -1,0 +1,17 @@
+W035 DESIGN, written before any result. Seen so far: file headers and last raw rows only.
+IDEA: hold less in stocks when the market is expensive, the rest in T-bills. Valuation timing, yearly, low turnover. Not momentum/issuance/stock picking.
+ORIGINAL: Fama & French, "Dividend yields and expected stock returns", JFE 22, 1988. LATER RECORD BY OTHERS: Goyal & Welch, RFS 2008 (predictors poor out of sample);
+ Campbell & Thompson, RFS 2008 (small gain with sign limits); Asness, Ilmanen & Maloney, JOIM 2017 (value timing alone weak; "sin a little").
+DATA: French market, T-bill, 49 industries with/without dividends and BE/ME (CRSP, disappeared companies included), 1926-07..2026-10; SPY, XLK from 1999.
+SIGNAL at end of June: DY = dividends of last 12 months / price level; BM = cap weighted BE/ME of the 49 industries, as French gives it for June t.
+ p = percentile of today among all June values since 1927 up to today (high = cheap). No later data.
+TRADE: at the close of the first trading day of July (one day later), once a year. Stock weight w, rest in T-bills, never above 100%.
+VARIANTS (8): V1 PRIMARY p = mean of DY and BM percentile, w = 50%+50%*p; V2 DY only; V3 BM only; V4 V1 with w = p (0-100%); V5 V1 with the last 40 years only;
+ V6 Campbell-Thompson: expanding regression of next 12-month excess return on DY, slope and forecast not below 0, w = forecast/(3*variance of last 20 years), 0-100%;
+ V7 percentile of DY minus T-bill yield (12 months), w = 50%+50%*p; V8 V1's p below 20% -> w = 50%, else 100%.
+COST 0.05% a side on both stock and bill trades. TAX 25% yearly on net realised gains (average cost), dividends and bill interest; same-year loss offsets income, carried loss only gains; all sold at end.
+SPLIT: select 1946-07..1988-12 (highest alpha t); check 1989-01..2026-10 (after the 1988 paper). Sub-check 2008-07+ (after the 2008 critique).
+BENCHMARKS, same tax: market held; FIXED mix of market and bills with the same beta and the same volatility as the rule, rebalanced yearly; same with SPY and XLK from 1999.
+CONTROL: same yearly weights shifted in time around the circle, all shifts. REPORT also mean/median of all 10-year starts, worst fall, t (Newey-West 12).
+PASS = ALL in the check period for V1 or the selected variant: (a) after-tax return > same-beta fixed market mix; (b) alpha t >= 2; (c) from 1999 after-tax return > SPY mix and XLK mix at same beta;
+ (d) beats >= 90% of the shifts; (e) alpha t 1946-2026 >= 3.2. Otherwise REJECT. Also say if it ends with less money than the market held.

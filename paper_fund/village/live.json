@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:13:18+00:00",
-   "found": "Industries that issue few shares beat the market before the 2012 paper and lost to it after",
+   "at": "2027-01-02T15:15:31+00:00",
+   "found": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
    "hist": [
+    {
+     "at": "2027-01-02T15:15:30+00:00",
+     "task": "A rule from another family, no missing companies",
+     "text": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
+     "secs": 420,
+     "job": "W035",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:12:40+00:00",
      "task": "A new rule on data with no missing companies",
@@ -196,39 +205,39 @@
      "job": "W021",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:46:00+00:00",
-     "task": "Do companies that buy back shares do better?",
-     "text": "Companies that buy back shares earned no more than the market since 2008",
-     "secs": 181,
-     "job": "W020",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Find a rule from a different family, testable with no missing companies"
+     "text": "Hold less when the market is stormy: does it still work after tax and after the critics?"
     }
    ],
-   "avg": 229,
-   "tasks": 12,
-   "first": 12,
+   "avg": 259,
+   "tasks": 13,
+   "first": 13,
    "waiting": [],
-   "since": "2027-01-02T15:13:18+00:00",
-   "task": "A rule from another family, no missing companies",
-   "done": "2027-01-02T15:12:40+00:00"
+   "since": "2027-01-02T15:15:31+00:00",
+   "task": "Hold less when the market is stormy",
+   "done": "2027-01-02T15:15:30+00:00"
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T15:13:18+00:00",
-   "found": "Same numbers on a rerun. It lost to the market after publication",
-   "since": "2027-01-02T15:13:18+00:00",
-   "task": "A new rule on data with no missing companies",
-   "done": "2027-01-02T15:13:18+00:00",
+   "at": "2027-01-02T15:15:30+00:00",
+   "found": "Same numbers on a rerun. No timing skill",
+   "since": "2027-01-02T15:15:30+00:00",
+   "task": "Rerunning the script",
+   "done": "2027-01-02T15:15:30+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:15:30+00:00",
+     "task": "Rerunning the script",
+     "text": "Same numbers on a rerun. No timing skill",
+     "secs": 0,
+     "job": "W035",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:13:18+00:00",
      "task": "Is a 96% stop rate real?",
@@ -291,19 +300,10 @@
      "job": "W022",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:58:49+00:00",
-     "task": "Checking three results",
-     "text": "Arithmetic confirmed. Daily cannot win even if its past edge is real",
-     "secs": 130,
-     "job": "W025",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [],
-   "avg": 189,
+   "avg": 198,
    "tasks": 7,
    "first": 7,
    "waiting": []
@@ -737,6 +737,20 @@
   {
    "who": "backtest",
    "to": "manager",
+   "at": "2027-01-02T15:15:30+00:00",
+   "text": "Same numbers on a rerun. No timing skill",
+   "task": "Rerunning the script"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:15:30+00:00",
+   "text": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
+   "task": "A rule from another family, no missing companies"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
    "at": "2027-01-02T15:13:18+00:00",
    "text": "Same numbers on a rerun. It lost to the market after publication",
    "task": "A new rule on data with no missing companies"
@@ -1139,20 +1153,6 @@
    "at": "2027-01-02T11:04:08+00:00",
    "text": "Accepted: no ranking of strategies before there is enough data",
    "task": "Decide how strategies are ranked"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:04:08+00:00",
-   "text": "Cost stays 0.05%. Real opening prices are compared from Monday",
-   "task": "Decide the cost assumption"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:04:08+00:00",
-   "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
-   "task": "Decide on the four early reporters"
   }
  ],
  "research": [
@@ -1220,10 +1220,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1111,
+  "tests": 1119,
   "proven": 0
  },
- "updated": "2027-01-02T15:13:18+00:00",
+ "updated": "2027-01-02T15:15:31+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1341,9 +1341,9 @@
    "done": null
   },
   {
-   "id": "W035",
+   "id": "W036",
    "kind": "idea",
-   "title": "A rule from another family, no missing companies",
+   "title": "Hold less when the market is stormy",
    "steps": [
     {
      "who": "researcher",
@@ -1366,10 +1366,41 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:13:18+00:00",
-   "last": "A rule from another family, no missing companies",
+   "at": "2027-01-02T15:15:30+00:00",
+   "last": "Hold less when the market is stormy",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W035",
+   "kind": "idea",
+   "title": "A rule from another family, no missing companies",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:15:30+00:00",
+   "last": "Same numbers on a rerun. No timing skill",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W033",
@@ -1463,27 +1494,6 @@
    "last": "Confirmed: stay with 10 names. Proof takes even longer than we said",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W029",
-   "kind": "finding",
-   "title": "A permitted source for analyst targets",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:05:15+00:00",
-   "last": "Analyst revisions stays in XLK, shown as not tested",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},

@@ -1504,6 +1504,45 @@
     "who": "researcher",
     "act": "open",
     "text": "A rule from another family, no missing companies"
+   },
+   {
+    "at": "2027-01-02T15:15:30+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w035_value_timing.py",
+    "secs": 420
+   },
+   {
+    "at": "2027-01-02T15:15:30+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Rerunning the script"
+   },
+   {
+    "at": "2027-01-02T15:15:30+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Same numbers on a rerun. No timing skill",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W036",
+  "kind": "idea",
+  "title": "Hold less when the market is stormy",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:15:30+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Hold less when the market is stormy"
    }
   ]
  }
