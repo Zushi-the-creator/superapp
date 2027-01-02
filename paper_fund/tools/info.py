@@ -16,9 +16,6 @@ def one(t):
     f = txt(g(f'https://finviz.com/quote.ashx?t={t}'))
     for k in (r'Recom [\d.-]+', r'Target Price [\d.-]+', r'Earnings [A-Z][a-z]{2} \d\d (?:AMC|BMO)?', r'(?<!Target )Price [\d.,]+ '):
         m = re.search(k, f); o.append('finviz ' + (m.group(0) if m else k + ' ?'))
-    s = txt(g(f'https://stockanalysis.com/stocks/{t.lower()}/'))
-    for k in (r'Earnings Date [A-Z][a-z]{2} \d+, \d{4}', r'Analysts? [A-Z][a-z ]{2,10}? ', r'Price Target [\d.,]+ \([^)]*\)', r'Market Cap [\d.]+[BMT]'):
-        m = re.search(k, s); o.append('sa ' + (m.group(0) if m else k + ' ?'))
     n = g(f'https://news.google.com/rss/search?q={Q.get(t, t + '+stock')}+when:30d&hl=en-US&gl=US&ceid=US:en')
     n += g(f'https://news.google.com/rss/search?q={Q.get(t, t + "+stock")}+(lawsuit+OR+probe+OR+recall+OR+halt+OR+pause+OR+guidance+OR+breach+OR+offering+OR+acquire+OR+downgrade+OR+investigation)+when:30d&hl=en-US&gl=US&ceid=US:en')   # busy names: 22 headlines cover only days
     it = sorted({(pd(re.search('<pubDate>(.*?)</', i).group(1)), html.unescape(re.search('<title>(.*?)</', i).group(1))) for i in re.findall('<item>.*?</item>', n, re.S) if re.search('<title>(.*?)</', i) and re.search('<pubDate>', i)}, reverse=True)

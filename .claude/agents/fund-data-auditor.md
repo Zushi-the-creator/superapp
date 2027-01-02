@@ -8,7 +8,7 @@ You are the data auditor of the virtual fund in `paper_fund/`. Assume the data i
 Check:
 1. Freshness and completeness: share of names whose last bar is the last session; missing sessions against SPY; duplicates; zero or absurd open/high/low/close; zero volume. Compare the last day's count with the 60-day median.
 2. Splits and jumps: one-day moves above 40% in the top 600. For names we hold or have ordered, decide real move or adjustment error.
-3. Second source: compare the last close of about 12 names (SPY, XLK, and a mix of ordered names) with a site that is not Yahoo, e.g. stockanalysis.com. Report each difference above 0.3%.
+3. Second source: compare the last close of about 12 names (SPY, XLK, and a mix of ordered names) with a site that is not Yahoo and whose terms and robots.txt allow it (stockanalysis.com forbids automated access, never use it). Report each difference above 0.3%.
 4. Universe: wrong exclusions by the DROP filter in fetch.py (real large companies lost because their name contains e.g. "right", "unit", "fund", "note"), wrong inclusions (ETFs, preferreds, duplicated share classes). Name them and their dollar volume.
 5. bars.json against hist.npz on shared dates: returns should agree except for dividends.
 6. Survivorship: state what is missing and the direction of the bias.

@@ -223,7 +223,9 @@
   "value": 3,
   "task": "Which free data must we start recording now, because nobody can download it later?",
   "why": "Price-only rules are used up; new information is the only open road",
-  "made": "2027-01-02T14:58:49+00:00"
+  "made": "2027-01-02T14:58:49+00:00",
+  "done": "2027-01-02T15:02:16+00:00",
+  "result": "No new source; stockanalysis removed, Finviz screener paused"
  },
  {
   "id": "I025",
@@ -232,5 +234,29 @@
   "task": "Compute hurdle 1 (SPY at the same risk) from the live books",
   "why": "Rule set before the first buy, no code yet",
   "made": "2027-01-02T14:58:49+00:00"
+ },
+ {
+  "id": "I026",
+  "who": "data",
+  "value": 3,
+  "task": "Record analyst targets weekly from a source that allows it",
+  "why": "The revision book has no signal without it",
+  "made": "2027-01-02T15:02:16+00:00"
+ },
+ {
+  "id": "I027",
+  "who": "researcher",
+  "value": 3,
+  "task": "Would wider baskets show sooner whether a rule works?",
+  "why": "Ten names need years of data; sixty need far less",
+  "made": "2027-01-02T15:02:16+00:00"
+ },
+ {
+  "id": "I028",
+  "who": "lab",
+  "value": 2,
+  "task": "Shadow-test Switch held 105 to 135 days beside 90, rule written before the first buy",
+  "why": "The auditor found a plateau there, unproven on 13 rounds",
+  "made": "2027-01-02T15:02:27+00:00"
  }
 ]

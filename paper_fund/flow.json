@@ -1220,6 +1220,14 @@
     "act": "accept",
     "n": 1,
     "text": "Checking the test of long holds"
+   },
+   {
+    "at": "2027-01-02T15:02:26+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Confirmed: no proven edge from holding a year or two. Switch stays at 90 days",
+    "to": "rejected"
    }
   ]
  },
@@ -1234,6 +1242,23 @@
     "who": "researcher",
     "act": "open",
     "text": "Which data must we start recording on Monday?"
+   },
+   {
+    "at": "2027-01-02T15:02:16+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "No new source is worth recording. Two sites we read do not allow robots, so we stopped",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w027_power.py",
+    "secs": 170
+   },
+   {
+    "at": "2027-01-02T15:02:16+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking the power arithmetic"
    }
   ]
  },
@@ -1248,6 +1273,34 @@
     "who": "execution",
     "act": "open",
     "text": "Measure each book against SPY at the same risk"
+   }
+  ]
+ },
+ {
+  "id": "W029",
+  "kind": "finding",
+  "title": "A permitted source for analyst targets",
+  "who": "data",
+  "events": [
+   {
+    "at": "2027-01-02T15:02:16+00:00",
+    "who": "data",
+    "act": "open",
+    "text": "A permitted source for analyst targets"
+   }
+  ]
+ },
+ {
+  "id": "W030",
+  "kind": "idea",
+  "title": "Would wider baskets show sooner what works?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:02:17+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Would wider baskets show sooner what works?"
    }
   ]
  }
