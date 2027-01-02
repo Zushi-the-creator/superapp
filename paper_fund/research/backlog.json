@@ -367,5 +367,13 @@
   "task": "Can more market risk beat XLK without any stock-picking skill?",
   "why": "No skill is proven; risk is the other source of return",
   "made": "2027-01-02T15:21:54+00:00"
+ },
+ {
+  "id": "I039",
+  "who": "lab",
+  "value": 3,
+  "task": "Does dropping the wildest stocks and heavy share issuers help our books?",
+  "why": "W037 audit: the bad groups are what survives publication, and our books buy volatile stocks",
+  "made": "2027-01-02T15:23:46+00:00"
  }
 ]

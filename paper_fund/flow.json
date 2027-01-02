@@ -1649,6 +1649,14 @@
     "act": "accept",
     "n": 1,
     "text": "Trying to break the sweep"
+   },
+   {
+    "at": "2027-01-02T15:23:46+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
+    "to": "rejected"
    }
   ]
  },
@@ -1755,6 +1763,20 @@
     "who": "execution",
     "act": "open",
     "text": "A frozen score for a stopped book, ready for February"
+   }
+  ]
+ },
+ {
+  "id": "W042",
+  "kind": "idea",
+  "title": "Dropping the wildest stocks: does it help?",
+  "who": "lab",
+  "events": [
+   {
+    "at": "2027-01-02T15:23:46+00:00",
+    "who": "lab",
+    "act": "open",
+    "text": "Dropping the wildest stocks: does it help?"
    }
   ]
  }

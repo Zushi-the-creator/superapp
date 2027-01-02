@@ -1,5 +1,5 @@
 {
- "next": "Sat 2 Jan, 17:23 Israel",
+ "next": "Sat 2 Jan, 20:23 Israel",
  "agents": {
   "manager": {
    "state": "rest",
@@ -83,10 +83,6 @@
    ],
    "plan": [
     {
-     "at": "2027-01-02T15:23:00+00:00",
-     "text": "Check everything and keep the research going"
-    },
-    {
      "at": "2027-01-02T18:23:00+00:00",
      "text": "Check everything and keep the research going"
     },
@@ -112,6 +108,10 @@
     },
     {
      "at": "2027-01-03T09:23:00+00:00",
+     "text": "Check everything and keep the research going"
+    },
+    {
+     "at": "2027-01-03T15:23:00+00:00",
      "text": "Check everything and keep the research going"
     },
     {
@@ -222,13 +222,22 @@
    "done": "2027-01-02T15:21:54+00:00"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T15:21:54+00:00",
-   "found": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
-   "since": "2027-01-02T15:21:54+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:23:46+00:00",
+   "found": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
+   "since": "2027-01-02T15:23:46+00:00",
    "task": "Trying to break the sweep",
-   "done": "2027-01-02T15:18:21+00:00",
+   "done": "2027-01-02T15:23:46+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:23:46+00:00",
+     "task": "Trying to break the sweep",
+     "text": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
+     "secs": 112,
+     "job": "W037",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:18:21+00:00",
      "task": "Checking the 12 cells",
@@ -291,31 +300,17 @@
      "job": "W027",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:02:26+00:00",
-     "task": "Checking the test of long holds",
-     "text": "Confirmed: no proven edge from holding a year or two. Switch stays at 90 days",
-     "secs": 99,
-     "job": "W026",
-     "act": "close",
-     "ok": null
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
-    }
-   ],
-   "avg": 128,
+   "plan": [],
+   "avg": 130,
    "tasks": 7,
    "first": 7,
    "waiting": []
   },
   "lab": {
-   "state": "rest",
-   "at": "2027-01-02T15:16:17+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:23:46+00:00",
    "found": "Most of the harm comes from idle cash after the stop. Moving to SPY instead passed all 12 tests",
    "hist": [
     {
@@ -355,13 +350,18 @@
      "ok": true
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Does dropping the wildest stocks and heavy share issuers help our books?"
+    }
+   ],
    "avg": 2584,
    "tasks": 4,
    "first": 4,
    "waiting": [],
-   "since": "2027-01-02T15:16:17+00:00",
-   "task": "Does the 50% stop help or hurt?",
+   "since": "2027-01-02T15:23:46+00:00",
+   "task": "Dropping the wildest stocks: does it help?",
    "done": "2027-01-02T15:16:17+00:00"
   },
   "redteam": {
@@ -767,6 +767,13 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:23:46+00:00",
+   "text": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
+   "task": "Trying to break the sweep"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -1179,13 +1186,6 @@
    "at": "2027-01-02T11:32:15+00:00",
    "text": "Not finished. The rest waits for a new data key",
    "task": "Reading the result"
-  },
-  {
-   "who": "data",
-   "to": "manager",
-   "at": "2027-01-02T11:32:15+00:00",
-   "text": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
-   "task": "Price history that includes the companies that disappeared"
   }
  ],
  "research": [
@@ -1256,7 +1256,7 @@
   "tests": 1794,
   "proven": 0
  },
- "updated": "2027-01-02T15:22:29+00:00",
+ "updated": "2027-01-02T15:23:46+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1322,37 +1322,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W037",
-   "kind": "idea",
-   "title": "Which published rules still work after publication?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:21:54+00:00",
-   "last": "Trying to break the sweep",
-   "by": "backtest",
-   "done": null
-  },
-  {
    "id": "W040",
    "kind": "idea",
    "title": "More market risk instead of stock picking",
@@ -1405,6 +1374,37 @@
    "done": null
   },
   {
+   "id": "W042",
+   "kind": "idea",
+   "title": "Dropping the wildest stocks: does it help?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:23:46+00:00",
+   "last": "Dropping the wildest stocks: does it help?",
+   "by": "lab",
+   "done": null
+  },
+  {
    "id": "W039",
    "kind": "finding",
    "title": "Same stock-name filter for history and live",
@@ -1447,6 +1447,37 @@
    "done": "done"
   },
   {
+   "id": "W037",
+   "kind": "idea",
+   "title": "Which published rules still work after publication?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:23:46+00:00",
+   "last": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
+   "by": "backtest",
+   "done": "rejected"
+  },
+  {
    "id": "W036",
    "kind": "idea",
    "title": "Hold less when the market is stormy",
@@ -1476,44 +1507,13 @@
    "last": "Rerun done, it lost after 2002",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W035",
-   "kind": "idea",
-   "title": "A rule from another family, no missing companies",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:15:30+00:00",
-   "last": "Same numbers on a rerun. No timing skill",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
-  "backtest": "researcher",
   "researcher": "coach",
-  "execution": "data"
+  "execution": "data",
+  "lab": "data"
  },
  "waits": {}
 }
