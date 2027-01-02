@@ -19,6 +19,7 @@ if __name__ == '__main__':
         except requests.HTTPError as e:
             if e.response.status_code == 429: print('429: stopped, run again later today'); break
             bad.append(t['ticker'])
+        except requests.RequestException: bad.append(t['ticker'])   # what was collected is still saved
     new = not os.path.exists(FN)
     if out:
         with open(FN, 'a', newline='') as h:

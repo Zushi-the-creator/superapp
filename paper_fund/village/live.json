@@ -64,8 +64,8 @@
    "done": "2027-01-02T10:40:26+00:00"
   },
   "researcher": {
-   "state": "rest",
-   "at": "2027-01-02T09:55:27Z",
+   "state": "work",
+   "at": "2027-01-02T10:42:45+00:00",
    "found": "Company fundamentals rejected: 6.2% a year in 2022-26 against 14.0% for XLK. Short-selling data rejected too: the edge is smaller than trading costs",
    "hist": [
     {
@@ -83,14 +83,16 @@
    ],
    "plan": [
     {
-     "at": "2027-01-06T02:41:00+00:00",
-     "text": "Test one new idea with a written source"
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Search for a better strategy and test it"
     }
    ],
    "avg": null,
    "tasks": 0,
    "first": 0,
-   "waiting": []
+   "waiting": [],
+   "since": "2027-01-02T10:42:45+00:00",
+   "task": "Is there a strategy that beats XLK after costs and tax?"
   },
   "backtest": {
    "state": "rest",
@@ -115,7 +117,7 @@
    ],
    "plan": [
     {
-     "at": "2027-01-07T02:41:00+00:00",
+     "at": "2027-01-06T02:41:00+00:00",
      "text": "Try to break the latest finding"
     }
    ],
@@ -517,7 +519,7 @@
   "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:40:46+00:00",
+ "updated": "2027-01-02T10:42:45+00:00",
  "books": [
   {
    "name": "Mix",
@@ -648,10 +650,42 @@
    "last": "Checking that the fixes really hold",
    "by": "qa",
    "done": null
+  },
+  {
+   "id": "W003",
+   "kind": "idea",
+   "title": "Is there a strategy that beats XLK after costs and tax?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T10:42:45+00:00",
+   "last": "Is there a strategy that beats XLK after costs and tax?",
+   "by": "researcher",
+   "done": null
   }
  ],
  "places": {},
  "feeds": {
-  "qa": "manager"
+  "qa": "manager",
+  "researcher": "coach"
  }
 }

@@ -61,7 +61,7 @@ body:not(.st) #stocks,body.st #village,body.st #main,body.st #more{display:none}
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 // key, name, colour, job, receives, delivers, shift
 const A=[['manager','Manager','#e0a63a','Decides, fixes and reports. The only one that changes files.','Findings from every robot','Orders, journal and reports','Every shift'],
-['researcher','Researcher','#7b6bb5','Finds a new idea or data source, always with a written source.','Papers, public data and the list of rejected ideas','A tested idea: add, reject or needs data','Night shift, Tuesday and Friday'],
+['researcher','Researcher','#7b6bb5','Finds a new idea or data source, always with a written source.','Papers, public data and the list of rejected ideas','A tested idea: add, reject or needs data','Every night'],
 ['backtest','Backtest auditor','#d9773f','Tries to break every backtest before its numbers are used.','Research code and price history','What is right, inflated or untested','Night shift, Wednesday, and after research changes'],
 ['news','News guard','#c8503f','Checks news, upcoming earnings and sector concentration.','Names in the long portfolios','Warnings and vetoes','Every trading day, before the open and after the close'],
 ['data','Data keeper','#2f9488','Checks that prices are correct, complete and fresh.','Prices from several sources','Approval or a fault list','Night shift, Sunday, and after faults'],

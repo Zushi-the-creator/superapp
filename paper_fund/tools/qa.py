@@ -44,7 +44,7 @@ def grows(f, get):   # every committed version, and the file on disk, must begin
         if prev is not None and t[:len(prev)] != prev and f'{f}@{h}' not in KNOWN: return f'{f} at {h or "disk"}'
         prev = t
 KNOWN = set(); txt = lambda s: s.rstrip(); fc = lambda s: [{k: v for k, v in x.items() if k not in ('result', 'brier', 'void')} for x in json.loads(s)['forecasts']]
-H = [x for x in (grows('portfolio.json', lambda s: json.loads(s)['trades']), grows('forecasts.json', fc), *(grows(f, txt) for f in ('journal.md', 'equity.csv', 'shadow_picks.csv', 'vetoes.csv', 'fills_quotes.csv') if os.path.exists(f'{R}/{f}')), grows('flow.json', lambda s: [e for x in json.loads(s)[:1] for e in x['events']])) if x]; okh = not H
+H = [x for x in (grows('portfolio.json', lambda s: json.loads(s)['trades']), grows('forecasts.json', fc), *(grows(f, txt) for f in ('journal.md', 'equity.csv', 'shadow_picks.csv', 'vetoes.csv', 'fills_quotes.csv') if os.path.exists(f'{R}/{f}')), grows('audits.md', txt), *(grows('flow.json', lambda s, i=i: (json.loads(s)[i:i + 1] or [dict(events=[])])[0]['events']) for i in range(len(j('flow.json'))))) if x] + [f'{f} is missing' for f in git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'paper_fund').split() if f.startswith('paper_fund/') and not os.path.exists(f"{R}/{f[11:]}")]; okh = not H
 chk(okh, 'history only grows: trades, forecasts, journal, equity, picks, vetoes', f'history was changed: {H}')
 def sessions(a):   # trading sessions after day a, up to the last finished one
     x = dt.date.fromisoformat(a); return sum(1 for i in range(1, (d - x).days + 1) if (y := x + dt.timedelta(i)).weekday() < 5 and str(y) not in HOL)

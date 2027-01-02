@@ -114,7 +114,7 @@ def run(P, ev=events):
             px = round(r[1] * after(ev, o['ticker'], day) * (1 + SLIP), 4); q = int(min(o['budget'] * min(1, max(0, bk[o['sleeve']]['cash'] - 15) / want[o['sleeve']]), book(P)[o['sleeve']]['cash'] - 1) // px); P['orders'].remove(o)
             if q < 1: warn.append(f'cannot afford one share of {o["ticker"]} ({o["sleeve"]}), order dropped'); continue
             add(date=day, sleeve=o['sleeve'], ticker=o['ticker'], side='BUY', qty=q, price=px, source='Yahoo open', signal=o['signal'], reason=o['reason'], exp=o.get('exp'), exit_due=scan.session_after(scan.session_after(o['signal'], 1), o['hold']) if o.get('hold') else None)
-            if not P['benchmark_start']: P['benchmark_start'] = dict(date=day, SPY=bar('SPY', day)[1], XLK=bar('XLK', day)[1])
+            if not P['benchmark_start']: P['benchmark_start'] = dict(date=day, **{t: bar(t, day)[1] * after(ev, t, day) for t in ('SPY', 'XLK')})   # the price of that day, also when booked after a later split
     bk = book(P); val = {}
     for s, b in bk.items():
         h = 0
@@ -161,6 +161,7 @@ def score(F, P):
     for f in F['forecasts']:
         if f.get('result') is not None or f.get('void'): continue
         r = []; live = [t for t in f['tickers'] if any(x['side'] == 'BUY' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x.get('signal') == f['made'] for x in P['trades']) or any(x['ticker'] == t and x['sleeve'] == f['sleeve'] and x['signal'] == f['made'] for x in P['orders'])]   # names never filled are left out
+        if not live: f['void'] = f'never bought, {ASOF}'; continue
         for t in live or ['-']:
             b = next((x for x in P['trades'] if x['side'] == 'BUY' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x.get('signal') == f['made']), None)
             s = b and next((x for x in P['trades'] if x['side'] == 'SELL' and x['ticker'] == t and x['sleeve'] == f['sleeve'] and x['date'] > b['date']), None)

@@ -62,7 +62,8 @@ miss = [t for t, v in b.items() if not v]
 # Never hand over partial or stale data: a half list changes the rankings without any error.
 ny = dt.datetime.now(ZoneInfo('America/New_York')); HOL = set(re.findall(r'20\d\d-\d\d-\d\d', re.search(r'HOL = \{.*?\}', open(f'{_R}/tools/scan.py').read(), re.S)[0])); d = ny.date() if (ny.hour, ny.minute) >= (16, 15) else ny.date() - dt.timedelta(1)
 while d.weekday() > 4 or str(d) in HOL: d -= dt.timedelta(1)
-lastbar = {t: v[-1][0] for t, v in b.items() if v}; spy = lastbar.get('SPY', ''); bad = []
+b = {t: v and [r for r in v if r[0] <= str(d)] for t, v in b.items()}   # drop today's unfinished bar: VIX trades before the open
+miss = [t for t, v in b.items() if not v]; lastbar = {t: v[-1][0] for t, v in b.items() if v}; spy = lastbar.get('SPY', ''); bad = []
 if len(dv) < .95 * len(syms) or len(top) < KEEP: bad.append(f'only {len(dv)} of {len(syms)} prices')
 if len(miss) > .02 * len(b): bad.append(f'{len(miss)} of {len(b)} histories are missing')
 if any(k != 404 for k in fails) and [t for t in miss if t in OURS or t in EXTRA]: bad.append(f'our own names are missing: {[t for t in miss if t in OURS or t in EXTRA][:10]}')
