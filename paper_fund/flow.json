@@ -851,6 +851,15 @@
     "who": "researcher",
     "act": "open",
     "text": "A better strategy on a century of data"
+   },
+   {
+    "at": "2027-01-02T14:44:21+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Cheap and profitable companies beat the market until 2013 and lose to it since",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w018_vp.py"
    }
   ]
  },
@@ -865,6 +874,20 @@
     "who": "coach",
     "act": "open",
     "text": "What in our own work helps, and what wastes time?"
+   }
+  ]
+ },
+ {
+  "id": "W020",
+  "kind": "idea",
+  "title": "Do companies that buy back shares do better?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T14:44:22+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Do companies that buy back shares do better?"
    }
   ]
  }

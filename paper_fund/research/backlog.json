@@ -159,6 +159,16 @@
   "value": 3,
   "task": "Find a better strategy on data that includes disappeared companies (Kenneth French library)",
   "why": "Free, a century long, and free of survivorship bias",
-  "made": "2027-01-02T14:42:31+00:00"
+  "made": "2027-01-02T14:42:31+00:00",
+  "done": "2027-01-02T14:44:22+00:00",
+  "result": "Cheap and profitable companies rejected, 7 variants"
+ },
+ {
+  "id": "I020",
+  "who": "researcher",
+  "value": 2,
+  "task": "Test large companies that buy back their own shares",
+  "why": "Published 2008, slow turnover, free data",
+  "made": "2027-01-02T14:44:22+00:00"
  }
 ]
