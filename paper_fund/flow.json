@@ -875,6 +875,14 @@
     "act": "accept",
     "n": 1,
     "text": "Checking two tests on a century of data"
+   },
+   {
+    "at": "2027-01-02T14:48:07+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Confirmed: cheap and profitable companies trail the market since 2013",
+    "to": "rejected"
    }
   ]
  },
@@ -945,6 +953,14 @@
     "act": "accept",
     "n": 1,
     "text": "Checking two tests on a century of data"
+   },
+   {
+    "at": "2027-01-02T14:48:07+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Confirmed: no significant edge over the market",
+    "to": "rejected"
    }
   ]
  },
@@ -973,6 +989,20 @@
     "who": "lab",
     "act": "open",
     "text": "Does the volatility limit on momentum help?"
+   }
+  ]
+ },
+ {
+  "id": "W023",
+  "kind": "finding",
+  "title": "A second price source if the first one fails",
+  "who": "data",
+  "events": [
+   {
+    "at": "2027-01-02T14:48:20+00:00",
+    "who": "data",
+    "act": "open",
+    "text": "A second price source if the first one fails"
    }
   ]
  }

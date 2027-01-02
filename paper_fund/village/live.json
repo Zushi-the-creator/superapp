@@ -184,18 +184,12 @@
      "task": "Testing company reports as a stock picker",
      "text": "Rejected. 114 variants, and the chosen one lost to XLK after 2022",
      "secs": null
-    },
-    {
-     "at": "2027-01-02T09:46:47Z",
-     "task": "Testing short-selling data from FINRA",
-     "text": "Rejected. It gains 0.04% per trade, and a trade costs 0.10%",
-     "secs": null
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test buying after several insiders bought within 30 days, hedged against XLK"
+     "text": "Test delaying tax by selling losers and buying a similar fund"
     }
    ],
    "avg": 2142,
@@ -207,13 +201,31 @@
    "done": "2027-01-02T14:46:00+00:00"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T14:46:00+00:00",
-   "found": "Buying before Fed decisions shows no gain. Insider buying is still untested",
-   "since": "2027-01-02T14:46:00+00:00",
-   "task": "Checking two tests on a century of data",
-   "done": "2027-01-02T14:46:00+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:48:07+00:00",
+   "found": "Confirmed: no significant edge over the market",
+   "since": "2027-01-02T14:48:07+00:00",
+   "task": "Do companies that buy back shares do better?",
+   "done": "2027-01-02T14:48:07+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:48:07+00:00",
+     "task": "Checking two tests on a century of data",
+     "text": "Confirmed: cheap and profitable companies trail the market since 2013",
+     "secs": 127,
+     "job": "W018",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T14:48:07+00:00",
+     "task": "Checking two tests on a century of data",
+     "text": "Confirmed: no significant edge over the market",
+     "secs": 127,
+     "job": "W020",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T14:46:00+00:00",
      "task": "Checking the test of buying before Fed decisions",
@@ -267,30 +279,10 @@
      "job": "W004",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T10:52:02+00:00",
-     "task": "How much do missing delisted stocks inflate our backtests?",
-     "text": "Missing delisted stocks cut Switch from 28.3% to 25-28% a year. Its lead rests on 10 names",
-     "secs": 218,
-     "job": "W005",
-     "act": "send",
-     "ok": true
-    },
-    {
-     "at": "2027-01-02T10:19:11+00:00",
-     "task": "Adding the 50% stop to the tests of the long strategies",
-     "text": "Breakout drops to 7.2% a year with the 50% stop. Switch is unchanged",
-     "secs": null
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test code changed since its last check"
-    }
-   ],
-   "avg": 1574,
+   "plan": [],
+   "avg": 1382,
    "tasks": 6,
    "first": 6,
    "waiting": []
@@ -317,12 +309,6 @@
      "job": "W004",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T09:46:00Z",
-     "task": "Testing 18 ways to build Switch",
-     "text": "None is better. The tuning was luck",
-     "secs": null
     }
    ],
    "plan": [
@@ -471,11 +457,11 @@
    "waiting": []
   },
   "data": {
-   "state": "rest",
-   "at": "2027-01-02T11:32:15+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:48:20+00:00",
    "found": "27 of about 440 disappeared companies collected; the data source reached its hourly limit",
-   "since": "2027-01-02T11:32:15+00:00",
-   "task": "Price history that includes the companies that disappeared",
+   "since": "2027-01-02T14:48:20+00:00",
+   "task": "A second price source if the first one fails",
    "done": "2027-01-02T11:32:15+00:00",
    "hist": [
     {
@@ -693,6 +679,20 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T14:48:07+00:00",
+   "text": "Confirmed: no significant edge over the market",
+   "task": "Do companies that buy back shares do better?"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T14:48:07+00:00",
+   "text": "Confirmed: cheap and profitable companies trail the market since 2013",
+   "task": "Do companies that buy back shares do better?"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1099,20 +1099,6 @@
    "at": "2027-01-02T09:55:27Z",
    "task": "Testing company reports as a stock picker",
    "text": "Rejected. 114 variants, and the chosen one lost to XLK after 2022"
-  },
-  {
-   "who": "researcher",
-   "to": "manager",
-   "at": "2027-01-02T09:46:47Z",
-   "task": "Testing short-selling data from FINRA",
-   "text": "Rejected. It gains 0.04% per trade, and a trade costs 0.10%"
-  },
-  {
-   "who": "lab",
-   "to": "manager",
-   "at": "2027-01-02T09:46:00Z",
-   "task": "Testing 18 ways to build Switch",
-   "text": "None is better. The tuning was luck"
   }
  ],
  "research": [
@@ -1183,7 +1169,7 @@
   "tests": 961,
   "proven": 0
  },
- "updated": "2027-01-02T14:46:33+00:00",
+ "updated": "2027-01-02T14:48:20+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1249,68 +1235,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W018",
-   "kind": "idea",
-   "title": "A better strategy on a century of data",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:46:00+00:00",
-   "last": "Checking two tests on a century of data",
-   "by": "backtest",
-   "done": null
-  },
-  {
-   "id": "W020",
-   "kind": "idea",
-   "title": "Do companies that buy back shares do better?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:46:00+00:00",
-   "last": "Checking two tests on a century of data",
-   "by": "backtest",
-   "done": null
-  },
-  {
    "id": "W021",
    "kind": "idea",
    "title": "How much can we keep by delaying tax?",
@@ -1373,6 +1297,58 @@
    "done": null
   },
   {
+   "id": "W023",
+   "kind": "finding",
+   "title": "A second price source if the first one fails",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:48:20+00:00",
+   "last": "A second price source if the first one fails",
+   "by": "data",
+   "done": null
+  },
+  {
+   "id": "W020",
+   "kind": "idea",
+   "title": "Do companies that buy back shares do better?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:48:07+00:00",
+   "last": "Confirmed: no significant edge over the market",
+   "by": "backtest",
+   "done": "rejected"
+  },
+  {
    "id": "W019",
    "kind": "finding",
    "title": "What in our own work helps, and what wastes time?",
@@ -1392,6 +1368,37 @@
    "last": "Nightly skill score and fixed review dates are in place",
    "by": "manager",
    "done": "done"
+  },
+  {
+   "id": "W018",
+   "kind": "idea",
+   "title": "A better strategy on a century of data",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:48:07+00:00",
+   "last": "Confirmed: cheap and profitable companies trail the market since 2013",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W017",
@@ -1423,53 +1430,10 @@
    "last": "Buying before Fed decisions shows no gain. Insider buying is still untested",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W016",
-   "kind": "finding",
-   "title": "Does avoiding earnings dates really help?",
-   "steps": [
-    {
-     "who": "news",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:42:30+00:00",
-   "last": "The earnings rule stays; a longer test waits for data",
-   "by": "manager",
-   "done": "done"
-  },
-  {
-   "id": "W015",
-   "kind": "finding",
-   "title": "How much do disappeared companies lower our test results?",
-   "steps": [
-    {
-     "who": "backtest",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:37:48+00:00",
-   "last": "Both engines fixed: a share that disappears no longer counts as a zero loss",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "backtest": "researcher",
   "researcher": "coach",
   "lab": "data"
  },
