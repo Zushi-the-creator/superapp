@@ -436,6 +436,16 @@
   "value": 3,
   "task": "Switch into momentum also when the market is under its 200-day average?",
   "why": "The century data shows momentum leading there too",
-  "made": "2027-01-02T15:43:05+00:00"
+  "made": "2027-01-02T15:43:05+00:00",
+  "done": "2027-01-02T15:45:39+00:00",
+  "result": "W048 rejected"
+ },
+ {
+  "id": "I046",
+  "who": "researcher",
+  "value": 3,
+  "task": "Where should Switch wait: XLK, SPY or half and half?",
+  "why": "The waiting place holds the money more than half of the time",
+  "made": "2027-01-02T15:45:39+00:00"
  }
 ]

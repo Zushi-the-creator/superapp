@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:43:05+00:00",
-   "found": "The best history with disappeared companies costs 39 dollars for one month. The free Tiingo list comes first",
+   "at": "2027-01-02T15:45:39+00:00",
+   "found": "Switching also under the 200-day average did not beat today's rule",
    "hist": [
+    {
+     "at": "2027-01-02T15:45:38+00:00",
+     "task": "Switch also when the market is under its 200-day average",
+     "text": "Switching also under the 200-day average did not beat today's rule",
+     "secs": 420,
+     "job": "W048",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:42:28+00:00",
      "task": "Price history that includes disappeared companies",
@@ -196,39 +205,39 @@
      "job": "W033",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:10:03+00:00",
-     "task": "How should money be split when nothing is proven?",
-     "text": "Without proof, most of the money belongs in SPY. The 50% stop hurts Switch in most simulated paths",
-     "secs": 156,
-     "job": "W031",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Switch into momentum also when the market is under its 200-day average?"
+     "text": "Where should Switch wait: XLK, SPY or half and half?"
     }
    ],
-   "avg": 305,
-   "tasks": 18,
-   "first": 18,
+   "avg": 338,
+   "tasks": 19,
+   "first": 19,
    "waiting": [],
-   "since": "2027-01-02T15:43:05+00:00",
-   "task": "Switch also when the market is under its 200-day average",
-   "done": "2027-01-02T15:42:28+00:00"
+   "since": "2027-01-02T15:45:39+00:00",
+   "task": "Where should Switch wait: XLK, SPY or both?",
+   "done": "2027-01-02T15:45:38+00:00"
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T15:42:43+00:00",
-   "found": "The change only copies Switch. Mix stays, decision on 30 September",
-   "since": "2027-01-02T15:42:43+00:00",
-   "task": "Mix: XLK instead of Breakout in calm markets",
-   "done": "2027-01-02T15:42:43+00:00",
+   "at": "2027-01-02T15:45:39+00:00",
+   "found": "Rerun done. Switch stays as it is",
+   "since": "2027-01-02T15:45:39+00:00",
+   "task": "Rerunning the script",
+   "done": "2027-01-02T15:45:39+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:45:39+00:00",
+     "task": "Rerunning the script",
+     "text": "Rerun done. Switch stays as it is",
+     "secs": 1,
+     "job": "W048",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:42:43+00:00",
      "task": "Mix: XLK instead of Breakout in calm markets",
@@ -289,15 +298,6 @@
      "text": "Rerun done, it lost after 2002",
      "secs": 0,
      "job": "W036",
-     "act": "close",
-     "ok": null
-    },
-    {
-     "at": "2027-01-02T15:15:30+00:00",
-     "task": "Rerunning the script",
-     "text": "Same numbers on a rerun. No timing skill",
-     "secs": 0,
-     "job": "W035",
      "act": "close",
      "ok": null
     }
@@ -790,6 +790,20 @@
  },
  "log": [
   {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:45:39+00:00",
+   "text": "Rerun done. Switch stays as it is",
+   "task": "Rerunning the script"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:45:38+00:00",
+   "text": "Switching also under the 200-day average did not beat today's rule",
+   "task": "Switch also when the market is under its 200-day average"
+  },
+  {
    "who": "manager",
    "to": "manager",
    "at": "2027-01-02T15:42:43+00:00",
@@ -1194,20 +1208,6 @@
    "at": "2027-01-02T14:48:07+00:00",
    "text": "Confirmed: cheap and profitable companies trail the market since 2013",
    "task": "Do companies that buy back shares do better?"
-  },
-  {
-   "who": "backtest",
-   "to": "manager",
-   "at": "2027-01-02T14:46:00+00:00",
-   "text": "Buying before Fed decisions shows no gain. Insider buying is still untested",
-   "task": "Checking the test of buying before Fed decisions"
-  },
-  {
-   "who": "researcher",
-   "to": "backtest",
-   "at": "2027-01-02T14:46:00+00:00",
-   "text": "Companies that buy back shares earned no more than the market since 2008",
-   "task": "Do companies that buy back shares do better?"
   }
  ],
  "research": [
@@ -1275,10 +1275,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1881,
+  "tests": 1884,
   "proven": 0
  },
- "updated": "2027-01-02T15:43:05+00:00",
+ "updated": "2027-01-02T15:45:39+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1344,9 +1344,9 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 8 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W048",
+   "id": "W049",
    "kind": "idea",
-   "title": "Switch also when the market is under its 200-day average",
+   "title": "Where should Switch wait: XLK, SPY or both?",
    "steps": [
     {
      "who": "researcher",
@@ -1369,10 +1369,41 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:43:05+00:00",
-   "last": "Switch also when the market is under its 200-day average",
+   "at": "2027-01-02T15:45:39+00:00",
+   "last": "Where should Switch wait: XLK, SPY or both?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W048",
+   "kind": "idea",
+   "title": "Switch also when the market is under its 200-day average",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:45:39+00:00",
+   "last": "Rerun done. Switch stays as it is",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W047",
@@ -1434,27 +1465,6 @@
    ],
    "at": "2027-01-02T15:32:10+00:00",
    "last": "Page fixed: 0 of 9 proven, stocks sorted by amount",
-   "by": "manager",
-   "done": "done"
-  },
-  {
-   "id": "W044",
-   "kind": "finding",
-   "title": "Rehearse Monday with the new cost and SPY tools",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:34:04+00:00",
-   "last": "Both closed, and quality control now catches them",
    "by": "manager",
    "done": "done"
   }

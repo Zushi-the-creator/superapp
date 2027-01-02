@@ -1,0 +1,8 @@
+W048 design, written before any result of this run. NOT fresh: French data and 2016-26 were looked at before, including a conditional study that suggested this idea.
+Signal: V0 today = fall 7-15% from 252d closing high. V1 = V0 OR market < 200d average. V2 = V0 OR (market < 200d average AND fall <= 20%). V3 = fall 7-20% (separates the cap from the average). 4 variants, V1 and V2 are the candidates, V3 is diagnostic.
+Hold: tech/XLK while waiting, large-cap momentum (French ME5 x PRIOR5; 10 names in hist) for 90 sessions, new round if the trigger is still on.
+Fill: French close of day i -> held from close i+1 (no opens there); hist next open. Cost 0.05% a side, 4 sides a round. Tax 25%: gains realised at each switch, paid at year end, losses carried, rest taxed at the end.
+Periods: select 1964-94, check 1995-2026; each started fresh from 9 start days (0..80); median. hist 2016-26 third.
+Benchmarks: market held, tech held (taxed at end), mix of market+T-bill with the book's own beta (taxed yearly).
+Control: 300 books, same V0 triggers, ADDED trigger days shifted circularly by a random amount. 
+PASS (all, for V1 or V2, large-cap momentum): (1) after-tax return above V0 in BOTH periods; (2) t of 63-day block log excess over V0 >= 2 in 1995-2026; (3) worst fall not more than 3 points deeper than V0 in either; (4) beats >= 95% of shifted controls in 1995-2026; (5) above the same-beta mix in both; (6) (1) still true with 50% stop on and with one day late; (7) above V0 in hist 2016-26, also with 5 points a year taken off the stocks.

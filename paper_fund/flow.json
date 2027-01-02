@@ -2061,6 +2061,45 @@
     "who": "researcher",
     "act": "open",
     "text": "Switch also when the market is under its 200-day average"
+   },
+   {
+    "at": "2027-01-02T15:45:38+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Switching also under the 200-day average did not beat today's rule",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w048_fr.py",
+    "secs": 420
+   },
+   {
+    "at": "2027-01-02T15:45:38+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Rerunning the script"
+   },
+   {
+    "at": "2027-01-02T15:45:39+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Rerun done. Switch stays as it is",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W049",
+  "kind": "idea",
+  "title": "Where should Switch wait: XLK, SPY or both?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:45:39+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Where should Switch wait: XLK, SPY or both?"
    }
   ]
  }
