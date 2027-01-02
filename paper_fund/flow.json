@@ -653,6 +653,22 @@
     "act": "accept",
     "n": 1,
     "text": "Trying to break the trend and low beta tests"
+   },
+   {
+    "at": "2027-01-02T14:42:30+00:00",
+    "who": "backtest",
+    "act": "send",
+    "n": 1,
+    "text": "Recomputed with new code and confirmed: not proven",
+    "to": "redteam",
+    "evidence": "paper_fund/research/day_2027-01-02/w013_w014_audit_a.py"
+   },
+   {
+    "at": "2027-01-02T14:42:30+00:00",
+    "who": "redteam",
+    "act": "accept",
+    "n": 2,
+    "text": "Last attack on trend following and the momentum change"
    }
   ]
  },
@@ -683,6 +699,22 @@
     "act": "accept",
     "n": 1,
     "text": "Trying to break the trend and low beta tests"
+   },
+   {
+    "at": "2027-01-02T14:42:31+00:00",
+    "who": "backtest",
+    "act": "send",
+    "n": 1,
+    "text": "Recomputed with new code and confirmed: not proven",
+    "to": "redteam",
+    "evidence": "paper_fund/research/day_2027-01-02/w013_w014_audit_a.py"
+   },
+   {
+    "at": "2027-01-02T14:42:31+00:00",
+    "who": "redteam",
+    "act": "accept",
+    "n": 2,
+    "text": "Last attack on trend following and the momentum change"
    }
   ]
  },
@@ -735,6 +767,30 @@
     "who": "news",
     "act": "open",
     "text": "Does avoiding earnings dates really help?"
+   },
+   {
+    "at": "2027-01-02T14:42:30+00:00",
+    "who": "news",
+    "act": "send",
+    "n": 0,
+    "text": "No proven gain in return; fewer early large losses. The rule stays",
+    "to": "manager",
+    "evidence": "paper_fund/research/day_2027-01-02/w016.py"
+   },
+   {
+    "at": "2027-01-02T14:42:30+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Deciding on the earnings rule"
+   },
+   {
+    "at": "2027-01-02T14:42:30+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "The earnings rule stays; a longer test waits for data",
+    "to": "done"
    }
   ]
  },
@@ -749,6 +805,43 @@
     "who": "researcher",
     "act": "open",
     "text": "Does insider buying predict returns?"
+   },
+   {
+    "at": "2027-01-02T14:42:31+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Insider data refused by the source. Buying before Fed decisions tested instead: no gain",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w017_fomc.py"
+   }
+  ]
+ },
+ {
+  "id": "W018",
+  "kind": "idea",
+  "title": "A better strategy on a century of data",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T14:42:31+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "A better strategy on a century of data"
+   }
+  ]
+ },
+ {
+  "id": "W019",
+  "kind": "finding",
+  "title": "What in our own work helps, and what wastes time?",
+  "who": "coach",
+  "events": [
+   {
+    "at": "2027-01-02T14:42:31+00:00",
+    "who": "coach",
+    "act": "open",
+    "text": "What in our own work helps, and what wastes time?"
    }
   ]
  }

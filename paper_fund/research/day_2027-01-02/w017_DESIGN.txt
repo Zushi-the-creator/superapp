@@ -1,0 +1,16 @@
+Fixed before any result. Idea: abnormal investor attention (Da, Engelberg, Gao 2011 JF), proxied by English Wikipedia company page views.
+Signal: last session of each ISO week. ATT = ln((mean daily views over 7 calendar days ending the day BEFORE the signal)+1) - ln(median of the prior 56 days+1). Needs median >= 20 views/day.
+Universe: by 60-session median dollar volume at the signal: BIG = rank 1-600, MID = 601-1500; price>=5; common history 130 sessions; mapped names only.
+Buckets: HIGH = top 10% ATT, LOW = bottom 10%. Hold 10 and 60 sessions. Entry next open, exit at the open hold sessions later. 2x2x2 = 8 variants. PRIMARY = BIG/HIGH/10.
+Control: mean of all mapped universe names in the same 5x5 cell (size x past-60-session return), same dates, excluding the pick itself. Also XLK same dates. Costs 0.10% round trip both sides of XLK too; 25% tax on period return both.
+Selection signals 2015-10..2020-12, final 2021-01..2026-12. Signal counted only if exit exists; selection trades must exit by 2020-12-31.
+t: monthly means, Newey-West lag 1 (hold 10) / 3 (hold 60).
+PASS: chosen on selection by t vs control; final t vs control >= 2 AND mean after-tax excess vs XLK > 0. "Proven" needs |t|>=3.2.
+
+--- WIKIPEDIA: NOT RUN (API 429 on the first page-view call). Replacement, fixed before any result:
+Pre-FOMC drift (Lucca & Moench 2015 JF; sample ended 2011, so all of 2015-2026 is out of sample).
+Event D = last day of a SCHEDULED FOMC meeting (federalreserve.gov calendars); unscheduled/notation/cancelled excluded.
+Windows: W1 open D-1 -> open D; W2 open D-1 -> close D (PRIMARY, contains the whole published window); W3 open D -> close D; W4 open D -> open D+1. Assets SPY (PRIMARY), XLK. 2x4 = 8 variants.
+Control: same window on non-event sessions with the same weekday, demeaned by weekday; control days exclude D-2..D+2. Costs 0.10% round trip, 25% tax on the mean gain.
+t: one event per month at most, so Welch t on events = clustered by month.
+Selection 2015-2020, final 2021-2026. PASS: primary or selected variant: final net mean > 0, and t vs control >= 2 in final.

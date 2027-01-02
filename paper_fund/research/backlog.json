@@ -65,7 +65,9 @@
   "value": 3,
   "task": "Test the earnings veto on dated SEC filings, with and without the veto",
   "why": "W007: first look shows no benefit",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T14:42:31+00:00",
+  "result": "Unproven; rule stays"
  },
  {
   "id": "I009",
@@ -150,5 +152,13 @@
   "task": "Test buying after several insiders bought within 30 days, hedged against XLK",
   "why": "Uses information other than price; needs SEC Form 4 data",
   "made": "2027-01-02T14:36:51+00:00"
+ },
+ {
+  "id": "I019",
+  "who": "researcher",
+  "value": 3,
+  "task": "Find a better strategy on data that includes disappeared companies (Kenneth French library)",
+  "why": "Free, a century long, and free of survivorship bias",
+  "made": "2027-01-02T14:42:31+00:00"
  }
 ]
