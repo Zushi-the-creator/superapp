@@ -284,15 +284,20 @@
      "secs": null
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Test code changed since its last check"
+    }
+   ],
    "avg": 1574,
    "tasks": 6,
    "first": 6,
    "waiting": []
   },
   "lab": {
-   "state": "rest",
-   "at": "2027-01-02T14:37:48+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:46:33+00:00",
    "found": "No proven gain from removing the best day. Keep the present ranks",
    "hist": [
     {
@@ -330,8 +335,8 @@
    "tasks": 2,
    "first": 2,
    "waiting": [],
-   "since": "2027-01-02T14:37:48+00:00",
-   "task": "Is momentum better without each stock's best single day?",
+   "since": "2027-01-02T14:46:33+00:00",
+   "task": "Does the volatility limit on momentum help?",
    "done": "2027-01-02T14:37:48+00:00"
   },
   "redteam": {
@@ -1178,7 +1183,7 @@
   "tests": 961,
   "proven": 0
  },
- "updated": "2027-01-02T14:46:00+00:00",
+ "updated": "2027-01-02T14:46:33+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1337,6 +1342,37 @@
    "done": null
   },
   {
+   "id": "W022",
+   "kind": "idea",
+   "title": "Does the volatility limit on momentum help?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:46:33+00:00",
+   "last": "Does the volatility limit on momentum help?",
+   "by": "lab",
+   "done": null
+  },
+  {
    "id": "W019",
    "kind": "finding",
    "title": "What in our own work helps, and what wastes time?",
@@ -1434,7 +1470,8 @@
  "places": {},
  "feeds": {
   "backtest": "researcher",
-  "researcher": "coach"
+  "researcher": "coach",
+  "lab": "data"
  },
  "waits": {}
 }

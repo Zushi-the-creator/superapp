@@ -961,5 +961,19 @@
     "text": "How much can we keep by delaying tax?"
    }
   ]
+ },
+ {
+  "id": "W022",
+  "kind": "idea",
+  "title": "Does the volatility limit on momentum help?",
+  "who": "lab",
+  "events": [
+   {
+    "at": "2027-01-02T14:46:33+00:00",
+    "who": "lab",
+    "act": "open",
+    "text": "Does the volatility limit on momentum help?"
+   }
+  ]
  }
 ]
