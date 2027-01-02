@@ -1,0 +1,250 @@
+--- a/paper_fund/tools/ledger.py	2027-01-02 15:27:06.970567091 +0000
++++ b/paper_fund/tools/ledger.py	2027-01-02 15:27:06.972527264 +0000
+@@ -1,5 +1,19 @@
+ """The books and their tax, from the ledger alone. Needs no prices, so the engine and the page share the same rules."""
+-TAX = .25
++TAX = .25; SLIP = .0005
++
++def slip(P, g, day):
++    """Cost a side of book g on `day`. SLIP, unless portfolio.json has e.g. "cost": {"daily": [{"from": "2027-02-02", "side": 0.0009}]}: later fills only, never under SLIP."""
++    L = [x for x in P.get('cost', {}).get(g, []) if x['from'] <= day]; return max(SLIP, max(L, key=lambda x: x['from'])['side']) if L else SLIP
++
++def frozen(P, day=None):
++    """{book: session its last 50%-stop sale filled}. A stopped book is a finished experiment: its cash never moves again, so its value after tax is its score for ever.
++    Off before that date and unless portfolio.json has "park": {"from": "2027-02-01", "ticker": "SPY"}. The money is then followed on its own line, P['parked'], outside trades and books."""
++    if not P.get('park') or (day or P.get('last_mark', {}).get('asof', '9999')) < P['park']['from']: return {}
++    bk = book(P); out = {}
++    for g, L in P['books'].items():
++        S = [t for t in P['trades'] if t['sleeve'] in L and t['side'] == 'SELL']
++        if any(t.get('reason') == '50% stop' for t in S) and not any(q > 1e-9 for s in L for q in bk[s]['pos'].values()): out[g] = max(t['date'] for t in S)
++    return out
+ 
+ def book(P):
+     """cash, positions, realized gain per sleeve from the ledger alone (average cost)."""
+--- a/paper_fund/tools/fund.py	2027-01-02 15:27:06.970632878 +0000
++++ b/paper_fund/tools/fund.py	2027-01-02 15:27:06.972704877 +0000
+@@ -7,8 +7,8 @@
+ from zoneinfo import ZoneInfo
+ import requests
+ import scan
+-from ledger import TAX, book, tax_owed
+-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DRY = '--dry' in sys.argv; SLIP = .0005; FREE = 10
++from ledger import TAX, book, tax_owed, slip, frozen
++ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DRY = '--dry' in sys.argv; FREE = 10
+ B = scan.B; cal = scan.cal; ASOF = scan.ASOF
+ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+ 
+@@ -41,6 +41,25 @@
+ 
+ def group(P, s): return next((b for b, L in P.get('books', {}).items() if s in L), 'all')
+ 
++def parking(P, ev, day):
++    """Money of a stopped book, from the open after its last sale. Own rows in P['parked'], never in trades: no book, round, tax or score sees them."""
++    K = P['park']; log = []
++    for g, when in frozen(P, day).items():
++        R = P.setdefault('parked', []); M = [x for x in R if x['book'] == g]
++        if not M:
++            r = bar(K['ticker'], day)
++            if day <= when or not r: continue
++            bk = book(P); L = P['books'][g]; v = round(sum(bk[s]['cash'] for s in L) - max(0, tax_owed(bk, L)), 2); fee = int(sum(t['side'] in ('BUY', 'SELL') and t['date'][:7] == day[:7] and t['sleeve'] in L for t in P['trades']) >= FREE)
++            px = round(r[1] * after(ev, K['ticker'], day) * (1 + slip(P, g, day)), 4); q = int((v - fee) // px); new = [dict(date=day, book=g, ticker=K['ticker'], side='BUY', qty=q, price=px, fee=fee, amount=v)]
++        else:
++            b = M[0]; t = b['ticker']; done = {(x['side'], x.get('ex')) for x in M}; div, spl = ev(t); new = []
++            for d, k in sorted(spl):
++                if b['date'] < d <= day and ('SPLIT', d) not in done: new.append(dict(date=day, ex=d, book=g, ticker=t, side='SPLIT', qty=round(sum(x['qty'] for x in M + new if x['side'] != 'DIV') * (k - 1), 6), price=0))
++            for d, a in sorted(div):
++                if b['date'] < d <= day and ('DIV', d) not in done: new.append(dict(date=day, ex=d, book=g, ticker=t, side='DIV', qty=sum(x['qty'] for x in M + new if x['side'] == 'BUY' or x['side'] == 'SPLIT' and x['ex'] <= d), price=round(a * after(ev, t, d), 6)))
++        R += new; log += [f"PARKED {x['side']} {x['ticker']} {x['qty']} @ {x['price']} ({g}, {day})" for x in new]
++    return log
++
+ ROWS = []   # one marked row per session, also for sessions booked late: the 50% stop reads them
+ def run(P, ev=events):
+     ROWS.clear()
+@@ -80,7 +99,7 @@
+                         warn.append(f'{t} ({s}) opened {r[1] / pc * 100 - 100:+.0f}% on {day} and no split is recorded: possible unposted split, exit waits for the next session. Check a second source')
+                         for x in [x for x in P['orders'] if x['side'] == 'BUY' and x['sleeve'] == s and x['ticker'] == t and x['signal'] < day]: P['orders'].remove(x); warn.append(f'BUY {t} ({s}) dropped: its old lot could not be sold')   # two lots of one name must never mix
+                         continue
+-                    add(date=day, sleeve=s, ticker=t, side='SELL', qty=q, price=round(r[1] * after(ev, t, day) * (1 - SLIP), 4), source='Yahoo open', reason=o['reason'] if o else 'timer')
++                    add(date=day, sleeve=s, ticker=t, side='SELL', qty=q, price=round(r[1] * after(ev, t, day) * (1 - slip(P, group(P, s), day)), 4), source='Yahoo open', reason=o['reason'] if o else 'timer')
+                     if o: P['orders'].remove(o)
+         bk = book(P)   # 3. tax of finished years, as soon as a sleeve has the cash
+         for g, L in (P.get('books') or {'all': list(bk)}).items():
+@@ -97,10 +116,11 @@
+                 late = sum(o['signal'] < d <= day for d in cal) >= 3 or o.get('hold') == 1; warn.append(f"no price to BUY {o['ticker']} ({o['sleeve']}) on {day}: " + ('cancelled' if late else 'retried at the next open'))
+                 if late: P['orders'].remove(o)
+                 continue
+-            px = round(r[1] * after(ev, o['ticker'], day) * (1 + SLIP), 4); q = int(min(o['budget'] * min(1, max(0, bk[o['sleeve']]['cash'] - 15) / want[o['sleeve']]), book(P)[o['sleeve']]['cash'] - 1) // px); P['orders'].remove(o)
++            px = round(r[1] * after(ev, o['ticker'], day) * (1 + slip(P, group(P, o['sleeve']), day)), 4); q = int(min(o['budget'] * min(1, max(0, bk[o['sleeve']]['cash'] - 15) / want[o['sleeve']]), book(P)[o['sleeve']]['cash'] - 1) // px); P['orders'].remove(o)
+             if q < 1: warn.append(f'cannot afford one share of {o["ticker"]} ({o["sleeve"]}), order dropped'); continue
+             add(date=day, sleeve=o['sleeve'], ticker=o['ticker'], side='BUY', qty=q, price=px, source='Yahoo open', signal=o['signal'], reason=o['reason'], exp=o.get('exp'), exit_due=scan.session_after(scan.session_after(o['signal'], 1), o['hold']) if o.get('hold') else None)
+             if not P['benchmark_start']: P['benchmark_start'] = dict(date=day, **{t: bar(t, day)[1] * after(ev, t, day) for t in ('SPY', 'XLK')})   # the price of that day, also when booked after a later split
++        if P.get('park'): log += parking(P, ev, day)
+         bk = book(P); row = {}   # 5. value of every book at this close, tax owed taken off
+         for g, L in (P.get('books') or {'all': list(bk)}).items():
+             v = 0
+@@ -130,6 +150,14 @@
+         for t in ('SPY', 'XLK'):
+             d0 = P['benchmark_start']['date']; dv = sum(a for d, a in ev(t)[0] if d0 < d <= ASOF); bench[t] = round(((B[t][-1][4] + dv) / (P['benchmark_start'][t] / after(ev, t, d0)) - 1) * 100, 2)   # the start price is restated for later splits
+     P['last_mark'] = dict(asof=ASOF, total=round(sum(val.values()), 2), sleeves=val, books=books, bench_pct=bench, bench_pct_after_tax={t: round(x - TAX * max(x, 0), 2) for t, x in bench.items()})
++    fz = frozen(P, ASOF)
++    if fz:
++        P['last_mark']['frozen'] = out = {}
++        for g, d in fz.items():
++            b0 = P['benchmark_start']['date']; at = {t: round(((next(x[4] for x in reversed(B[t]) if x[0] <= d) * after(ev, t, d) + sum(a for e, a in ev(t)[0] if b0 < e <= d)) / P['benchmark_start'][t] - 1) * 100, 2) for t in ('SPY', 'XLK')}   # the benchmarks on the same day: the only fair comparison
++            M = [x for x in P.get('parked', []) if x['book'] == g]; v = None
++            if M: q = sum(x['qty'] for x in M if x['side'] != 'DIV'); v = round(M[0]['amount'] - M[0]['qty'] * M[0]['price'] - M[0]['fee'] + sum(x['qty'] * x['price'] for x in M if x['side'] == 'DIV') + q * B[M[0]['ticker']][-1][4], 2)
++            out[g] = dict(date=d, score=round(books[g]['value'] - max(0, books[g]['tax_due']), 2), pct=books[g]['pct_after_tax'], bench_pct=at, parked_in=M[0]['ticker'] if M else None, parked_value=v)
+     if warn: P['last_mark']['warnings'] = list(dict.fromkeys(warn))
+     return P, log, err, bk
+ 
+@@ -146,6 +174,8 @@
+             if key == 'forecasts':
+                 T = json.load(open(f'{ROOT}/portfolio.json'))['trades']
+                 bad += [f"forecast {y['id']} voided after its first fill" for x, y in zip(a, b) if y.get('void') and not x.get('void') and any(t['side'] == 'BUY' and t['sleeve'] == y['sleeve'] and t.get('signal') == y['made'] and (y['kind'] == 'beats' or t['ticker'] == y['tickers'][0]) for t in T)]
++    o = g('portfolio.json')
++    if o.returncode == 0: a = json.loads(o.stdout).get('parked', []); bad += ['parked rows changed'] if json.load(open(f'{ROOT}/portfolio.json')).get('parked', [])[:len(a)] != a else []
+     for f in ('journal.md', 'equity.csv', 'shadow_picks.csv'):
+         o = g(f)
+         if o.returncode == 0 and not open(f'{ROOT}/{f}', encoding='utf8').read().startswith(o.stdout.rstrip()): bad.append(f'{f} history changed')
+@@ -177,6 +207,7 @@
+         for t, q in b['pos'].items():
+             if q: print(f"   {t:5} {q:g} x {B[t][-1][4]:.2f} = {q*B[t][-1][4]:.0f} ({q*B[t][-1][4]/b['cost'][t]*100-100:+.1f}%)")
+     for g, v in m['books'].items(): print(f'BOOK {g:9}', v)
++    for g, v in m.get('frozen', {}).items(): print(f'FROZEN {g:9}', v, '(the parked line counts in no result)')
+     for w in m.get('warnings', []): print('WARNING', w)
+     print('benchmarks % before tax', m['bench_pct'], 'if sold and taxed now', m.get('bench_pct_after_tax'), '|', score(F, P))
+     if err: sys.exit('CHECK FAILED, nothing written: ' + '; '.join(err))
+--- a/paper_fund/tools/skill.py	2027-01-02 15:27:06.970668533 +0000
++++ b/paper_fund/tools/skill.py	2027-01-02 15:27:06.972753511 +0000
+@@ -6,6 +6,7 @@
+ Verdict per book uses pct_like only: z = sum(normal score of each percentile)/(sqrt(k)*WIDTH), at k >= NEED[book], one look."""
+ import sys, csv, json, math, zlib, numpy as np
+ from statistics import NormalDist
++from ledger import slip
+ ND = NormalDist(); DRAWS = 1000
+ def draw(r, pools, rng, k=DRAWS):
+     """k baskets; slot s is drawn from pools[s]; no name twice in one basket. Returns the equal-weight returns."""
+@@ -33,7 +34,7 @@
+ def live(root, data):
+     B = json.load(open(data + '/bars.json')); P = json.load(open(root + '/portfolio.json')); F = json.load(open(root + '/forecasts.json'))['forecasts']
+     U = {r['signal_date']: r['tickers'].split() for r in csv.DictReader(open(root + '/shadow_picks.csv')) if r['rule'] == 'UNIVERSE'}
+-    X = {r[0]: r for r in B['XLK']}; cal = [r[0] for r in B['XLK']]; books = {}; c = (1 - .0005) / (1 + .0005); wait = void = 0
++    X = {r[0]: r for r in B['XLK']}; cal = [r[0] for r in B['XLK']]; books = {}; wait = void = 0
+     for f in F:
+         if f['kind'] != 'beats': continue
+         if f.get('void'): void += 1; continue
+@@ -47,6 +48,7 @@
+         if not r: wait += 1; continue
+         b0 = max(sorted(set(bs)), key=bs.count)   # the planned entry: one name bought a day late does not move the whole basket
+         s1 = max(set(s0), key=s0.count)                                     # the random baskets use the planned exit; an early exit of ours shows up as skill or its lack
++        g = next((b for b, L in P.get('books', {}).items() if f['sleeve'] in L), f['sleeve']); c = (1 - slip(P, g, s1)) / (1 + slip(P, g, b0))   # the same cost as the book paid
+         i = cal.index(d); win = cal[i - 120:i + 1]; N, L, R = [], [], []
+         for t in sorted(set(U[d]) | set(r)):
+             q = {x[0]: x for x in B.get(t, [])}
+--- a/paper_fund/tools/hurdle.py	2027-01-02 15:27:06.970692073 +0000
++++ b/paper_fund/tools/hurdle.py	2027-01-02 15:27:06.972925693 +0000
+@@ -59,17 +59,18 @@
+         f = 1 + b * (sc[a] / so[a] - 1)
+         for i in range(a + 1, z): f *= 1 + rf[i] + b * (spy[i] - rf[i])
+         return f * (1 + rf[z] + b * (so[z] / sc[z - 1] - 1 - rf[z])) - 1
++    import ledger; FZ = ledger.frozen(P)   # a stopped book ends on the day its last sale fills: that day closes its last round, later cash is no round, no beta and no waiting
+     for g, L in P['books'].items():
+-        TR = [t for t in P['trades'] if t['sleeve'] in L]; cap = sum(P['start_capital'][s] for s in L)
++        stop = FZ.get(g); TR = [t for t in P['trades'] if t['sleeve'] in L]; cap = sum(P['start_capital'][s] for s in L)
+         if not TR: out[g] = dict(rounds=[], note='no trade yet', pool=(None, None, 0)); continue
+         first = min(t['date'] for t in TR if t['side'] == 'BUY'); led = Ledger(cap); by = defaultdict(list); [by[t['date']].append(t) for t in TR]; st = []; cur = None; M = {}; G = {}; fac_ = factor(TR, A); W = []; w = None; inx = []
+         eq = {r['date']: float(r[g]) for r in E}; n = 0
+-        for d in cal[I[first]:]:
++        for d in cal[I[first]:I[stop] + 1 if stop else None]:
+             x = by.get(d, []); sells = [t for t in x if t['side'] != 'BUY']; [led.do(t) for t in sells]; stk = [t for t in x if t['side'] == 'BUY' and t.get('exit_due')]
+             px = lambda k: (A[k[1]][d][1] if d in A.get(k[1], {}) else next(r[4] for r in reversed(B[k[1]]) if r[0] < d)) * fac_(k, d)
+             mark = lambda: led.worth(px, d[:4])
+             if g in FIX:
+-                if (I[d] - I[first]) % 90 == 0: st.append((d, d, mark()))
++                if (I[d] - I[first]) % 90 == 0 or d == stop: st.append((d, d, mark()))
+             else:
+                 flat = not any(q > 1e-9 for k, q in led.q.items() if k in G)
+                 new = stk and stk[0]['signal'] != cur
+@@ -77,7 +78,8 @@
+                 if new: st.append(('start', d, mark())); cur = stk[0]['signal']; G = {}
+                 for t in stk: G[t['sleeve'], t['ticker']] = 1
+                 if cur and w: W.append((w, (d, mark()))); w = None
+-                elif not cur and not w: w = d, mark()
++                elif not cur and not w and d != stop: w = d, mark()
++                if d == stop and w: W.append((w, (d, mark()))); w = None
+             [led.do(t) for t in x if t['side'] == 'BUY']
+             if w and any(q > 1e-9 and k[1] == 'XLK' for k, q in led.q.items()): inx.append(d)
+             if d in eq: M[I[d]] = eq[d] + max(led.paid, T(led.Y))   # equity.csv + all tax taken so far = value before tax
+@@ -89,7 +91,7 @@
+             x = np.array([spy[i] - rf[i] for i in ix]); y = np.array([day[i] for i in ix]); b = np.cov(x, y)[0, 1] / x.var(ddof=1); e = y - y.mean() - b * (x - x.mean()); return b, math.sqrt(e @ e / (len(x) - 2) / ((x - x.mean()) @ (x - x.mean()))), len(ix)
+         pool = beta([i for i in day if inr(i)]); R = []
+         for a, z in pair:
+-            i, k = I[a[1]], I[z[1]]; b, se, n = pool if g in SHORT else beta(range(i + 1, k)); (w0, Y0, V0, *_), (w1, Y1, *_) = a[2], z[2]; y = z[1][:4]
++            i, k = I[a[1]], I[z[1]]; b, se, n = pool if g in SHORT else beta(range(i + 1, k)); b, se, n = pool if stop and b is None else (b, se, n); (w0, Y0, V0, *_), (w1, Y1, *_) = a[2], z[2]; y = z[1][:4]
+             def tx(gain):   # the book's own ledger at the end, with the benchmark's gain in place of the book's
+                 alt = []
+                 for yy in {a[1][:4], y}: Y = {q: list(v) for q, v in Y1.items()}; Y.setdefault(yy, [0., 0.])[0] += gain - (w1 - w0); alt.append(T(Y))
+@@ -107,7 +109,7 @@
+                 i = I[a[0]]; k = I[z[0]] if z else max(M); n += k - i + (z is None); w0, _, V0, *_ = a[1]; f *= 1 + ((z[1][0] if z else M[k]) - w0) / V0
+                 h *= (1 + bench(1., i, k)) if z else sc[k] / so[i]; XL = A.get('XLK', {}); x *= (XL[cal[k]][1] * XL[cal[k]][6] / XL[cal[k]][4] if z else XL[cal[k]][6]) / (XL[cal[i]][1] * XL[cal[i]][6] / XL[cal[i]][4]) if cal[i] in XL and cal[k] in XL else float('nan')
+             wait = dict(sessions=n, xlk=len(inx), of=max(M, default=I[first]) - I[first] + 1, book=f - 1, spy=h - 1, xlk_ret=x - 1)
+-        out[g] = dict(wait=wait, rounds=R, pool=pool, open=(st[-1][1] if st and (g in FIX or st[-1][0] == 'start') else None), all=(M[max(M)] / cap - 1) if M else None)
++        out[g] = dict(wait=wait, rounds=R, pool=pool, stopped=stop, open=(st[-1][1] if st and not stop and (g in FIX or st[-1][0] == 'start') else None), all=(M[max(M)] / cap - 1) if M else None)
+     return out
+ LOOKS = {'daily': '2027-04-01', 'weekly_mom': '2027-04-01', 'weekly_panic': '2027-04-01', 'monthly': '2027-04-01', 'switch': '2027-09-30', 'breakout': '2027-09-30', 'random': '2027-09-30', 'revision': '2027-10-29', 'mix': '2028-06-15'}   # ROUTINE.md
+ def look(g, n, asof):   # reading every night would give luck many chances: one look on the review date, one when the count in skill.py is reached
+--- a/paper_fund/tools/village.py	2027-01-02 15:27:06.970715306 +0000
++++ b/paper_fund/tools/village.py	2027-01-02 15:27:06.972857891 +0000
+@@ -75,6 +75,8 @@
+     a['waiting'] = [j['title'] for j in J if flow.waiting(flow.view(j), k) is not None]
+ nx = dt.datetime.fromisoformat(L['agents']['manager']['plan'][0]['at']).astimezone(ZoneInfo('Asia/Jerusalem')); L['next'] = f'{nx:%a} {nx.day} {nx:%b, %H:%M} Israel'   # always the earliest shift
+ L['updated'] = now; L.pop('money_title', None)
++L.pop('parked', None)
++if M.get('frozen'): L['parked'] = [dict(name=LABEL.get(k, k), **v) for k, v in M['frozen'].items()]   # own line: in no total, return or drawdown
+ L['books'] = [dict(name=LABEL.get(k, k), pct=round((liq[k] / sum(P['start_capital'][s] for s in P['books'][k]) - 1) * 100, 2), test=TEST.get(k), value=round(mb.get(k, {}).get('value', sum(P['start_capital'][s] for s in P['books'][k])) - max(0, mb.get(k, {}).get('tax_due', 0)))) for k in P['books']] + [dict(name=k, pct=bench.get(k, 0), test=TEST.get(k), ref=1) for k in (['XLK', 'SPY'] if bench else ['XLK'])]
+ L['money_note'] = f"Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of {M['asof']}." + ('' if T else ' No trade is filled yet: all orders wait for the first open.') + ' Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.'
+ json.dump(L, open(f, 'w'), ensure_ascii=False, indent=1); open(f'{R}/village/live.js', 'w').write('export default ' + json.dumps(L, ensure_ascii=False, separators=(',', ':')))   # shipped with the page inside Claude
+--- a/paper_fund/tools/fills.py	2027-01-02 15:27:06.970739281 +0000
++++ b/paper_fund/tools/fills.py	2027-01-02 15:27:06.972804406 +0000
+@@ -4,7 +4,7 @@
+ s2_bp2 = squared effective spread from the open, high, low and close of minutes 2-30 (EDGE: Ardia, Guidotti, Kroencke 2024). Negative is normal noise: average the squares, root last. NOT known: the true quoted bid and ask, the spread at 9:30:00, and our share of the auction.
+ RULE, written 2027-01-02 before the first fill: read once, after the first 20 sessions with daily-book fills. M = mean of the 20 daily means of s2_bp2 (each name once a day), se = their sd / root 20.
+   M - 2 se > 100 (half spread surely above 5 bp): the cost of daily becomes half the root of M, rounded up to a whole bp, per side, for later fills only. Otherwise it stays 5. It is never lowered, past trades never change, and the other books stay at 5 (too few days)."""
+-import os, csv, json, time, math, datetime as dt, numpy as np, requests
++import os, csv, json, time, math, datetime as dt, numpy as np, requests, ledger
+ from zoneinfo import ZoneInfo
+ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); FN = R + '/fills_quotes.csv'; NY = ZoneInfo('America/New_York'); UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+ def minutes(t, day):
+@@ -27,17 +27,17 @@
+     if len(d) < 20: return f'daily cost: {len(d)} of 20 sessions, not read yet'
+     v = [np.mean(list(D[x].values())) for x in d]; M = np.mean(v); se = np.std(v, ddof=1) / 20 ** .5; new = math.ceil(math.sqrt(M) / 2 - 1e-9) if M - 2 * se > 100 else 5
+     return f'daily cost after 20 sessions ({d[-1]}): M {M:.0f} +- {se:.0f} bp^2, half spread {math.sqrt(max(M, 0)) / 2:.1f} bp -> ' + (f'CHANGE to {new} bp a side' if new > 5 else 'STAYS 5 bp a side')
+-def row(tr, m):
++def row(tr, m, cost=.0005):
+     f = m[:5]; vol = sum(x[5] for x in f); vw = sum((x[2] + x[3] + x[4]) / 3 * x[5] for x in f) / vol if vol else sum(x[4] for x in f) / len(f); sg = 1 if tr['side'] == 'BUY' else -1
+-    off = tr['price'] / (1 + sg * .0005); o, h, l, c = m[0][1:5]; s2 = edge2([x for x in m if m[0][0] < x[0] < m[0][0] + 1800]); extra = [round((h / l - 1) * 1e4, 1), round(((h + l + c) / 3 / off - 1) * 1e4 * sg, 1), '' if s2 is None else round(s2, 1)]
++    off = tr['price'] / (1 + sg * cost); o, h, l, c = m[0][1:5]; s2 = edge2([x for x in m if m[0][0] < x[0] < m[0][0] + 1800]); extra = [round((h / l - 1) * 1e4, 1), round(((h + l + c) / 3 / off - 1) * 1e4 * sg, 1), '' if s2 is None else round(s2, 1)]
+     return [tr['id'], tr['date'], tr['sleeve'], tr['ticker'], tr['side'], tr['price'], *(round(v, 4) for v in m[0][1:5]), m[0][5], round(vw, 4), vol, round((vw / tr['price'] - 1) * 1e4 * sg, 1), *extra, dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')]
+ if __name__ == '__main__':
+-    have = {r[0] for r in csv.reader(open(FN))} if os.path.exists(FN) else set(); lo = str(dt.date.today() - dt.timedelta(6)); T = [t for t in json.load(open(R + '/portfolio.json'))['trades'] if t['side'] in ('BUY', 'SELL') and t['date'] >= lo and str(t['id']) not in have]; C, out, bad = {}, [], []
++    have = {r[0] for r in csv.reader(open(FN))} if os.path.exists(FN) else set(); lo = str(dt.date.today() - dt.timedelta(6)); P = json.load(open(R + '/portfolio.json')); G = {s: b for b, L in P['books'].items() for s in L}; T = [t for t in P['trades'] if t['side'] in ('BUY', 'SELL') and t['date'] >= lo and str(t['id']) not in have]; C, out, bad = {}, [], []
+     for t in T:
+         k = t['ticker'], t['date']
+         try:
+             if k not in C: C[k] = minutes(*k); time.sleep(.3)
+-            out.append(row(t, C[k])) if C[k] else bad.append(t['ticker'])
++            out.append(row(t, C[k], ledger.slip(P, G[t['sleeve']], t['date']))) if C[k] else bad.append(t['ticker'])
+         except requests.HTTPError as e:
+             if e.response.status_code == 429: print('429: stopped, run again later today'); break
+             bad.append(t['ticker'])
+--- a/paper_fund/tools/fetch.py	2027-01-02 15:27:06.970761126 +0000
++++ b/paper_fund/tools/fetch.py	2027-01-02 15:27:06.972828689 +0000
+@@ -10,7 +10,7 @@
+ OUT = sys.argv[1]; KEEP = 1900; EXTRA = ['SPY', 'XLK', 'QQQ', '^VIX', '^IRX']
+ _P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'portfolio.json')))
+ _R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); _C = lambda f: list(csv.reader(open(f'{_R}/{f}')))[1:] if os.path.exists(f'{_R}/{f}') else []; _S = [r for r in _C('shadow_picks.csv') if r[0] >= str(dt.date.today() - dt.timedelta(45))]
+-OURS = {t['ticker'] for t in _P['trades']} | {o['ticker'] for o in _P['orders']} | {t for r in _S for t in r[2].split()} | {r[2] for r in _C('vetoes.csv')}   # holdings are fetched even if illiquid
++OURS = {t['ticker'] for t in _P['trades']} | {o['ticker'] for o in _P['orders']} | {_P[k]['ticker'] for k in ('park',) if _P.get(k)} | {x['ticker'] for x in _P.get('parked', [])} | {t for r in _S for t in r[2].split()} | {r[2] for r in _C('vetoes.csv')}   # holdings are fetched even if illiquid
+ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36'}
+ Y = 'https://query1.finance.yahoo.com'
+ DROP = re.compile(r'\bwarrants?\b|\brights?\b|\bunits?\b|\bpreferred\b|\bpreference\b|\bnotes?\b|\bdebentures?\b|depositary shares? (each )?representing .*(prefer|series)|%|\bfund\b|trust certificates|\bacquisition\b', re.I); ALLOW = {'ITUB', 'PFBC', 'ET', 'MPLX', 'WES', 'AMX', 'PAA', 'XIFR', 'SUN', 'SUNC', 'OMAB', 'BSBR'}   # whole words only: "United", "Community", "Wright" are companies

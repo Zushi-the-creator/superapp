@@ -1,0 +1,99 @@
+CHECK L=1 minus market fund 0.0 | dividend yield 1926-50 5.2%, 1999+ 1.7% | corr French market/SPY 0.9825
+FUND CHECK 1y: index fact sheet 22.32 mine 22.32 | SSO fact sheet 39.02 formula 39.30
+FUND CHECK 3y: index fact sheet 20.59 mine 20.58 | SSO fact sheet 33.36 formula 33.70
+FUND CHECK 5y: index fact sheet 13.4 mine 13.40 | SSO fact sheet 18.39 formula 18.84
+FUND CHECK 10y: index fact sheet 15.5 mine 15.49 | SSO fact sheet 23.96 formula 24.40
+FUND CHECK since 2006-06-19: index fact sheet 11.5 mine 11.52 | SSO fact sheet 15.82 formula 16.19
+BETA to SPY since 1999: XLK 1.18
+
+== FRENCH 1926+ real windows 1084: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          237 232 95 | 0 59 | -34 -85 | 23 
+XLK held          279 234 86 | 41 0 | -44 -92 | 41 
+SPY taxed yearly  220 217 92 | 98 66 | -35 -86 | 28 
+1.25 Y            245 236 79 | 43 61 | -42 -92 | 41 fails mean,p5,stop
+1.5 Y             274 254 64 | 34 59 | -49 -95 | 49 fails mean,p5,stop
+2.0 Y             341 292 40 | 33 48 | -60 -99 | 83 fails p5,stop
+MIX Y             249 238 79 | 39 58 | -42 -91 | 41 fails mean,p5,stop
+1.25 S            272 256 81 | 21 53 | -41 -91 | 41 fails mean,p5,stop
+1.5 S             313 281 67 | 22 45 | -48 -95 | 47 fails p5,stop
+2.0 S             420 336 41 | 25 35 | -60 -98 | 79 fails p5,stop
+MIX S             275 260 81 | 20 51 | -42 -91 | 41 fails mean,p5,stop
+
+== FRENCH 1926+ blocks 126: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          236 211 86 | 0 62 | -39 -84 | 19 
+XLK held          298 237 65 | 38 0 | -50 -97 | 52 
+SPY taxed yearly  216 199 82 | 96 70 | -39 -85 | 21 
+1.25 Y            244 213 69 | 45 64 | -48 -91 | 44 fails mean,median,p5,stop
+1.5 Y             276 224 57 | 39 58 | -55 -95 | 63 fails mean,median,p5,stop
+2.0 Y             356 239 36 | 40 51 | -67 -99 | 87 fails p5,stop
+MIX Y             248 215 69 | 42 63 | -48 -91 | 45 fails mean,median,p5,stop
+1.25 S            276 228 73 | 26 54 | -47 -91 | 42 fails mean,median,p5,stop
+1.5 S             326 246 60 | 29 45 | -54 -95 | 60 fails p5,stop
+2.0 S             463 268 39 | 34 41 | -67 -99 | 85 fails p5,stop
+MIX S             280 231 72 | 25 53 | -47 -91 | 43 fails mean,median,p5,stop
+
+== FRENCH 1926+ blocks 756: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          219 211 74 | 0 65 | -34 -90 | 24 
+XLK held          276 236 55 | 35 0 | -45 -97 | 43 
+SPY taxed yearly  203 200 71 | 97 70 | -36 -90 | 26 
+1.25 Y            225 217 58 | 39 66 | -43 -95 | 39 fails mean,median,p5,stop
+1.5 Y             251 231 46 | 33 59 | -50 -98 | 50 fails mean,median,p5,stop
+2.0 Y             309 257 26 | 34 47 | -62 -100 | 75 fails p5,stop
+MIX Y             229 219 59 | 37 64 | -44 -95 | 39 fails mean,median,p5,stop
+1.25 S            250 232 61 | 24 55 | -41 -95 | 38 fails mean,median,p5,stop
+1.5 S             287 251 49 | 26 45 | -48 -98 | 48 fails p5,stop
+2.0 S             380 289 30 | 29 36 | -60 -100 | 71 fails p5,stop
+MIX S             253 235 62 | 22 54 | -42 -95 | 38 fails mean,median,p5,stop
+
+== SPY/XLK 1999+ real windows 214: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          215 189 86 | 0 80 | -52 -56 | 53 
+XLK held          306 235 46 | 20 0 | -52 -82 | 51 
+SPY taxed yearly  201 184 85 | 99 82 | -52 -57 | 53 
+1.25 Y            225 196 70 | 24 82 | -61 -66 | 55 fails mean,median,p5,stop
+1.5 Y             250 206 56 | 23 80 | -70 -76 | 55 fails mean,median,p5,stop
+2.0 Y             302 213 33 | 27 73 | -84 -89 | 93 fails mean,median,p5,stop
+MIX Y             227 200 69 | 23 80 | -61 -66 | 55 fails mean,median,p5,stop
+1.25 S            247 203 71 | 20 75 | -61 -65 | 55 fails mean,median,p5,stop
+1.5 S             282 215 57 | 21 65 | -70 -74 | 55 fails mean,median,p5,stop
+2.0 S             362 224 33 | 24 52 | -84 -88 | 93 fails median,p5,stop
+MIX S             247 207 71 | 20 74 | -61 -65 | 55 fails mean,median,p5,stop
+
+== SPY/XLK 1999+ blocks 126: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          214 198 87 | 0 66 | -35 -81 | 14 
+XLK held          276 229 72 | 34 0 | -48 -92 | 46 
+SPY taxed yearly  198 188 85 | 98 71 | -36 -81 | 15 
+1.25 Y            218 199 70 | 44 68 | -44 -90 | 38 fails mean,median,p5,stop
+1.5 Y             239 206 58 | 40 62 | -51 -95 | 54 fails mean,median,p5,stop
+2.0 Y             284 212 34 | 42 56 | -64 -99 | 82 fails median,p5,stop
+MIX Y             219 198 70 | 46 68 | -44 -89 | 37 fails mean,median,p5,stop
+1.25 S            243 212 74 | 29 58 | -43 -90 | 36 fails mean,median,p5,stop
+1.5 S             274 223 61 | 32 52 | -51 -95 | 51 fails mean,median,p5,stop
+2.0 S             348 231 36 | 37 47 | -63 -99 | 79 fails p5,stop
+MIX S             242 211 73 | 30 58 | -44 -89 | 35 fails mean,median,p5,stop
+
+== SPY/XLK 1999+ blocks 756: $100 after 10y after tax
+name mean median p5 | below SPY% below XLK% | fall median worst | 50% stop hit%
+SPY held          197 192 87 | 0 70 | -36 -79 | 28 
+XLK held          259 230 50 | 30 0 | -53 -96 | 54 
+SPY taxed yearly  185 183 83 | 98 74 | -36 -79 | 29 
+1.25 Y            201 194 70 | 42 69 | -44 -88 | 42 fails mean,median,p5,stop
+1.5 Y             217 203 57 | 40 64 | -52 -93 | 53 fails mean,median,p5,stop
+2.0 Y             251 212 35 | 42 57 | -65 -98 | 76 fails mean,median,p5,stop
+MIX Y             201 194 69 | 43 68 | -45 -88 | 42 fails mean,median,p5,stop
+1.25 S            219 205 74 | 29 62 | -44 -88 | 42 fails mean,median,p5,stop
+1.5 S             243 217 60 | 32 53 | -52 -93 | 52 fails mean,median,p5,stop
+2.0 S             296 228 37 | 37 44 | -65 -98 | 76 fails median,p5,stop
+MIX S             219 205 73 | 29 62 | -45 -88 | 42 fails mean,median,p5,stop
+
+PASS ALL SIX: []
+1929 1.0: -84% back 194502 | 1.25: -91% back 194510 | 1.5: -95% back 194604 | 2.0: -98% back 195105 | tech: -92% back 195001 | $100 10y later after tax, tax at sale: SPY 50 1.25 37 1.5 25 2.0 10 tech 36
+1973 1.0: -48% back 197612 | 1.25: -58% back 197808 | 1.5: -66% back 197908 | 2.0: -78% back 198002 | tech: -54% back 197302 | $100 10y later after tax, tax at sale: SPY 174 1.25 165 1.5 154 2.0 131 tech 180
+2000 1.0: -49% back 200610 | 1.25: -60% back 200704 | 1.5: -68% back 201303 | 2.0: -81% back 201404 | tech: -82% back 201701 | $100 10y later after tax, tax at sale: SPY 90 1.25 76 1.5 62 2.0 37 tech 42
+2007 1.0: -55% back 201203 | 1.25: -64% back 201209 | 1.5: -72% back 201302 | 2.0: -84% back 201307 | tech: -54% back 201011 | $100 10y later after tax, tax at sale: SPY 176 1.25 189 1.5 198 2.0 204 tech 221
+full period a year, before tax {1.0: np.float64(10.1), 1.25: np.float64(11.1), 1.5: np.float64(11.8), 2.0: np.float64(12.7)} tech 11.5 | 1999+ {1.0: np.float64(8.5), 1.25: np.float64(9.3), 1.5: np.float64(9.7), 2.0: np.float64(10.0)} XLK 10.1
+sec 8

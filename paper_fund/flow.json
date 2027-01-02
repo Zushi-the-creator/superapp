@@ -1749,6 +1749,31 @@
     "who": "researcher",
     "act": "open",
     "text": "More market risk instead of stock picking"
+   },
+   {
+    "at": "2027-01-02T15:29:39+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "More market risk usually ends above SPY with a worse bad case. It is risk, not skill",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w040.py",
+    "secs": 398
+   },
+   {
+    "at": "2027-01-02T15:29:39+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Rerunning"
+   },
+   {
+    "at": "2027-01-02T15:30:07+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Rerun identical. No tenth book",
+    "to": "rejected"
    }
   ]
  },
@@ -1763,6 +1788,31 @@
     "who": "execution",
     "act": "open",
     "text": "A frozen score for a stopped book, ready for February"
+   },
+   {
+    "at": "2027-01-02T15:29:40+00:00",
+    "who": "execution",
+    "act": "send",
+    "n": 0,
+    "text": "The stop sells everything once and buys nothing back. The February patch is ready",
+    "to": "manager",
+    "evidence": "paper_fund/research/pending/stop_and_cost_2027-02.patch",
+    "secs": 595
+   },
+   {
+    "at": "2027-01-02T15:29:40+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Filing the patch"
+   },
+   {
+    "at": "2027-01-02T15:29:40+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Nothing to fix for Monday. The patch waits for February",
+    "to": "done"
    }
   ]
  },
@@ -1777,6 +1827,73 @@
     "who": "lab",
     "act": "open",
     "text": "Dropping the wildest stocks: does it help?"
+   },
+   {
+    "at": "2027-01-02T15:29:39+00:00",
+    "who": "lab",
+    "act": "send",
+    "n": 0,
+    "text": "Dropping the wildest stocks calms the books and cuts growth. Failed in all four",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w042_bk.py",
+    "secs": 163
+   },
+   {
+    "at": "2027-01-02T15:29:39+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Rerunning"
+   },
+   {
+    "at": "2027-01-02T15:30:07+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Switch rerun matches. Rules stay",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W043",
+  "kind": "idea",
+  "title": "Scoring all 600 stocks daily: faster proof?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:30:08+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Scoring all 600 stocks daily: faster proof?"
+   }
+  ]
+ },
+ {
+  "id": "W044",
+  "kind": "finding",
+  "title": "Rehearse Monday with the new cost and SPY tools",
+  "who": "qa",
+  "events": [
+   {
+    "at": "2027-01-02T15:30:08+00:00",
+    "who": "qa",
+    "act": "open",
+    "text": "Rehearse Monday with the new cost and SPY tools"
+   }
+  ]
+ },
+ {
+  "id": "W045",
+  "kind": "finding",
+  "title": "Is our plan still right after today's findings?",
+  "who": "redteam",
+  "events": [
+   {
+    "at": "2027-01-02T15:30:08+00:00",
+    "who": "redteam",
+    "act": "open",
+    "text": "Is our plan still right after today's findings?"
    }
   ]
  }

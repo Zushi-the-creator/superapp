@@ -358,7 +358,9 @@
   "value": 2,
   "task": "Ready by 2027-02-01: a stopped book gets a frozen score and its money is parked; plan.py, fund.py, hurdle.py, village.py and tests",
   "why": "W034 audit: a text change alone would sell the parked SPY again and credit it to the strategy",
-  "made": "2027-01-02T15:18:21+00:00"
+  "made": "2027-01-02T15:18:21+00:00",
+  "done": "2027-01-02T15:30:07+00:00",
+  "result": "W041: patch ready in research/pending, off"
  },
  {
   "id": "I038",
@@ -366,7 +368,9 @@
   "value": 3,
   "task": "Can more market risk beat XLK without any stock-picking skill?",
   "why": "No skill is proven; risk is the other source of return",
-  "made": "2027-01-02T15:21:54+00:00"
+  "made": "2027-01-02T15:21:54+00:00",
+  "done": "2027-01-02T15:30:07+00:00",
+  "result": "W040 rejected"
  },
  {
   "id": "I039",
@@ -374,6 +378,24 @@
   "value": 3,
   "task": "Does dropping the wildest stocks and heavy share issuers help our books?",
   "why": "W037 audit: the bad groups are what survives publication, and our books buy volatile stocks",
-  "made": "2027-01-02T15:23:46+00:00"
+  "made": "2027-01-02T15:23:46+00:00",
+  "done": "2027-01-02T15:30:07+00:00",
+  "result": "W042 rejected"
+ },
+ {
+  "id": "I040",
+  "who": "execution",
+  "value": 2,
+  "task": "Before 2027-02-01: decide on research/pending/stop_and_cost_2027-02.patch, rules wording, and show parked money on the page",
+  "why": "W041",
+  "made": "2027-01-02T15:30:07+00:00"
+ },
+ {
+  "id": "I041",
+  "who": "researcher",
+  "value": 3,
+  "task": "Does scoring every stock each day prove a rule sooner than watching ten-stock baskets?",
+  "why": "Proof by baskets takes decades; 600 names a day carry more information",
+  "made": "2027-01-02T15:30:08+00:00"
  }
 ]

@@ -1,0 +1,11 @@
+W040 DESIGN, written 2027-01-02 BEFORE any result. This is RISK, not skill: by construction beta L and a small negative alpha (fees, financing).
+VARIANTS (8): exposure 1.25, 1.5, 2.0 reset daily, and MIX = 73% market + 27% of the 2x fund, rebalanced once a year (beta about 1.27 at the start); each with (Y) 25% tax every year on the
+ whole gain, losses carried, and (S) tax only at the sale. Exposure 1.0 is the benchmark. BENCHMARKS: SPY held, XLK held (French: Business Equipment), tax at sale, dividends taxed 25% when paid. Also SPY taxed yearly.
+FUND: daily 2x fund = 2 x market - (T-bill + 0.50% a year) - 0.87% fee. Exposure L = (2-L) market fund + (L-1) 2x fund.
+ Spread 0.50% ASSUMED, under the "below 1%" estimated for index funds in arXiv 2611.01392; fee 0.87% from a quote page. Stress: spread 0 and 1.0%. Plain market fund fee 0.09% on French.
+ DIVIDENDS: French value-weighted industry returns with minus without dividends. The 2x fund is assumed to pay none out (kind to leverage). Trading cost 0.05% at buy and sale.
+DATA: French daily 1926-07..2026-10 (market, BusEq, T-bill); bench SPY/XLK adjusted closes 1999..2026-10 with the same T-bill.
+PATHS: real 10-year windows starting every month; 2,000 block-bootstrap paths of 2,520 days, blocks 126 and 756, all series together. Four to six cells.
+REPORT: after-tax end value of 100: mean, median, 5th pct, share below SPY held and XLK held, worst fall, share of paths falling 50% from the peak (our stop).
+PASS, all six cells: median and mean above SPY held AND XLK held; 5th pct not more than 2 below SPY held; 50% stop hit in at most 5% of paths. One miss = fail.
+CHECKS: L=1 without fee equals the market; formula against a leveraged fund on disk if any (else published return, else NOT CHECKED); French market against SPY since 1999.
