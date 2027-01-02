@@ -3,10 +3,10 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T11:32:15+00:00",
+   "at": "2027-01-02T11:55:52+00:00",
    "task": "Reading the result",
-   "since": "2027-01-02T11:32:15+00:00",
-   "found": "Not finished. The rest waits for a new data key",
+   "since": "2027-01-02T11:55:52+00:00",
+   "found": "The list is written, the false alarm is gone and nine system faults are fixed",
    "hist": [
     {
      "at": "2027-01-02T11:32:15+00:00",
@@ -24,7 +24,7 @@
      "secs": 0,
      "job": "W011",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T11:08:01+00:00",
@@ -124,14 +124,14 @@
     }
    ],
    "avg": 233,
-   "tasks": 3,
-   "first": 2,
+   "tasks": 4,
+   "first": 3,
    "waiting": [],
-   "done": "2027-01-02T11:32:15+00:00"
+   "done": "2027-01-02T11:55:52+00:00"
   },
   "researcher": {
-   "state": "rest",
-   "at": "2027-01-02T11:03:27+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:55:52+00:00",
    "found": "Three new ideas tested in 40 versions. None beats XLK at equal risk.",
    "hist": [
     {
@@ -166,16 +166,16 @@
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T11:03:27+00:00",
-   "task": "Is there a strategy that beats XLK after costs and tax?",
+   "since": "2027-01-02T11:55:52+00:00",
+   "task": "Find a strategy that earns when XLK does not",
    "done": "2027-01-02T11:03:27+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T11:25:11+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:55:52+00:00",
    "found": "Rejection upheld: no proven gain from entering in steps",
-   "since": "2027-01-02T11:25:11+00:00",
-   "task": "Checking why the new ideas were rejected",
+   "since": "2027-01-02T11:55:52+00:00",
+   "task": "How much do disappeared companies lower our test results?",
    "done": "2027-01-02T11:25:11+00:00",
    "hist": [
     {
@@ -230,8 +230,8 @@
    "waiting": []
   },
   "lab": {
-   "state": "rest",
-   "at": "2027-01-02T11:03:27+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:55:52+00:00",
    "found": "Entering in steps does not raise returns, it only narrows start-day luck",
    "hist": [
     {
@@ -266,8 +266,8 @@
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T11:03:27+00:00",
-   "task": "Does entering in steps reduce luck in the start date?",
+   "since": "2027-01-02T11:55:52+00:00",
+   "task": "Is momentum better without each stock's best single day?",
    "done": "2027-01-02T11:03:27+00:00"
   },
   "redteam": {
@@ -333,11 +333,11 @@
    "done": "2027-01-02T11:29:00+00:00"
   },
   "news": {
-   "state": "rest",
-   "at": "2027-01-02T11:04:08+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:55:52+00:00",
    "found": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
-   "since": "2027-01-02T11:04:08+00:00",
-   "task": "Earnings and events ahead for the stocks of Monday",
+   "since": "2027-01-02T11:55:52+00:00",
+   "task": "Does avoiding earnings dates really help?",
    "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
@@ -510,10 +510,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T11:20:43+00:00",
-   "state": "rest",
-   "at": "2027-01-02T11:20:43+00:00",
-   "task": "Checking the whole system: robots, rules, logic, connections",
+   "since": "2027-01-02T11:55:52+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:55:52+00:00",
+   "task": "Confirming the fixes of the village page",
    "found": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
    "done": "2027-01-02T11:20:43+00:00",
    "hist": [
@@ -578,15 +578,13 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Is everything on the village page correct?"
+     "text": "Tools or the page changed since its last check"
     }
    ],
    "avg": 386,
    "tasks": 2,
    "first": 2,
-   "waiting": [
-    "Is everything on the village page correct?"
-   ]
+   "waiting": []
   }
  },
  "log": [
@@ -975,7 +973,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:32:15+00:00",
+ "updated": "2027-01-02T11:55:52+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1058,12 +1056,116 @@
     {
      "who": "qa",
      "n": 2,
-     "s": "wait"
+     "s": "work"
     }
    ],
-   "at": "2027-01-02T11:20:43+00:00",
-   "last": "The list is written, the false alarm is gone and nine system faults are fixed",
-   "by": "manager",
+   "at": "2027-01-02T11:55:52+00:00",
+   "last": "Confirming the fixes of the village page",
+   "by": "qa",
+   "done": null
+  },
+  {
+   "id": "W013",
+   "kind": "idea",
+   "title": "Find a strategy that earns when XLK does not",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T11:55:52+00:00",
+   "last": "Find a strategy that earns when XLK does not",
+   "by": "researcher",
+   "done": null
+  },
+  {
+   "id": "W014",
+   "kind": "idea",
+   "title": "Is momentum better without each stock's best single day?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T11:55:52+00:00",
+   "last": "Is momentum better without each stock's best single day?",
+   "by": "lab",
+   "done": null
+  },
+  {
+   "id": "W015",
+   "kind": "finding",
+   "title": "How much do disappeared companies lower our test results?",
+   "steps": [
+    {
+     "who": "backtest",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T11:55:52+00:00",
+   "last": "How much do disappeared companies lower our test results?",
+   "by": "backtest",
+   "done": null
+  },
+  {
+   "id": "W016",
+   "kind": "finding",
+   "title": "Does avoiding earnings dates really help?",
+   "steps": [
+    {
+     "who": "news",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T11:55:52+00:00",
+   "last": "Does avoiding earnings dates really help?",
+   "by": "news",
    "done": null
   },
   {
@@ -1156,10 +1258,14 @@
    "done": "done"
   }
  ],
- "places": {
-  "manager": "qa"
+ "places": {},
+ "feeds": {
+  "qa": "manager",
+  "researcher": "coach",
+  "lab": "data",
+  "backtest": "data",
+  "news": "manager"
  },
- "feeds": {},
  "waits": {
   "manager": "qa"
  }

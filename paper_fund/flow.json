@@ -570,6 +570,13 @@
     "text": "The list is written, the false alarm is gone and nine system faults are fixed",
     "to": "qa",
     "evidence": "paper_fund/audits.md"
+   },
+   {
+    "at": "2027-01-02T11:55:52+00:00",
+    "who": "qa",
+    "act": "accept",
+    "n": 2,
+    "text": "Confirming the fixes of the village page"
    }
   ]
  },
@@ -608,6 +615,62 @@
     "n": 1,
     "text": "Not finished. The rest waits for a new data key",
     "to": "done"
+   }
+  ]
+ },
+ {
+  "id": "W013",
+  "kind": "idea",
+  "title": "Find a strategy that earns when XLK does not",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T11:55:52+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Find a strategy that earns when XLK does not"
+   }
+  ]
+ },
+ {
+  "id": "W014",
+  "kind": "idea",
+  "title": "Is momentum better without each stock's best single day?",
+  "who": "lab",
+  "events": [
+   {
+    "at": "2027-01-02T11:55:52+00:00",
+    "who": "lab",
+    "act": "open",
+    "text": "Is momentum better without each stock's best single day?"
+   }
+  ]
+ },
+ {
+  "id": "W015",
+  "kind": "finding",
+  "title": "How much do disappeared companies lower our test results?",
+  "who": "backtest",
+  "events": [
+   {
+    "at": "2027-01-02T11:55:52+00:00",
+    "who": "backtest",
+    "act": "open",
+    "text": "How much do disappeared companies lower our test results?"
+   }
+  ]
+ },
+ {
+  "id": "W016",
+  "kind": "finding",
+  "title": "Does avoiding earnings dates really help?",
+  "who": "news",
+  "events": [
+   {
+    "at": "2027-01-02T11:55:52+00:00",
+    "who": "news",
+    "act": "open",
+    "text": "Does avoiding earnings dates really help?"
    }
   ]
  }
