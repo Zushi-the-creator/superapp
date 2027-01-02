@@ -1,0 +1,9 @@
+W031 design, written before any result. 2027-01-02.
+SPLITS (6, no rebalancing): SPY100 | SPY50 XLK50 | XLK100 | SPY45 XLK45 SW10 | SPY50 XLK25 SW25 | SW100. $100,000, 2520 sessions, all sold and taxed at the end.
+PRIORS, arithmetic points a year, mean 0. Scale from Chen-Velikov (FEDS 2020-039 abstract): strongest anomalies 10-20 bp a month net = 1.2-2.4 a year.
+ sceptical sd 1.2; middle sd 2.4; optimistic sd 4.8 (twice the best published). Same sd for XLK minus SPY and for switch minus XLK.
+DATA: XLK-SPY daily 1998-12..2026-12. Switch-XLK: offset-0 rounds of books_bt.py, arithmetic, minus 5 points a year while in stocks, minus 0.2% per round trip pair. Normal posterior. Se from monthly / from rounds.
+XLK LEVER under the middle prior for switch: XLK edge fixed at 0; prior mean = (beta-1) x market premium with sd 2.4; XLK at its full history mean (no shrinkage).
+PATHS: 4000, joint 126-day blocks of SPY and XLK 1998-2026, recentred (SPY at its own mean, XLK at SPY + drawn edge). Basket = a + b SPY + c XLK + 21-day residual blocks 2016-2026; its mean is XLK + drawn edge / share of time in stocks. DANGER on the path's price index. Edge drawn once per path.
+Switch: 0.05% a side, tax 25% settled each year with losses carried, 50% stop -> cash at 0%. Dividends taxed yearly.
+RISK LIMIT: at most 10% chance of ending more than 10% below SPY. ANSWER: highest mean after-tax wealth within the limit. Report mean, median, 5th pct, share below SPY.

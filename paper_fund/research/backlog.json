@@ -278,6 +278,24 @@
   "value": 3,
   "task": "How should money be split when no strategy is proven?",
   "why": "Proof takes years; the split decides the result until then",
-  "made": "2027-01-02T15:05:16+00:00"
+  "made": "2027-01-02T15:05:16+00:00",
+  "done": "2027-01-02T15:10:22+00:00",
+  "result": "W031: mostly SPY within the risk limit; being checked"
+ },
+ {
+  "id": "I031",
+  "who": "execution",
+  "value": 2,
+  "task": "hurdle.py: a round that crosses New Year with an open loss taxes the benchmark on nothing; show the time waiting in XLK",
+  "why": "Found by the backtest auditor; lowers the bar for Mix and Breakout",
+  "made": "2027-01-02T15:10:02+00:00"
+ },
+ {
+  "id": "I032",
+  "who": "researcher",
+  "value": 3,
+  "task": "Find one new rule that can be tested on data with no missing companies",
+  "why": "Survivor bias weakens every stock result we have",
+  "made": "2027-01-02T15:10:22+00:00"
  }
 ]

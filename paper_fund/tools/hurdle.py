@@ -78,6 +78,9 @@ def analyse(P, E, B):
             R.append(o)
         out[g] = dict(rounds=R, pool=pool, open=(st[-1][1] if st and (g in FIX or st[-1][0] == 'start') else None), all=(M[max(M)] / cap - 1) if M else None)
     return out
+LOOKS = {'daily': '2027-04-01', 'weekly_mom': '2027-04-01', 'weekly_panic': '2027-04-01', 'monthly': '2027-04-01', 'switch': '2027-09-30', 'breakout': '2027-09-30', 'random': '2027-09-30', 'revision': '2027-10-29', 'mix': '2028-06-15'}   # ROUTINE.md
+def look(g, n, asof):   # reading every night would give luck many chances: one look on the review date, one when the count in skill.py is reached
+    import skill; return asof == LOOKS.get(g) or n == skill.NEED.get(g, 48)
 def tstat(v): v = np.array(v); return v.mean() / v.std(ddof=1) * math.sqrt(len(v)) if len(v) > 1 and v.std(ddof=1) > 0 else float('nan')
 if __name__ == '__main__':
     root, data = sys.argv[1:3]; P = json.load(open(root + '/portfolio.json'))
@@ -93,4 +96,4 @@ if __name__ == '__main__':
         m = lambda k: f'{np.mean([r[k] for r in ok]) * 100:+.3f} (t {tstat([r[k] for r in ok]):+.2f})'; n = len(ok); yr = 252 / np.mean([np.busday_count(r['a'], r['z']) * 252 / 261 for r in ok])
         if '-v' in sys.argv: [print('  ', r['a'], r['z'], {k: round(v, 4) for k, v in r.items() if isinstance(v, float)}) for r in ok]
         win = n >= NEED and all(np.mean([r[k] for r in ok]) > 0 and tstat([r[k] for r in ok]) > crit(n) for k in ('spy', 'risk'))
-        print(f"{g:12} rounds {n} | beta {np.mean([r['beta'] for r in ok]):.2f} +-{np.mean([r['se'] for r in ok]):.2f} | points a round: over SPY {m('spy')}, SAME RISK {m('risk')} = {np.mean([r['risk'] for r in ok]) * yr * 100:+.1f} a year, before tax {np.mean([r['risk_pretax'] for r in ok]) * yr * 100:+.1f}, benchmark untaxed {np.mean([r['risk_untaxed'] for r in ok]) * yr * 100:+.1f} | " + (('PASSES' if win else 'not passed') + f', t needed {crit(n):.1f}' if n >= NEED else f'TOO EARLY ({n} of {NEED} rounds)'))
+        print(f"{g:12} rounds {n} | beta {np.mean([r['beta'] for r in ok]):.2f} +-{np.mean([r['se'] for r in ok]):.2f} | points a round: over SPY {m('spy')}, SAME RISK {m('risk')} = {np.mean([r['risk'] for r in ok]) * yr * 100:+.1f} a year, before tax {np.mean([r['risk_pretax'] for r in ok]) * yr * 100:+.1f}, benchmark untaxed {np.mean([r['risk_untaxed'] for r in ok]) * yr * 100:+.1f} | " + ((('PASSES' if win else 'not passed') if look(g, n, B['SPY'][-1][0]) else 'NOT READ TODAY, only on a review date or at the planned count') + f', t needed {crit(n):.1f}' if n >= NEED else f'TOO EARLY ({n} of {NEED} rounds)'))

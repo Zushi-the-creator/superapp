@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:05:16+00:00",
-   "found": "Wider baskets do not help. The edge fades as fast as the noise",
+   "at": "2027-01-02T15:10:23+00:00",
+   "found": "Without proof, most of the money belongs in SPY. The 50% stop hurts Switch in most simulated paths",
    "hist": [
+    {
+     "at": "2027-01-02T15:10:03+00:00",
+     "task": "How should money be split when nothing is proven?",
+     "text": "Without proof, most of the money belongs in SPY. The 50% stop hurts Switch in most simulated paths",
+     "secs": 156,
+     "job": "W031",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:05:15+00:00",
      "task": "Would wider baskets show sooner what works?",
@@ -196,39 +205,39 @@
      "job": "W018",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:42:31+00:00",
-     "task": "Does insider buying predict returns?",
-     "text": "Insider data refused by the source. Buying before Fed decisions tested instead: no gain",
-     "secs": 340,
-     "job": "W017",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "How should money be split when no strategy is proven?"
+     "text": "Find one new rule that can be tested on data with no missing companies"
     }
    ],
-   "avg": 206,
-   "tasks": 10,
-   "first": 10,
+   "avg": 183,
+   "tasks": 11,
+   "first": 11,
    "waiting": [],
-   "since": "2027-01-02T15:05:16+00:00",
-   "task": "How should money be split when nothing is proven?",
-   "done": "2027-01-02T15:05:15+00:00"
+   "since": "2027-01-02T15:10:23+00:00",
+   "task": "A new rule on data with no missing companies",
+   "done": "2027-01-02T15:10:03+00:00"
   },
   "backtest": {
    "state": "work",
-   "at": "2027-01-02T15:05:15+00:00",
-   "found": "Power arithmetic recomputed and right. Nothing worth recording",
-   "since": "2027-01-02T15:05:15+00:00",
-   "task": "Checking the basket width test",
-   "done": "2027-01-02T15:02:39+00:00",
+   "at": "2027-01-02T15:10:03+00:00",
+   "found": "Confirmed: stay with 10 names. Proof takes even longer than we said",
+   "since": "2027-01-02T15:10:03+00:00",
+   "task": "Is a 96% stop rate real?",
+   "done": "2027-01-02T15:10:03+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:10:03+00:00",
+     "task": "Checking the basket width test",
+     "text": "Confirmed: stay with 10 names. Proof takes even longer than we said",
+     "secs": 288,
+     "job": "W030",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:02:39+00:00",
      "task": "Checking the power arithmetic",
@@ -291,19 +300,10 @@
      "job": "W020",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:46:00+00:00",
-     "task": "Checking the test of buying before Fed decisions",
-     "text": "Buying before Fed decisions shows no gain. Insider buying is still untested",
-     "secs": 127,
-     "job": "W017",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [],
-   "avg": 172,
+   "avg": 192,
    "tasks": 7,
    "first": 7,
    "waiting": []
@@ -647,10 +647,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T14:54:28+00:00",
-   "state": "rest",
-   "at": "2027-01-02T14:54:28+00:00",
-   "task": "Is everything ready for the first trading day?",
+   "since": "2027-01-02T15:10:22+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:10:22+00:00",
+   "task": "Check every tool changed today",
    "found": "The rehearsal works, also with a full day without prices. Five small fixes needed",
    "done": "2027-01-02T14:54:28+00:00",
    "hist": [
@@ -734,6 +734,20 @@
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:10:03+00:00",
+   "text": "Without proof, most of the money belongs in SPY. The 50% stop hurts Switch in most simulated paths",
+   "task": "How should money be split when nothing is proven?"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:10:03+00:00",
+   "text": "Confirmed: stay with 10 names. Proof takes even longer than we said",
+   "task": "Checking the basket width test"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1139,20 +1153,6 @@
    "at": "2027-01-02T10:56:50+00:00",
    "text": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
    "task": "Earnings and events ahead for the stocks of Monday"
-  },
-  {
-   "who": "qa",
-   "to": "manager",
-   "at": "2027-01-02T10:54:06+00:00",
-   "text": "Every number on the Stocks screen is right. Ten faults found in wording, robot panel and phone view",
-   "task": "Is everything on the village page correct?"
-  },
-  {
-   "who": "data",
-   "to": "manager",
-   "at": "2027-01-02T10:54:06+00:00",
-   "text": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
-   "task": "A backup price source in case Yahoo blocks us"
   }
  ],
  "research": [
@@ -1220,10 +1220,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1097,
+  "tests": 1103,
   "proven": 0
  },
- "updated": "2027-01-02T15:05:16+00:00",
+ "updated": "2027-01-02T15:10:23+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1289,9 +1289,9 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W030",
+   "id": "W031",
    "kind": "idea",
-   "title": "Would wider baskets show sooner what works?",
+   "title": "How should money be split when nothing is proven?",
    "steps": [
     {
      "who": "researcher",
@@ -1314,15 +1314,36 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:05:15+00:00",
-   "last": "Checking the basket width test",
+   "at": "2027-01-02T15:10:03+00:00",
+   "last": "Is a 96% stop rate real?",
    "by": "backtest",
    "done": null
   },
   {
-   "id": "W031",
+   "id": "W032",
+   "kind": "finding",
+   "title": "Check every tool changed today",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:10:22+00:00",
+   "last": "Check every tool changed today",
+   "by": "qa",
+   "done": null
+  },
+  {
+   "id": "W033",
    "kind": "idea",
-   "title": "How should money be split when nothing is proven?",
+   "title": "A new rule on data with no missing companies",
    "steps": [
     {
      "who": "researcher",
@@ -1345,10 +1366,41 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:05:16+00:00",
-   "last": "How should money be split when nothing is proven?",
+   "at": "2027-01-02T15:10:23+00:00",
+   "last": "A new rule on data with no missing companies",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W030",
+   "kind": "idea",
+   "title": "Would wider baskets show sooner what works?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:10:03+00:00",
+   "last": "Confirmed: stay with 10 names. Proof takes even longer than we said",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W029",
@@ -1422,42 +1474,12 @@
    "last": "Power arithmetic recomputed and right. Nothing worth recording",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W026",
-   "kind": "idea",
-   "title": "Does holding winners for one or two years pay?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:02:26+00:00",
-   "last": "Confirmed: no proven edge from holding a year or two. Switch stays at 90 days",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
   "backtest": "researcher",
+  "qa": "execution",
   "researcher": "coach"
  },
  "waits": {}
