@@ -1,5 +1,6 @@
 """Who has to work tonight, and on what. Nobody runs without a reason. Usage:
   dispatch.py                                   the list for this night shift
+  dispatch.py watch                             the list for a shift between the big ones: every need, and one improvement
   dispatch.py add WHO VALUE "task" "why"        new improvement item (value 1-3), from a report or from the robot itself
   dispatch.py did KEY                           a fixed check was started (news, qa-week, data-month, redteam-week), so it is not asked for again
   dispatch.py done ID "result"                  close an item (also a negative result)
@@ -59,6 +60,10 @@ def main(a):
     if a[:1] == ['add']: assert a[1] in WHO and a[2] in '123' and all(ord(c) < 0x590 for c in a[3] + a[4]), 'who, value 1-3, English text'; B.append(dict(id=f'I{len(B) + 1:03}', who=a[1], value=int(a[2]), task=a[3], why=a[4], made=now))
     elif a[:1] == ['did']: d = read('research/checks.json', {}); assert a[1] in ('news', 'qa-week', 'data-month', 'redteam-week'), a[1]; d[a[1]] = str(NOW().astimezone(NY).date()); json.dump(d, open(CK, 'w'), indent=1); return print('noted')
     elif a[:1] == ['done']: b = next(b for b in B if b['id'] == a[1] and not b.get('done')); b.update(done=now, result=a[2])
+    elif a[:1] == ['watch']:   # between the big shifts: everyone with a need, and always one more robot with the most valuable improvement, the longest idle first
+        J = flow.load(); R_ = flow.record(J); C = [choose(k, J) for k in WHO]; val = {b['id']: b['value'] for b in B}; idle = lambda k: max((h['at'] for h in R_.get(k, [])), default=''); more = sorted((c for c in C if c['mode'] not in ('need', 'rest')), key=lambda c: (-val.get(c.get('id'), 2), idle(c['who'])))[:1]
+        for c in [c for c in C if c['mode'] == 'need'] + more: print(f"{c['who']:10} {c['mode']:8} {c.get('id', ''):5} {c['task']}" + (f"  ({c['why']})" if c['why'] else ''))
+        return
     else:
         for k in WHO: c = choose(k); print(f"{k:10} {c['mode']:8} {c.get('id', ''):5} {c['task']}" + (f"  ({c['why']})" if c['why'] else ''))
         return

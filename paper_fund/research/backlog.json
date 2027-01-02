@@ -43,7 +43,7 @@
   "id": "I006",
   "who": "data",
   "value": 3,
-  "task": "Add the free backup source to fetch.py, for recent days only, with all its safety checks",
+  "task": "Add a backup source to fetch.py, Tiingo included for XLK, for recent days only, with all its safety checks",
   "why": "W006: 100% match on recent prices, one source today",
   "made": "2027-01-02T10:57:37+00:00"
  },
@@ -102,5 +102,13 @@
   "task": "Set the number of baskets each book needs and give each book one look only",
   "why": "Red team on W009",
   "made": "2027-01-02T11:08:02+00:00"
+ },
+ {
+  "id": "I014",
+  "who": "backtest",
+  "value": 3,
+  "task": "Rerun Switch, Breakout and Weekly momentum on a history that includes the companies that disappeared",
+  "why": "Tiingo key works for delisted stocks; today every backtest is survivors only",
+  "made": "2027-01-02T11:24:51+00:00"
  }
 ]

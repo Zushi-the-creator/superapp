@@ -1,5 +1,5 @@
 {
- "next": "Sat 2 Jan, 20:23 Israel",
+ "next": "Sat 2 Jan, 17:23 Israel",
  "agents": {
   "manager": {
    "state": "rest",
@@ -83,20 +83,36 @@
    ],
    "plan": [
     {
+     "at": "2027-01-02T15:23:00+00:00",
+     "text": "Check everything and keep the research going"
+    },
+    {
      "at": "2027-01-02T18:23:00+00:00",
-     "text": "Check that everything works and wake only the robots that are needed"
+     "text": "Check everything and keep the research going"
+    },
+    {
+     "at": "2027-01-02T20:23:00+00:00",
+     "text": "Check everything and keep the research going"
+    },
+    {
+     "at": "2027-01-03T00:23:00+00:00",
+     "text": "Check everything and keep the research going"
     },
     {
      "at": "2027-01-03T02:41:00+00:00",
      "text": "Lead the night shift and check every result"
     },
     {
-     "at": "2027-01-03T06:23:00+00:00",
-     "text": "Check that everything works and wake only the robots that are needed"
+     "at": "2027-01-03T04:23:00+00:00",
+     "text": "Check everything and keep the research going"
     },
     {
-     "at": "2027-01-03T10:23:00+00:00",
-     "text": "Check that everything works and wake only the robots that are needed"
+     "at": "2027-01-03T06:23:00+00:00",
+     "text": "Check everything and keep the research going"
+    },
+    {
+     "at": "2027-01-03T09:23:00+00:00",
+     "text": "Check everything and keep the research going"
     },
     {
      "at": "2027-01-04T13:12:00+00:00",
@@ -156,11 +172,11 @@
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T11:08:02+00:00",
-   "found": "Both rejections upheld",
-   "since": "2027-01-02T11:08:02+00:00",
+   "at": "2027-01-02T11:25:11+00:00",
+   "found": "Rejection upheld: no proven gain from entering in steps",
+   "since": "2027-01-02T11:25:11+00:00",
    "task": "Checking why the new ideas were rejected",
-   "done": "2027-01-02T11:08:02+00:00",
+   "done": "2027-01-02T11:25:11+00:00",
    "hist": [
     {
      "at": "2027-01-02T11:08:01+00:00",
@@ -169,7 +185,7 @@
      "secs": 195,
      "job": "W003",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T11:08:01+00:00",
@@ -178,7 +194,7 @@
      "secs": 195,
      "job": "W004",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -209,8 +225,8 @@
     }
    ],
    "avg": 203,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   },
   "lab": {
@@ -255,11 +271,11 @@
    "done": "2027-01-02T11:03:27+00:00"
   },
   "redteam": {
-   "state": "rest",
-   "at": "2027-01-02T11:08:02+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:25:11+00:00",
    "found": "Chance model and forecast score attacked, six faults found",
-   "since": "2027-01-02T11:08:02+00:00",
-   "task": "Attacking the new forecast score",
+   "since": "2027-01-02T11:25:11+00:00",
+   "task": "Last attack on the rejected ideas",
    "hist": [
     {
      "at": "2027-01-02T11:08:01+00:00",
@@ -289,16 +305,13 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Is there a strategy that beats XLK after costs and tax?"
+     "text": "Find a rule that moves differently from the others to replace Monthly in February"
     }
    ],
    "avg": 156,
    "tasks": 2,
    "first": 2,
-   "waiting": [
-    "Is there a strategy that beats XLK after costs and tax?",
-    "Does entering in steps reduce luck in the start date?"
-   ],
+   "waiting": [],
    "done": "2027-01-02T11:08:02+00:00"
   },
   "news": {
@@ -348,11 +361,11 @@
    "waiting": []
   },
   "data": {
-   "state": "rest",
-   "at": "2027-01-02T11:04:08+00:00",
+   "state": "work",
+   "at": "2027-01-02T11:25:11+00:00",
    "found": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
-   "since": "2027-01-02T11:04:08+00:00",
-   "task": "A backup price source in case Yahoo blocks us",
+   "since": "2027-01-02T11:25:11+00:00",
+   "task": "Price history that includes the companies that disappeared",
    "done": "2027-01-02T11:04:08+00:00",
    "hist": [
     {
@@ -377,7 +390,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Monthly check of the whole price history"
+     "text": "Add a backup source to fetch.py, Tiingo included for XLK, for recent days only, with all its safety checks"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
@@ -907,7 +920,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:21:12+00:00",
+ "updated": "2027-01-02T11:25:11+00:00",
  "books": [
   {
    "name": "Mix",
@@ -990,7 +1003,7 @@
     {
      "who": "redteam",
      "n": 2,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "manager",
@@ -998,9 +1011,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:08:01+00:00",
-   "last": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
-   "by": "backtest",
+   "at": "2027-01-02T11:25:11+00:00",
+   "last": "Last attack on the rejected ideas",
+   "by": "redteam",
    "done": null
   },
   {
@@ -1021,7 +1034,7 @@
     {
      "who": "redteam",
      "n": 2,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "manager",
@@ -1029,9 +1042,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T11:08:01+00:00",
-   "last": "Rejection upheld: no proven gain from entering in steps",
-   "by": "backtest",
+   "at": "2027-01-02T11:25:11+00:00",
+   "last": "Last attack on the rejected ideas",
+   "by": "redteam",
    "done": null
   },
   {
@@ -1058,6 +1071,27 @@
    "at": "2027-01-02T11:20:43+00:00",
    "last": "The list is written, the false alarm is gone and nine system faults are fixed",
    "by": "manager",
+   "done": null
+  },
+  {
+   "id": "W012",
+   "kind": "finding",
+   "title": "Price history that includes the companies that disappeared",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T11:25:11+00:00",
+   "last": "Price history that includes the companies that disappeared",
+   "by": "data",
    "done": null
   },
   {
@@ -1151,10 +1185,11 @@
   }
  ],
  "places": {
-  "backtest": "redteam",
   "manager": "qa"
  },
- "feeds": {},
+ "feeds": {
+  "redteam": "backtest"
+ },
  "waits": {
   "researcher": "redteam",
   "backtest": "redteam",
