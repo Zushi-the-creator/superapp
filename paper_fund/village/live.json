@@ -2,10 +2,10 @@
  "next": "Sun 3 Jan, 04:41 Israel",
  "agents": {
   "manager": {
-   "state": "rest",
-   "at": "2027-01-02T10:10:11+00:00",
-   "task": "Deploying the village to Vercel",
-   "since": "2027-01-02T10:10:11+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:15:45+00:00",
+   "task": "Checking that every agent and every shift is ready for Monday",
+   "since": "2027-01-02T10:15:45+00:00",
    "found": "The village is live on Vercel, with the money cards on top"
   },
   "researcher": {
@@ -31,24 +31,32 @@
    "task": "Attacking the conclusions of research round 2"
   },
   "news": {
-   "state": "rest",
-   "at": "2027-01-01T10:00:00Z",
-   "found": "No mandatory veto. On watch: DELL, BE, GSK"
+   "state": "work",
+   "at": "2027-01-02T10:15:45+00:00",
+   "found": "No mandatory veto. On watch: DELL, BE, GSK",
+   "since": "2027-01-02T10:15:45+00:00",
+   "task": "Checking news and earnings before Monday"
   },
   "data": {
-   "state": "rest",
-   "at": "2027-01-01T10:00:00Z",
-   "found": "The filter had dropped real companies such as UNH and UPS by mistake. Fixed"
+   "state": "work",
+   "at": "2027-01-02T10:15:45+00:00",
+   "found": "The filter had dropped real companies such as UNH and UPS by mistake. Fixed",
+   "since": "2027-01-02T10:15:45+00:00",
+   "task": "Checking prices for the 77 orders and the world list"
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-01T10:00:00Z",
-   "found": "All 77 orders matched an independent calculation"
+   "state": "work",
+   "at": "2027-01-02T10:15:45+00:00",
+   "found": "All 77 orders matched an independent calculation",
+   "since": "2027-01-02T10:15:45+00:00",
+   "task": "Rehearsing Monday: fills, missing prices, a split and a crash"
   },
   "coach": {
-   "state": "rest",
-   "at": "2027-01-02T09:41:37Z",
-   "found": "No forecast has finished yet. The first ones end on 5 Jan"
+   "state": "work",
+   "at": "2027-01-02T10:15:45+00:00",
+   "found": "No forecast has finished yet. The first ones end on 5 Jan",
+   "since": "2027-01-02T10:15:45+00:00",
+   "task": "Checking that every forecast can be scored"
   }
  },
  "log": [
@@ -212,7 +220,7 @@
   "tests": 835,
   "proven": 0
  },
- "updated": "2027-01-02T10:10:11+00:00",
+ "updated": "2027-01-02T10:15:45+00:00",
  "books": [
   {
    "name": "Mix",
