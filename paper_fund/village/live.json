@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T11:09:46+00:00",
-   "task": "Decide how the score is used",
-   "since": "2027-01-02T11:09:46+00:00",
-   "found": "All ten page faults are fixed. Please check again",
+   "at": "2027-01-02T11:20:43+00:00",
+   "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+   "since": "2027-01-02T11:20:43+00:00",
+   "found": "The list is written, the false alarm is gone and nine system faults are fixed",
    "hist": [
+    {
+     "at": "2027-01-02T11:20:43+00:00",
+     "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+     "text": "The list is written, the false alarm is gone and nine system faults are fixed",
+     "secs": 0,
+     "job": "W011",
+     "act": "send",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:08:01+00:00",
      "task": "Decide how the score is used",
@@ -24,7 +33,7 @@
      "secs": 233,
      "job": "W011",
      "act": "send",
-     "ok": true
+     "ok": false
     },
     {
      "at": "2027-01-02T11:04:08+00:00",
@@ -70,15 +79,6 @@
      "job": "W005",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T10:34:26+00:00",
-     "task": "Fixing the faults the robots found before Monday",
-     "text": "Ready for Monday. Faults found by five robots are fixed and tested",
-     "secs": 595,
-     "job": "W001",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
@@ -107,11 +107,11 @@
      "text": "Book the day, then write the next orders"
     }
    ],
-   "avg": 414,
+   "avg": 233,
    "tasks": 3,
-   "first": 3,
+   "first": 2,
    "waiting": [],
-   "done": "2027-01-02T11:09:46+00:00"
+   "done": "2027-01-02T11:20:43+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -377,7 +377,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Add the free backup source to fetch.py, for recent days only, with all its safety checks"
+     "text": "Monthly check of the whole price history"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
@@ -470,13 +470,28 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T11:09:46+00:00",
-   "state": "work",
-   "at": "2027-01-02T11:09:46+00:00",
+   "since": "2027-01-02T11:20:43+00:00",
+   "state": "rest",
+   "at": "2027-01-02T11:20:43+00:00",
    "task": "Checking the whole system: robots, rules, logic, connections",
-   "found": "Every number on the Stocks screen is right. Ten faults found in wording, robot panel and phone view",
-   "done": "2027-01-02T11:04:08+00:00",
+   "found": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+   "done": "2027-01-02T11:20:43+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T11:20:43+00:00",
+     "task": "Confirm the fixes and check the whole system",
+     "text": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+     "secs": 657,
+     "job": "W011",
+     "act": "back",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:20:43+00:00",
+     "task": "Checking the whole system: robots, rules, logic, connections",
+     "text": "Returned: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+     "secs": null
+    },
     {
      "at": "2027-01-02T10:54:06+00:00",
      "task": "Is everything on the village page correct?",
@@ -517,16 +532,32 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Tools or the page changed since its last check"
+     "text": "Results are waiting for it: Is everything on the village page correct?"
     }
    ],
-   "avg": 318,
+   "avg": 386,
    "tasks": 2,
    "first": 2,
-   "waiting": []
+   "waiting": [
+    "Is everything on the village page correct?"
+   ]
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "qa",
+   "at": "2027-01-02T11:20:43+00:00",
+   "text": "The list is written, the false alarm is gone and nine system faults are fixed",
+   "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T11:20:43+00:00",
+   "text": "Returned: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+   "task": "Checking the whole system: robots, rules, logic, connections"
+  },
   {
    "who": "manager",
    "to": "qa",
@@ -863,7 +894,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:17:07+00:00",
+ "updated": "2027-01-02T11:20:43+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1008,12 +1039,12 @@
     {
      "who": "qa",
      "n": 2,
-     "s": "work"
+     "s": "wait"
     }
    ],
-   "at": "2027-01-02T11:09:46+00:00",
-   "last": "Confirm the fixes and check the whole system",
-   "by": "qa",
+   "at": "2027-01-02T11:20:43+00:00",
+   "last": "The list is written, the false alarm is gone and nine system faults are fixed",
+   "by": "manager",
    "done": null
   },
   {
@@ -1107,11 +1138,10 @@
   }
  ],
  "places": {
-  "backtest": "redteam"
+  "backtest": "redteam",
+  "manager": "qa"
  },
- "feeds": {
-  "qa": "manager"
- },
+ "feeds": {},
  "waits": {
   "researcher": "redteam",
   "backtest": "redteam",

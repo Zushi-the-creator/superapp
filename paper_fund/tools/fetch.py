@@ -47,8 +47,9 @@ def bars(t):
     except (KeyError, TypeError, IndexError): return t, None
 
 t0 = time.time()
-names = {}
-for line in get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt').text.splitlines()[1:-1]:
+names = {}; SD = get('https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt')
+if SD is None: sys.exit('DATA NOT USABLE: the list of US stocks does not answer')
+for line in SD.text.splitlines()[1:-1]:
     f = line.split('|')
     if f[5] == 'N' and f[7] == 'N' and (f[1] in ALLOW or not DROP.search(f[2])) and re.fullmatch(r'[A-Z]+(\.[A-Z])?', f[1]):
         names[f[1].replace('.', '-')] = f[2]
@@ -56,6 +57,7 @@ syms = list(names); dv = {}
 with ThreadPoolExecutor(8) as ex:
     for o in ex.map(spark, [syms[i:i + 20] for i in range(0, len(syms), 20)]): dv.update(o)
 top = sorted(dv, key=lambda t: -dv[t])[:KEEP]
+if not top: sys.exit('DATA NOT USABLE: Yahoo gave no prices')
 print(f'listed {len(syms)}, priced {len(dv)}, kept {len(top)}, cutoff ${dv[top[-1]]/1e6:.0f}M, {time.time()-t0:.0f}s, fails {fails}', flush=True)
 with ThreadPoolExecutor(10) as ex: b = dict(ex.map(bars, list(dict.fromkeys(top + EXTRA + sorted(OURS)))))
 miss = [t for t, v in b.items() if not v]

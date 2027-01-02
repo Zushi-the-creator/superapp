@@ -523,6 +523,23 @@
     "act": "accept",
     "n": 2,
     "text": "Confirm the fixes and check the whole system"
+   },
+   {
+    "at": "2027-01-02T11:20:43+00:00",
+    "who": "qa",
+    "act": "back",
+    "n": 2,
+    "text": "The list of ten fixes is missing, and the page gives a false missed-shift alarm",
+    "to": "manager"
+   },
+   {
+    "at": "2027-01-02T11:20:43+00:00",
+    "who": "manager",
+    "act": "send",
+    "n": 1,
+    "text": "The list is written, the false alarm is gone and nine system faults are fixed",
+    "to": "qa",
+    "evidence": "paper_fund/audits.md"
    }
   ]
  }

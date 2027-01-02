@@ -6,7 +6,7 @@
   flow.py close ID WHO adopted|rejected|done "outcome"  last station only
   flow.py inbox WHO | status | check                    what waits for me | open jobs | exit 1 when something is stuck
 Stations in one set work in parallel. Nobody can skip a station or approve their own work, and nothing moves without evidence."""
-import sys, os, json, subprocess, datetime as dt
+import sys, os, json, subprocess, tempfile, fcntl, datetime as dt
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); FN = R + '/flow.json'
 PIPE = dict(
     close=[['data'], ['execution', 'news'], ['manager'], ['qa']],                 # every trading day: prices -> fills and news -> orders -> control
@@ -90,6 +90,7 @@ def record(J):
     return out
 
 def main(a):
+    if a[:1] and a[0] not in ('inbox', 'status', 'check'): global _LOCK; _LOCK = open(tempfile.gettempdir() + '/paper_fund_flow.lock', 'w'); fcntl.flock(_LOCK, fcntl.LOCK_EX)   # two robots may report at the same moment
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); J = load(); cmd = a[0]; opt = lambda k: a[a.index(k) + 1] if k in a else None
     if cmd == 'inbox':
         n = 0
@@ -130,6 +131,6 @@ def main(a):
             else: sys.exit(__doc__)
         j['events'].append(dict(at=now, who=w, act=cmd, n=n, text=t, **({'to': to} if to else {}), **({'evidence': ev} if ev else {}), **({'secs': int(opt('--secs'))} if opt('--secs') else {})))
         if cmd == 'back' and v['backs'] == 2: j['events'].append(dict(at=now, who=w, act='close', n=n, to='rejected', text='Rejected after three returns'))
-    json.dump(J, open(FN, 'w'), indent=1, ensure_ascii=False); print(j['id'], view(j)['st'], file=sys.stderr)
+    json.dump(J, open(FN + '.tmp', 'w'), indent=1, ensure_ascii=False); os.replace(FN + '.tmp', FN); print(j['id'], view(j)['st'], file=sys.stderr)
     subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/village.py', *vil], check=True)
 if __name__ == '__main__': main(sys.argv[1:])

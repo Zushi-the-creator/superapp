@@ -55,14 +55,14 @@ net = subprocess.run(['git', '-C', G, 'fetch', '-q', 'origin', BR]).returncode =
 chk(git('rev-parse', 'HEAD') == git('rev-parse', f'origin/{BR}'), 'everything is pushed', 'local and remote branches differ')
 sha = lambda b: hashlib.sha1(b).hexdigest()
 try:
-    V = 'https://robot-village.vercel.app/'; x = {f: requests.get(V + f, timeout=20) for f in ('', 'scene.js', 'robot.js')}; chk(all(r.ok for r in x.values()), 'public page answers', 'public page is down')
+    V = 'https://robot-village.vercel.app/'; x = {f: requests.get(V + f, timeout=20) for f in ('', 'scene.js', 'robot.js')}; chk(x[''].ok, 'public page answers', 'public page is down'); chk(all(r.ok for r in x.values()), 'all files of the public page answer', 'a file of the public page is missing: it waits for a deploy', 'WARN')
     chk(all(sha(r.content) == sha(open(f'{R}/village/{f or "index.html"}', 'rb').read()) for f, r in x.items()), 'public page runs the current code', 'public page runs older code than the repository', 'WARN')
     r = requests.get(f'https://raw.githubusercontent.com/Zushi-the-creator/superapp/{BR}/paper_fund/village/live.json', timeout=20).json(); chk(abs(age(r['updated']) - age(L['updated'])) < 1 / 48, 'public data is current', 'public data is behind by more than 30 minutes', 'WARN')
 except Exception as e: say('WARN', f'public page not checked: {type(e).__name__}')
 chk(not re.search(r'[\w.]+@[\w.]+\.\w+|[\u0590-\u05ff]', json.dumps(L, ensure_ascii=False)), 'public data: no e-mail, no Hebrew', 'public data holds an e-mail or Hebrew')
 # 6. engine tests
 if len(sys.argv) > 1:
-    D = sys.argv[1]; t = ('fund', 'fast', 'shadow', 'edge')
+    D = sys.argv[1]; t = ('fund', 'fast', 'shadow', 'edge', 'dispatch')
     with ThreadPoolExecutor(4) as X: res = list(X.map(lambda n: subprocess.run([sys.executable, f'{T}/test_{n}.py', D], capture_output=True, text=True, timeout=300), t))
     for n, r in zip(t, res): chk(r.returncode == 0 and 'ALL TESTS PASSED' in r.stdout, f'engine test {n}', f'engine test {n}: {(r.stderr or r.stdout)[-200:]}')
 print('VERDICT:', 'FAIL' if bad else 'PASS'); sys.exit(bool(bad))
