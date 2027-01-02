@@ -1,0 +1,22 @@
+W037 DESIGN, written 2027-01-02 BEFORE any result was computed.
+QUESTION: which long-only Kenneth French groups beat the market after the characteristic was published?
+SOURCE for the prior: McLean & Pontiff, J.Finance 71(1) 2016, 97 predictors: returns weaker after publication.
+PUBLICATION YEARS (test window = January of the following year to 2026-10):
+ size 1981 Banz JFE 9 | value 1985 Rosenberg-Reid-Lanstein JPM (sensitivity 1992 Fama-French JF) | momentum 1993 Jegadeesh-Titman JF 48
+ accruals 1996 Sloan Acc.Rev. 71 | variance 2006 Ang-Hodrick-Xing-Zhang JF 61 | net issuance 2008 Pontiff-Woodgate JF 63
+ investment 2008 Cooper-Gulen-Schill JF 63 | profitability 2013 Novy-Marx JFE 108
+ industries: holding one industry is not a published rule; split 1999 (Moskowitz-Grinblatt JF 54) is a convention, descriptive.
+ Two-way sorts: the LATER of the two years.
+GROUPS, value-weighted, every column of: Prior10, MExPrior25, MExVAR25, MExOP25, MExNI35, MExBMxOP32, MExOPxINV32, AC15, NI17, OP18, VAR15, Ind12, Ind49 = 310,
+ plus built from cells by cap weight: 5 size quintiles, 8 value (2 sizes x 4), 8 investment (2 x 4) = 21. TOTAL 331. Second panel: equal-weighted, same 331, counted as tests, never tradable.
+ Data gaps: up to 5% of test months filled with market return, more = not testable, listed. Before period: 1963-07 (or file start) to December of publication year.
+TURNOVER one-way per year, ASSUMED (French gives none): size .15 value .35 profitability .25 investment .70 issuance .50 accruals .80 momentum 3.0 variance 2.0 industry .05; two-way = sum.
+COST per side: .05%; smaller sizes ME3 .10 ME2 .25 ME1 .50, small half .25. Stress: double turnover cost.
+MAIN STATISTIC: alpha to the market at the group's own beta, monthly, after cost, before tax, Newey-West 6 lags. Secondary: raw excess.
+TAX 25% every December on the whole year's gain, losses carried; yardstick = same beta mix (beta x market + rest T-bill), same tax. Also market HELD, taxed at the end.
+LUCK: 1000 draws, blocks of 6 months of whole rows (all groups together), resampled inside the segments between test starts, alpha set to zero.
+ Bar = 95th percentile of the largest t. Also Benjamini-Hochberg 10% one-sided. Report expected number above t 1.65 and 2.0 by luck.
+SURVIVOR (all): t >= luck bar; BH 10%; after-tax > same-beta yardstick AND > market held; alpha > 0 in both halves of the test window; still >0 with double cost; not ME1/small-half.
+RANK: Spearman of before-alpha with after-alpha; p value from the same zero-alpha draws.
+POWER: years = (3.2 x residual vol / alpha)^2, and with alpha halved.
+CHECK: cells add up to the market; a planted alpha must be found, zero must not.

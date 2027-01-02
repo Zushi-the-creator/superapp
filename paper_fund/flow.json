@@ -1632,6 +1632,23 @@
     "who": "researcher",
     "act": "open",
     "text": "Which published rules still work after publication?"
+   },
+   {
+    "at": "2027-01-02T15:21:54+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "331 stock groups checked. None beats the market after publication beyond luck",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w037.py",
+    "secs": 150
+   },
+   {
+    "at": "2027-01-02T15:21:54+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Trying to break the sweep"
    }
   ]
  },
@@ -1685,6 +1702,20 @@
     "n": 1,
     "text": "History and live now share one filter",
     "to": "done"
+   }
+  ]
+ },
+ {
+  "id": "W040",
+  "kind": "idea",
+  "title": "More market risk instead of stock picking",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:21:54+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "More market risk instead of stock picking"
    }
   ]
  }

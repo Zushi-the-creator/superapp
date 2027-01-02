@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:17:51+00:00",
-   "found": "Leaving stocks when the yield curve inverts lost to a fixed mix of equal risk",
+   "at": "2027-01-02T15:21:54+00:00",
+   "found": "331 stock groups checked. None beats the market after publication beyond luck",
    "hist": [
+    {
+     "at": "2027-01-02T15:21:54+00:00",
+     "task": "Which published rules still work after publication?",
+     "text": "331 stock groups checked. None beats the market after publication beyond luck",
+     "secs": 150,
+     "job": "W037",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:17:50+00:00",
      "task": "Hold less when the market is stormy",
@@ -196,37 +205,28 @@
      "job": "W026",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:52:38+00:00",
-     "task": "How much must each strategy earn above XLK to win?",
-     "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
-     "secs": 291,
-     "job": "W025",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Which published stock groups still beat the market after they were published?"
+     "text": "Can more market risk beat XLK without any stock-picking skill?"
     }
    ],
-   "avg": 290,
-   "tasks": 14,
-   "first": 14,
+   "avg": 272,
+   "tasks": 15,
+   "first": 15,
    "waiting": [],
-   "since": "2027-01-02T15:17:51+00:00",
-   "task": "Which published rules still work after publication?",
-   "done": "2027-01-02T15:17:51+00:00"
+   "since": "2027-01-02T15:21:54+00:00",
+   "task": "More market risk instead of stock picking",
+   "done": "2027-01-02T15:21:54+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T15:18:21+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:21:54+00:00",
    "found": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
-   "since": "2027-01-02T15:18:21+00:00",
-   "task": "Does the 50% stop help or hurt?",
+   "since": "2027-01-02T15:21:54+00:00",
+   "task": "Trying to break the sweep",
    "done": "2027-01-02T15:18:21+00:00",
    "hist": [
     {
@@ -302,7 +302,12 @@
      "ok": null
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Test code changed since its last check"
+    }
+   ],
    "avg": 128,
    "tasks": 7,
    "first": 7,
@@ -695,12 +700,6 @@
      "ok": null
     },
     {
-     "at": "2027-01-02T11:21:12+00:00",
-     "task": "Checking the whole system: robots, rules, logic, connections",
-     "text": "Whole system checked: money, orders and ledger are right. Nine faults in waking robots and outages, all fixed",
-     "secs": null
-    },
-    {
      "at": "2027-01-02T11:20:43+00:00",
      "task": "Confirm the fixes and check the whole system",
      "text": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
@@ -735,6 +734,15 @@
      "job": "W002",
      "act": "close",
      "ok": null
+    },
+    {
+     "at": "2027-01-02T10:31:04+00:00",
+     "task": "Are all robots and shifts doing their job?",
+     "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
+     "secs": 434,
+     "job": "W002",
+     "act": "send",
+     "ok": true
     }
    ],
    "plan": [
@@ -743,13 +751,20 @@
      "text": "Tools or the page changed since its last check"
     }
    ],
-   "avg": 1702,
+   "avg": 1544,
    "tasks": 4,
    "first": 4,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:21:54+00:00",
+   "text": "331 stock groups checked. None beats the market after publication beyond luck",
+   "task": "Which published rules still work after publication?"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -1162,13 +1177,6 @@
    "at": "2027-01-02T11:29:00+00:00",
    "text": "No idea is proven better than XLK. The bonds and gold mix gets no shadow",
    "task": "Last attack on the rejected ideas"
-  },
-  {
-   "who": "qa",
-   "to": "manager",
-   "at": "2027-01-02T11:21:12+00:00",
-   "text": "Whole system checked: money, orders and ledger are right. Nine faults in waking robots and outages, all fixed",
-   "task": "Checking the whole system: robots, rules, logic, connections"
   }
  ],
  "research": [
@@ -1236,10 +1244,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1132,
+  "tests": 1794,
   "proven": 0
  },
- "updated": "2027-01-02T15:20:22+00:00",
+ "updated": "2027-01-02T15:21:54+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1312,12 +1320,12 @@
     {
      "who": "researcher",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1330,9 +1338,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:17:51+00:00",
-   "last": "Which published rules still work after publication?",
-   "by": "researcher",
+   "at": "2027-01-02T15:21:54+00:00",
+   "last": "Trying to break the sweep",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1354,6 +1362,37 @@
    "at": "2027-01-02T15:17:51+00:00",
    "last": "Record the opening spread of our stocks",
    "by": "execution",
+   "done": null
+  },
+  {
+   "id": "W040",
+   "kind": "idea",
+   "title": "More market risk instead of stock picking",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:21:54+00:00",
+   "last": "More market risk instead of stock picking",
+   "by": "researcher",
    "done": null
   },
   {
@@ -1473,8 +1512,9 @@
  ],
  "places": {},
  "feeds": {
-  "researcher": "coach",
-  "execution": "data"
+  "backtest": "researcher",
+  "execution": "data",
+  "researcher": "coach"
  },
  "waits": {}
 }

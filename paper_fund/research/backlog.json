@@ -342,7 +342,9 @@
   "value": 3,
   "task": "Which published stock groups still beat the market after they were published?",
   "why": "One broad, corrected sweep beats testing one idea at a time",
-  "made": "2027-01-02T15:17:51+00:00"
+  "made": "2027-01-02T15:17:51+00:00",
+  "done": "2027-01-02T15:21:54+00:00",
+  "result": "W037: nothing survives"
  },
  {
   "id": "I037",
@@ -351,5 +353,13 @@
   "task": "Ready by 2027-02-01: a stopped book gets a frozen score and its money is parked; plan.py, fund.py, hurdle.py, village.py and tests",
   "why": "W034 audit: a text change alone would sell the parked SPY again and credit it to the strategy",
   "made": "2027-01-02T15:18:21+00:00"
+ },
+ {
+  "id": "I038",
+  "who": "researcher",
+  "value": 3,
+  "task": "Can more market risk beat XLK without any stock-picking skill?",
+  "why": "No skill is proven; risk is the other source of return",
+  "made": "2027-01-02T15:21:54+00:00"
  }
 ]
