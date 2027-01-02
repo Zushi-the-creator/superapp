@@ -132,5 +132,9 @@ def main(a):
         j['events'].append(dict(at=now, who=w, act=cmd, n=n, text=t, **({'to': to} if to else {}), **({'evidence': ev} if ev else {}), **({'secs': int(opt('--secs'))} if opt('--secs') else {})))
         if cmd == 'back' and v['backs'] == 2: j['events'].append(dict(at=now, who=w, act='close', n=n, to='rejected', text='Rejected after three returns'))
     json.dump(J, open(FN + '.tmp', 'w'), indent=1, ensure_ascii=False); os.replace(FN + '.tmp', FN); print(j['id'], view(j)['st'], file=sys.stderr)
+    # A robot that handed over one job but already works on another stays at work: the handover must not put it to rest.
+    for x in [v for v in vil if '=rest:' in v]:
+        k = x.split('=')[0]; o = next((y for y in reversed(J) if not (z := view(y))['done'] and z['at'](k, 'work') is not None), None)
+        if o: vil[vil.index(x)] = f"{k}=work:{o['title']}"
     subprocess.run([sys.executable, os.path.dirname(os.path.abspath(__file__)) + '/village.py', *vil], check=True)
 if __name__ == '__main__': main(sys.argv[1:])

@@ -130,8 +130,8 @@
    "done": "2027-01-02T14:37:48+00:00"
   },
   "researcher": {
-   "state": "rest",
-   "at": "2027-01-02T14:37:48+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:38:19+00:00",
    "found": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
    "hist": [
     {
@@ -175,7 +175,7 @@
    "tasks": 2,
    "first": 2,
    "waiting": [],
-   "since": "2027-01-02T14:37:48+00:00",
+   "since": "2027-01-02T14:38:19+00:00",
    "task": "Does insider buying predict returns?",
    "done": "2027-01-02T14:37:48+00:00"
   },
@@ -239,7 +239,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Check the chance model of the stock list on dates it never saw"
+     "text": "Test code changed since its last check"
     }
    ],
    "avg": 2581,
@@ -360,12 +360,12 @@
    "done": "2027-01-02T11:29:00+00:00"
   },
   "news": {
-   "state": "rest",
-   "at": "2027-01-02T14:34:09+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:37:58+00:00",
    "found": "Paused, usage limit",
-   "since": "2027-01-02T14:34:09+00:00",
+   "since": "2027-01-02T14:37:58+00:00",
    "task": "Does avoiding earnings dates really help?",
-   "done": "2027-01-02T14:34:09+00:00",
+   "done": "2027-01-02T14:37:58+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:56:50+00:00",
@@ -537,13 +537,22 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T14:35:43+00:00",
-   "state": "work",
-   "at": "2027-01-02T14:35:43+00:00",
+   "since": "2027-01-02T14:37:58+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:37:58+00:00",
    "task": "Confirming the fixes of the village page",
-   "found": "Paused, usage limit",
-   "done": "2027-01-02T14:34:09+00:00",
+   "found": "All ten fixes of the page are confirmed",
+   "done": "2027-01-02T14:37:58+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:37:58+00:00",
+     "task": "Confirming the fixes of the village page",
+     "text": "All ten fixes of the page are confirmed",
+     "secs": 9726,
+     "job": "W011",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:21:12+00:00",
      "task": "Checking the whole system: robots, rules, logic, connections",
@@ -605,16 +614,23 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Tools or the page changed since its last check"
+     "text": "Weekly check of all robots and shifts"
     }
    ],
-   "avg": 386,
+   "avg": 1943,
    "tasks": 2,
    "first": 2,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T14:37:58+00:00",
+   "text": "All ten fixes of the page are confirmed",
+   "task": "Confirming the fixes of the village page"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -1020,7 +1036,7 @@
   "vs_xlk": null,
   "vs_spy": null,
   "best_name": "Switch",
-  "best_note": "26 to 28% a year against 19.8% for XLK. Could lose half",
+  "best_note": "26 to 28% a year against 19.8% for XLK. Could be luck, and could lose half",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
@@ -1028,7 +1044,7 @@
   "tests": 933,
   "proven": 0
  },
- "updated": "2027-01-02T14:37:48+00:00",
+ "updated": "2027-01-02T14:38:19+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1093,32 +1109,6 @@
  ],
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
-  {
-   "id": "W011",
-   "kind": "fault",
-   "title": "Is everything on the village page correct?",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "qa",
-     "n": 2,
-     "s": "work"
-    }
-   ],
-   "at": "2027-01-02T11:55:52+00:00",
-   "last": "Confirming the fixes of the village page",
-   "by": "qa",
-   "done": null
-  },
   {
    "id": "W013",
    "kind": "idea",
@@ -1276,6 +1266,32 @@
    "done": "done"
   },
   {
+   "id": "W011",
+   "kind": "fault",
+   "title": "Is everything on the village page correct?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "qa",
+     "n": 2,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:37:58+00:00",
+   "last": "All ten fixes of the page are confirmed",
+   "by": "qa",
+   "done": "done"
+  },
+  {
    "id": "W010",
    "kind": "finding",
    "title": "Can nine strategies tell us which one is best?",
@@ -1295,41 +1311,15 @@
    "last": "Accepted: no ranking of strategies before there is enough data",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W009",
-   "kind": "review",
-   "title": "Can our forecasts show real skill?",
-   "steps": [
-    {
-     "who": "coach",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 2,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T11:08:01+00:00",
-   "last": "The score runs as a monthly screen. It is not proof of skill",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "qa": "manager",
-  "backtest": "lab"
+  "backtest": "lab",
+  "news": "manager",
+  "researcher": "coach"
  },
  "waits": {
-  "manager": "qa",
   "lab": "backtest"
  }
 }
