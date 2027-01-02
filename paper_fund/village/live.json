@@ -222,13 +222,22 @@
    "done": "2027-01-02T15:17:51+00:00"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T15:17:51+00:00",
-   "found": "Same numbers on a rerun. No timing skill",
-   "since": "2027-01-02T15:16:17+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:18:21+00:00",
+   "found": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
+   "since": "2027-01-02T15:18:21+00:00",
    "task": "Does the 50% stop help or hurt?",
-   "done": "2027-01-02T15:15:30+00:00",
+   "done": "2027-01-02T15:18:21+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:18:21+00:00",
+     "task": "Checking the 12 cells",
+     "text": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
+     "secs": 124,
+     "job": "W034",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:17:51+00:00",
      "task": "Rerunning the script",
@@ -291,19 +300,10 @@
      "job": "W026",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T14:58:49+00:00",
-     "task": "Checking three results",
-     "text": "Confirmed: tax delay adds too little",
-     "secs": 370,
-     "job": "W021",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [],
-   "avg": 169,
+   "avg": 128,
    "tasks": 7,
    "first": 7,
    "waiting": []
@@ -350,12 +350,7 @@
      "ok": true
     }
    ],
-   "plan": [
-    {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "Shadow-test Switch held 105 to 135 days beside 90, rule written before the first buy"
-    }
-   ],
+   "plan": [],
    "avg": 2584,
    "tasks": 4,
    "first": 4,
@@ -494,11 +489,11 @@
    "waiting": []
   },
   "data": {
-   "state": "rest",
-   "at": "2027-01-02T15:05:15+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:18:21+00:00",
    "found": "No source of analyst targets clearly allows robots",
-   "since": "2027-01-02T15:05:15+00:00",
-   "task": "A permitted source for analyst targets",
+   "since": "2027-01-02T15:18:21+00:00",
+   "task": "Same stock-name filter for history and live",
    "done": "2027-01-02T15:05:15+00:00",
    "hist": [
     {
@@ -733,7 +728,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Weekly check of all robots and shifts"
+     "text": "Tools or the page changed since its last check"
     }
    ],
    "avg": 1950,
@@ -743,6 +738,13 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:18:21+00:00",
+   "text": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
+   "task": "Does the 50% stop help or hurt?"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1155,13 +1157,6 @@
    "at": "2027-01-02T11:20:43+00:00",
    "text": "Returned: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
    "task": "Checking the whole system: robots, rules, logic, connections"
-  },
-  {
-   "who": "manager",
-   "to": "qa",
-   "at": "2027-01-02T11:08:01+00:00",
-   "text": "All ten page faults are fixed. Please check again",
-   "task": "Decide how the score is used"
   }
  ],
  "research": [
@@ -1232,7 +1227,7 @@
   "tests": 1132,
   "proven": 0
  },
- "updated": "2027-01-02T15:17:51+00:00",
+ "updated": "2027-01-02T15:18:21+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1298,37 +1293,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W034",
-   "kind": "idea",
-   "title": "Does the 50% stop help or hurt?",
-   "steps": [
-    {
-     "who": "lab",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "work"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "todo"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:16:17+00:00",
-   "last": "Checking the 12 cells",
-   "by": "backtest",
-   "done": null
-  },
-  {
    "id": "W037",
    "kind": "idea",
    "title": "Which published rules still work after publication?",
@@ -1378,6 +1342,27 @@
    "at": "2027-01-02T15:17:51+00:00",
    "last": "Record the opening spread of our stocks",
    "by": "execution",
+   "done": null
+  },
+  {
+   "id": "W039",
+   "kind": "finding",
+   "title": "Same stock-name filter for history and live",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:18:21+00:00",
+   "last": "Same stock-name filter for history and live",
+   "by": "data",
    "done": null
   },
   {
@@ -1443,6 +1428,37 @@
    "done": "rejected"
   },
   {
+   "id": "W034",
+   "kind": "idea",
+   "title": "Does the 50% stop help or hurt?",
+   "steps": [
+    {
+     "who": "lab",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:18:21+00:00",
+   "last": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
+   "by": "backtest",
+   "done": "rejected"
+  },
+  {
    "id": "W033",
    "kind": "idea",
    "title": "A new rule on data with no missing companies",
@@ -1472,36 +1488,12 @@
    "last": "Same numbers on a rerun. It lost to the market after publication",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W032",
-   "kind": "finding",
-   "title": "Check every tool changed today",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:17:50+00:00",
-   "last": "All five fixed, tests pass",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "backtest": "lab",
   "researcher": "coach",
   "execution": "data"
  },
- "waits": {
-  "lab": "backtest"
- }
+ "waits": {}
 }

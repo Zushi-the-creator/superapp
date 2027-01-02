@@ -25,7 +25,9 @@
   "value": 1,
   "task": "Test holding 60, 90 and 120 sessions for Switch",
   "why": "Hold length of Switch rests on one old test",
-  "made": "2027-01-02T10:57:36+00:00"
+  "made": "2027-01-02T10:57:36+00:00",
+  "done": "2027-01-02T15:18:21+00:00",
+  "result": "Answered by the auditor in E031: 18 horizons, nothing proven"
  },
  {
   "id": "I004",
@@ -262,7 +264,9 @@
   "value": 2,
   "task": "Shadow-test Switch held 105 to 135 days beside 90, rule written before the first buy",
   "why": "The auditor found a plateau there, unproven on 13 rounds",
-  "made": "2027-01-02T15:02:27+00:00"
+  "made": "2027-01-02T15:02:27+00:00",
+  "done": "2027-01-02T15:18:21+00:00",
+  "result": "Dropped: 13 rounds in 11 years, a shadow test could not decide for decades (E032)"
  },
  {
   "id": "I029",
@@ -337,5 +341,13 @@
   "task": "Which published stock groups still beat the market after they were published?",
   "why": "One broad, corrected sweep beats testing one idea at a time",
   "made": "2027-01-02T15:17:51+00:00"
+ },
+ {
+  "id": "I037",
+  "who": "execution",
+  "value": 2,
+  "task": "Ready by 2027-02-01: a stopped book gets a frozen score and its money is parked; plan.py, fund.py, hurdle.py, village.py and tests",
+  "why": "W034 audit: a text change alone would sell the parked SPY again and credit it to the strategy",
+  "made": "2027-01-02T15:18:21+00:00"
  }
 ]

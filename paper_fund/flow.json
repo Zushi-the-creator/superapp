@@ -1532,6 +1532,14 @@
     "act": "accept",
     "n": 1,
     "text": "Checking the 12 cells"
+   },
+   {
+    "at": "2027-01-02T15:18:21+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
+    "to": "rejected"
    }
   ]
  },
@@ -1638,6 +1646,20 @@
     "who": "execution",
     "act": "open",
     "text": "Record the opening spread of our stocks"
+   }
+  ]
+ },
+ {
+  "id": "W039",
+  "kind": "finding",
+  "title": "Same stock-name filter for history and live",
+  "who": "data",
+  "events": [
+   {
+    "at": "2027-01-02T15:18:21+00:00",
+    "who": "data",
+    "act": "open",
+    "text": "Same stock-name filter for history and live"
    }
   ]
  }
