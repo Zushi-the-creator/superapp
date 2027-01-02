@@ -159,7 +159,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Extend the XLK 60, bonds 20, gold 20 mix back to 1975 and start it as a shadow without money"
+     "text": "Find a new idea that moves differently from XLK; the XLK, bonds and gold mix is closed"
     }
    ],
    "avg": 419,
@@ -271,12 +271,30 @@
    "done": "2027-01-02T11:03:27+00:00"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T11:25:11+00:00",
-   "found": "Chance model and forecast score attacked, six faults found",
-   "since": "2027-01-02T11:25:11+00:00",
+   "state": "rest",
+   "at": "2027-01-02T11:29:00+00:00",
+   "found": "Entering in steps has no proven gain in return or risk",
+   "since": "2027-01-02T11:29:00+00:00",
    "task": "Last attack on the rejected ideas",
    "hist": [
+    {
+     "at": "2027-01-02T11:29:00+00:00",
+     "task": "Last attack on the rejected ideas",
+     "text": "No idea is proven better than XLK. The bonds and gold mix gets no shadow",
+     "secs": 229,
+     "job": "W003",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T11:29:00+00:00",
+     "task": "Last attack on the rejected ideas",
+     "text": "Entering in steps has no proven gain in return or risk",
+     "secs": 229,
+     "job": "W004",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:08:01+00:00",
      "task": "Attack the percentile score",
@@ -308,11 +326,11 @@
      "text": "Find a rule that moves differently from the others to replace Monthly in February"
     }
    ],
-   "avg": 156,
+   "avg": 185,
    "tasks": 2,
    "first": 2,
    "waiting": [],
-   "done": "2027-01-02T11:08:02+00:00"
+   "done": "2027-01-02T11:29:00+00:00"
   },
   "news": {
    "state": "rest",
@@ -563,6 +581,20 @@
   }
  },
  "log": [
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T11:29:00+00:00",
+   "text": "Entering in steps has no proven gain in return or risk",
+   "task": "Last attack on the rejected ideas"
+  },
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T11:29:00+00:00",
+   "text": "No idea is proven better than XLK. The bonds and gold mix gets no shadow",
+   "task": "Last attack on the rejected ideas"
+  },
   {
    "who": "qa",
    "to": "manager",
@@ -920,7 +952,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:25:11+00:00",
+ "updated": "2027-01-02T11:29:00+00:00",
  "books": [
   {
    "name": "Mix",
@@ -985,68 +1017,6 @@
  ],
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
-  {
-   "id": "W003",
-   "kind": "idea",
-   "title": "Is there a strategy that beats XLK after costs and tax?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T11:25:11+00:00",
-   "last": "Last attack on the rejected ideas",
-   "by": "redteam",
-   "done": null
-  },
-  {
-   "id": "W004",
-   "kind": "idea",
-   "title": "Does entering in steps reduce luck in the start date?",
-   "steps": [
-    {
-     "who": "lab",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T11:25:11+00:00",
-   "last": "Last attack on the rejected ideas",
-   "by": "redteam",
-   "done": null
-  },
   {
    "id": "W011",
    "kind": "fault",
@@ -1187,13 +1157,8 @@
  "places": {
   "manager": "qa"
  },
- "feeds": {
-  "redteam": "backtest"
- },
+ "feeds": {},
  "waits": {
-  "researcher": "redteam",
-  "backtest": "redteam",
-  "lab": "redteam",
   "manager": "qa"
  }
 }

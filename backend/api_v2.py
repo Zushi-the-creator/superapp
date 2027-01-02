@@ -36,7 +36,7 @@ from atlas_v2.regime import RegimeDetector
 
 router = APIRouter(prefix="/api/v2", tags=["V2 Dashboard"])
 
-FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
 # Shared state
 _position_mgr = PositionManager(db_path=os.path.join(os.path.dirname(__file__), "data", "positions.db"))

@@ -60,7 +60,7 @@ class MomentumSignal:
 class MomentumScanner:
     """Scan for momentum breakout opportunities."""
 
-    FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+    FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
     def __init__(self):
         self.cache = DataCache()

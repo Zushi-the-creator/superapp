@@ -8,7 +8,7 @@ import feedparser
 from bs4 import BeautifulSoup
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
-FINNHUB_TOKEN = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+FINNHUB_TOKEN = os.environ.get("FINNHUB_API_KEY", "")
 ANALYST_TICKERS = ["TER", "GD"]
 QUOTE_TICKERS = ["COHR", "ALB", "GOOGL", "BE", "LRCX"]
 

@@ -34,7 +34,7 @@ DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'stoc
 TIINGO_KEY = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
 POLYGON_KEY = os.environ.get("POLYGON_API_KEY", "")
 FMP_KEY = os.environ.get("FMP_API_KEY", "")
-FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
 
 class DataCache:

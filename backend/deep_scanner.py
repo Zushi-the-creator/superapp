@@ -550,7 +550,7 @@ class DeepScanner:
             pass
         return None
 
-    FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+    FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
     async def phase3_validate(self, results: List[ScanResult],
                               top_n: int = 15) -> List[ScanResult]:

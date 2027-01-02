@@ -83,7 +83,7 @@ class HoldingCheck:
     signal: str = ""  # BUY_ZONE, HOLD, SELL, CAUTION
 
 
-FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "d5ed7a9r01qjckl3djkgd5ed7a9r01qjckl3djl0")
+FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")
 
 
 async def _get_quote(session, ticker: str) -> Optional[Dict]:
