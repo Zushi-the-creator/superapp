@@ -989,6 +989,15 @@
     "who": "lab",
     "act": "open",
     "text": "Does the volatility limit on momentum help?"
+   },
+   {
+    "at": "2027-01-02T14:48:43+00:00",
+    "who": "lab",
+    "act": "send",
+    "n": 0,
+    "text": "The volatility limit has no measurable effect. It stays",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w022_grid.py"
    }
   ]
  },

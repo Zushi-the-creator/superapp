@@ -1,0 +1,7 @@
+I002 grid, written before any result. Sat Jan  2 14:47:25 UTC 2027
+ATR limit {8,10,12,15,20,none} x rule {momB = 12-1 momentum (rule B), momV = momentum/vol (monthly)} x hold {21,90}; top 10, top-600 universe = 24 cells.
+Main comparison: none minus 15, paired by signal date, 4 pairs. Cost 0.05% a side, signal close i, buy open i+1, sell open i+1+h.
+Selection: signal from 2016-01, EXIT before 2022-01-01. Validation: signal from 2022-01-01. Score of a limit = median of the adjacent limits, itself excluded.
+t: blocks of 2 calendar months (h21), half-years (h90). Change only if neighbour median better in selection AND same sign in validation AND validation t>2.
+Extra checks (counted): momB top 5 h90 (none, 15) 2 cells; adjusted price>=15/10 filter on 4 pairs 8 cells; DANGER-only split of the same cells. Total 34.
+ATR proxy: 14-day mean of range over {open, close, previous close} / close, times k calibrated on real OHLC bars.
