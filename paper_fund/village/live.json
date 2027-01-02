@@ -324,7 +324,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Test the 15% ATR limit of the momentum rule against no limit"
+     "text": "Test holding 60, 90 and 120 sessions for Switch"
     }
    ],
    "avg": 3306,
@@ -602,10 +602,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T14:37:58+00:00",
-   "state": "rest",
-   "at": "2027-01-02T14:37:58+00:00",
-   "task": "Confirming the fixes of the village page",
+   "since": "2027-01-02T14:48:47+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:48:47+00:00",
+   "task": "Is everything ready for the first trading day?",
    "found": "All ten fixes of the page are confirmed",
    "done": "2027-01-02T14:37:58+00:00",
    "hist": [
@@ -1179,7 +1179,7 @@
   "tests": 995,
   "proven": 0
  },
- "updated": "2027-01-02T14:48:43+00:00",
+ "updated": "2027-01-02T14:48:47+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1328,6 +1328,27 @@
    "done": null
   },
   {
+   "id": "W024",
+   "kind": "finding",
+   "title": "Is everything ready for the first trading day?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:48:47+00:00",
+   "last": "Is everything ready for the first trading day?",
+   "by": "qa",
+   "done": null
+  },
+  {
    "id": "W020",
    "kind": "idea",
    "title": "Do companies that buy back shares do better?",
@@ -1446,7 +1467,8 @@
   "lab": "backtest"
  },
  "feeds": {
-  "researcher": "coach"
+  "researcher": "coach",
+  "qa": "execution"
  },
  "waits": {
   "lab": "backtest"
