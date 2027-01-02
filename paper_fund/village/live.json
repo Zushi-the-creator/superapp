@@ -3,11 +3,29 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T15:00:47+00:00",
-   "task": "Writing the end dates into the rules",
-   "since": "2027-01-02T15:00:47+00:00",
-   "found": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
+   "at": "2027-01-02T15:05:15+00:00",
+   "task": "Deciding what the revision book does",
+   "since": "2027-01-02T15:05:15+00:00",
+   "found": "Analyst revisions stays in XLK, shown as not tested",
    "hist": [
+    {
+     "at": "2027-01-02T15:05:15+00:00",
+     "task": "Deciding what the revision book does",
+     "text": "Analyst revisions stays in XLK, shown as not tested",
+     "secs": 0,
+     "job": "W029",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T15:04:48+00:00",
+     "task": "Fixing the definitions in the rules",
+     "text": "Definitions fixed before the first buy. It runs every night",
+     "secs": 0,
+     "job": "W028",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:00:47+00:00",
      "task": "Writing the end dates into the rules",
@@ -61,24 +79,6 @@
      "job": "W015",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T11:32:15+00:00",
-     "task": "Reading the result",
-     "text": "Not finished. The rest waits for a new data key",
-     "secs": 0,
-     "job": "W012",
-     "act": "close",
-     "ok": null
-    },
-    {
-     "at": "2027-01-02T11:20:43+00:00",
-     "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
-     "text": "The list is written, the false alarm is gone and nine system faults are fixed",
-     "secs": 0,
-     "job": "W011",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
@@ -127,13 +127,22 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T15:00:47+00:00"
+   "done": "2027-01-02T15:05:15+00:00"
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:02:17+00:00",
-   "found": "No new source is worth recording. Two sites we read do not allow robots, so we stopped",
+   "at": "2027-01-02T15:05:16+00:00",
+   "found": "Wider baskets do not help. The edge fades as fast as the noise",
    "hist": [
+    {
+     "at": "2027-01-02T15:05:15+00:00",
+     "task": "Would wider baskets show sooner what works?",
+     "text": "Wider baskets do not help. The edge fades as fast as the noise",
+     "secs": 289,
+     "job": "W030",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:02:16+00:00",
      "task": "Which data must we start recording on Monday?",
@@ -196,37 +205,28 @@
      "job": "W017",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T14:36:50+00:00",
-     "task": "Find a strategy that earns when XLK does not",
-     "text": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
-     "secs": 9658,
-     "job": "W013",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Would wider baskets show sooner whether a rule works?"
+     "text": "How should money be split when no strategy is proven?"
     }
    ],
-   "avg": 1377,
-   "tasks": 9,
-   "first": 9,
+   "avg": 206,
+   "tasks": 10,
+   "first": 10,
    "waiting": [],
-   "since": "2027-01-02T15:02:17+00:00",
-   "task": "Would wider baskets show sooner what works?",
-   "done": "2027-01-02T15:02:16+00:00"
+   "since": "2027-01-02T15:05:16+00:00",
+   "task": "How should money be split when nothing is proven?",
+   "done": "2027-01-02T15:05:15+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T15:02:39+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:05:15+00:00",
    "found": "Power arithmetic recomputed and right. Nothing worth recording",
-   "since": "2027-01-02T15:02:39+00:00",
-   "task": "Which data must we start recording on Monday?",
+   "since": "2027-01-02T15:05:15+00:00",
+   "task": "Checking the basket width test",
    "done": "2027-01-02T15:02:39+00:00",
    "hist": [
     {
@@ -485,13 +485,22 @@
    "waiting": []
   },
   "data": {
-   "state": "work",
-   "at": "2027-01-02T15:02:17+00:00",
-   "found": "A second source matches prices to the cent, for the newest days only",
-   "since": "2027-01-02T15:02:17+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:05:15+00:00",
+   "found": "No source of analyst targets clearly allows robots",
+   "since": "2027-01-02T15:05:15+00:00",
    "task": "A permitted source for analyst targets",
-   "done": "2027-01-02T14:52:39+00:00",
+   "done": "2027-01-02T15:05:15+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:05:15+00:00",
+     "task": "A permitted source for analyst targets",
+     "text": "No source of analyst targets clearly allows robots",
+     "secs": 122,
+     "job": "W029",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:52:38+00:00",
      "task": "A second price source if the first one fails",
@@ -532,26 +541,35 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Record analyst targets weekly from a source that allows it"
+     "text": "Find out which price history of SUPN is right"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
      "text": "Bring the closing prices and refuse partial data"
     }
    ],
-   "avg": 350,
-   "tasks": 4,
-   "first": 4,
+   "avg": 305,
+   "tasks": 5,
+   "first": 5,
    "waiting": []
   },
   "execution": {
-   "state": "work",
-   "at": "2027-01-02T14:58:49+00:00",
-   "found": "77 of 77 orders are right. Seven rare-day gaps found, all fixed",
-   "since": "2027-01-02T14:58:49+00:00",
+   "state": "rest",
+   "at": "2027-01-02T15:04:48+00:00",
+   "found": "Each book can now be measured against SPY at the same risk. The test with a known answer passes",
+   "since": "2027-01-02T15:04:48+00:00",
    "task": "Measure each book against SPY at the same risk",
-   "done": "2027-01-02T11:17:07+00:00",
+   "done": "2027-01-02T15:04:48+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:04:48+00:00",
+     "task": "Measure each book against SPY at the same risk",
+     "text": "Each book can now be measured against SPY at the same risk. The test with a known answer passes",
+     "secs": 223,
+     "job": "W028",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "Is our trading cost of 0.05% realistic?",
@@ -581,9 +599,9 @@
      "text": "Recompute every trade"
     }
    ],
-   "avg": 258,
-   "tasks": 2,
-   "first": 2,
+   "avg": 247,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   },
   "coach": {
@@ -716,6 +734,41 @@
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:05:15+00:00",
+   "text": "Wider baskets do not help. The edge fades as fast as the noise",
+   "task": "Would wider baskets show sooner what works?"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:05:15+00:00",
+   "text": "Analyst revisions stays in XLK, shown as not tested",
+   "task": "Deciding what the revision book does"
+  },
+  {
+   "who": "data",
+   "to": "manager",
+   "at": "2027-01-02T15:05:15+00:00",
+   "text": "No source of analyst targets clearly allows robots",
+   "task": "A permitted source for analyst targets"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T15:04:48+00:00",
+   "text": "Definitions fixed before the first buy. It runs every night",
+   "task": "Fixing the definitions in the rules"
+  },
+  {
+   "who": "execution",
+   "to": "manager",
+   "at": "2027-01-02T15:04:48+00:00",
+   "text": "Each book can now be measured against SPY at the same risk. The test with a known answer passes",
+   "task": "Measure each book against SPY at the same risk"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1100,41 +1153,6 @@
    "at": "2027-01-02T10:54:06+00:00",
    "text": "A free backup source matches 1,106 of 1,106 recent prices. Only XLK is missing from it",
    "task": "A backup price source in case Yahoo blocks us"
-  },
-  {
-   "who": "redteam",
-   "to": "manager",
-   "at": "2027-01-02T10:52:02+00:00",
-   "text": "Nine strategies cannot show the best one within 12 months: luck alone gives a lead of 34 points",
-   "task": "Can nine strategies tell us which one is best?"
-  },
-  {
-   "who": "coach",
-   "to": "redteam",
-   "at": "2027-01-02T10:52:02+00:00",
-   "text": "A percentile score against 1,000 random baskets is ready. It needs about 48 finished baskets",
-   "task": "Can our forecasts show real skill?"
-  },
-  {
-   "who": "execution",
-   "to": "manager",
-   "at": "2027-01-02T10:52:02+00:00",
-   "text": "0.05% is fair in the opening auction, but the Daily book has no room for more",
-   "task": "Is our trading cost of 0.05% realistic?"
-  },
-  {
-   "who": "backtest",
-   "to": "manager",
-   "at": "2027-01-02T10:52:02+00:00",
-   "text": "Missing delisted stocks cut Switch from 28.3% to 25-28% a year. Its lead rests on 10 names",
-   "task": "How much do missing delisted stocks inflate our backtests?"
-  },
-  {
-   "who": "lab",
-   "to": "backtest",
-   "at": "2027-01-02T10:52:02+00:00",
-   "text": "Entering in steps does not raise returns, it only narrows start-day luck",
-   "task": "Does entering in steps reduce luck in the start date?"
   }
  ],
  "research": [
@@ -1202,10 +1220,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1022,
+  "tests": 1097,
   "proven": 0
  },
- "updated": "2027-01-02T15:02:39+00:00",
+ "updated": "2027-01-02T15:05:16+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1271,51 +1289,40 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W028",
-   "kind": "finding",
-   "title": "Measure each book against SPY at the same risk",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:58:49+00:00",
-   "last": "Measure each book against SPY at the same risk",
-   "by": "execution",
-   "done": null
-  },
-  {
-   "id": "W029",
-   "kind": "finding",
-   "title": "A permitted source for analyst targets",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T15:02:16+00:00",
-   "last": "A permitted source for analyst targets",
-   "by": "data",
-   "done": null
-  },
-  {
    "id": "W030",
    "kind": "idea",
    "title": "Would wider baskets show sooner what works?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "work"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T15:05:15+00:00",
+   "last": "Checking the basket width test",
+   "by": "backtest",
+   "done": null
+  },
+  {
+   "id": "W031",
+   "kind": "idea",
+   "title": "How should money be split when nothing is proven?",
    "steps": [
     {
      "who": "researcher",
@@ -1338,10 +1345,52 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:02:17+00:00",
-   "last": "Would wider baskets show sooner what works?",
+   "at": "2027-01-02T15:05:16+00:00",
+   "last": "How should money be split when nothing is proven?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W029",
+   "kind": "finding",
+   "title": "A permitted source for analyst targets",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:05:15+00:00",
+   "last": "Analyst revisions stays in XLK, shown as not tested",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W028",
+   "kind": "finding",
+   "title": "Measure each book against SPY at the same risk",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:04:48+00:00",
+   "last": "Definitions fixed before the first buy. It runs every night",
+   "by": "manager",
+   "done": "adopted"
   },
   {
    "id": "W027",
@@ -1404,63 +1453,11 @@
    "last": "Confirmed: no proven edge from holding a year or two. Switch stays at 90 days",
    "by": "backtest",
    "done": "rejected"
-  },
-  {
-   "id": "W025",
-   "kind": "idea",
-   "title": "How much must each strategy earn above XLK to win?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:00:47+00:00",
-   "last": "Daily and Weekly panic leave the live books on 1 April, whatever the result",
-   "by": "manager",
-   "done": "adopted"
-  },
-  {
-   "id": "W024",
-   "kind": "finding",
-   "title": "Is everything ready for the first trading day?",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:54:29+00:00",
-   "last": "All fixes made. Ready for the first trading day",
-   "by": "manager",
-   "done": "done"
   }
  ],
  "places": {},
  "feeds": {
-  "execution": "data",
+  "backtest": "researcher",
   "researcher": "coach"
  },
  "waits": {}

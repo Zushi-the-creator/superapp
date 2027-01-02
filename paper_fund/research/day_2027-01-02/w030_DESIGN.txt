@@ -1,0 +1,8 @@
+W030 design, written before any result. 2027-01-02.
+Rules (signals.py) at one fixed hold each: mom252 h21, mom252_over_vol h5, high52 h21 (stands in for the 90-day breakout book), rev5 h1, volspike_down h5.
+Widths 10,20,40,60,100. Three measures: RAW basket minus equal-weight 600; BETA basket minus (its mean trailing 252d beta x universe); SECTOR basket minus mean return of each pick's sector (today's Finviz labels; no label -> universe) . 5x5x3 = 75 cells.
+Top 600 by 63d dollar volume, signal close i, buy open i+1, sell open i+1+h, every start day. Costs cancel in RAW as in shadow.py; net of 0.12% a trade is shown separately.
+t: calendar-month means (2-month blocks for h21). IR = t / sqrt(years). Months for t=2 with 80% power = 12*(2.8/IR)^2.
+SELECT: in each measure, the width with the highest IR averaged over the 5 rules, 2016-2021. CHECK once: same width against 10 names, 2022-2026, month-block bootstrap of the IR gap.
+PASS (add rows): gap > 0 in both periods, and bootstrap 5th percentile > 0 in 2022-2026. Otherwise propose at most a recording change, labelled unproven.
+French cross-check: momentum deciles, value-weighted, top 1, 2, 3, 5 deciles minus mean of 10; 1963-94, 1995-2015, 2016-21, 2022-latest; raw and beta-hedged.

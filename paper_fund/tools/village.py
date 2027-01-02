@@ -38,10 +38,14 @@ for v in path: pk = max(pk, v); dd = min(dd, v / pk - 1)
 W = json.load(open(f'{R}/us_universe.json')) if os.path.exists(f'{R}/us_universe.json') else {}; ret = (value / start - 1) * 100; top = max((b for b in mb if b != 'random'), key=lambda b: mb[b]['pct_after_tax']) if T and mb else None
 n = re.search(r'TESTS=(\d+)', open(f'{R}/experiments.md', encoding='utf8').read()); d0 = min((o['signal'] for o in P['orders']), default=None)
 # The benchmarks are shown as if sold and taxed today, so the books must be too: 25% of each book's net unrealized gain comes off as well.
+import ledger
+def sold_tax(S, gain):
+    bk = ledger.book(P); y = M['asof'][:4]; done = sum(bk[s]['realized'] for s in S); bk[S[0]]['year'][y] = bk[S[0]]['year'].get(y, 0) + gain - done
+    return ledger.tax_owed(bk, S)
 liq = {}
 for b, S in P['books'].items():
     cap = sum(P['start_capital'][s] for s in S)
-    if b in mb: paid = sum(t['price'] for t in T if t['side'] == 'TAX' and t['sleeve'] in S); liq[b] = mb[b]['value'] - max(0, .25 * max(0, mb[b]['value'] + paid - cap) - paid)   # realized and unrealized results are netted
+    if b in mb: paid = sum(t['price'] for t in T if t['side'] == 'TAX' and t['sleeve'] in S); liq[b] = mb[b]['value'] - sold_tax(S, mb[b]['value'] + paid - cap)   # as if everything were sold today, by the engine's own tax rules
     else: liq[b] = cap
 lret = (sum(liq.values()) / start - 1) * 100
 L['money'] = dict(started=bool(T), asof=M['asof'], books=len(P['books']), value=round(value, 2), invested=round(M['total'] - cash, 2), cash=round(cash, 2), planned=sum(o.get('budget') or 0 for o in P['orders'] if o['side'] == 'BUY'), positions=sum(q > 0 for q in pos.values()), orders=len(P['orders']), profit=round(value - start, 2), ret=round(ret, 3), day=None if day is None else round(day, 2), day_from=(E[-2]['date'] if len(E) > 1 else None), day_pct=None if day is None else round(day / path[-2] * 100, 3), drawdown=round(dd * 100, 2), closed=closed, wins=wins, costs=round(fees + tax + due, 2),

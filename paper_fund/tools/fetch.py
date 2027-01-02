@@ -7,7 +7,7 @@ import sys, os, json, re, time, csv, random, datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 import requests
-OUT = sys.argv[1]; KEEP = 1900; EXTRA = ['SPY', 'XLK', 'QQQ', '^VIX']
+OUT = sys.argv[1]; KEEP = 1900; EXTRA = ['SPY', 'XLK', 'QQQ', '^VIX', '^IRX']
 _P = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'portfolio.json')))
 _R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); _C = lambda f: list(csv.reader(open(f'{_R}/{f}')))[1:] if os.path.exists(f'{_R}/{f}') else []; _S = [r for r in _C('shadow_picks.csv') if r[0] >= str(dt.date.today() - dt.timedelta(45))]
 OURS = {t['ticker'] for t in _P['trades']} | {o['ticker'] for o in _P['orders']} | {t for r in _S for t in r[2].split()} | {r[2] for r in _C('vetoes.csv')}   # holdings are fetched even if illiquid
@@ -68,7 +68,7 @@ b = {t: v and [r for r in v if r[0] <= str(d)] for t, v in b.items()}   # drop t
 miss = [t for t, v in b.items() if not v]; lastbar = {t: v[-1][0] for t, v in b.items() if v}; spy = lastbar.get('SPY', ''); bad = []
 if len(dv) < .95 * len(syms) or len(top) < KEEP: bad.append(f'only {len(dv)} of {len(syms)} prices')
 if len(miss) > .02 * len(b): bad.append(f'{len(miss)} of {len(b)} histories are missing')
-if any(k != 404 for k in fails) and [t for t in miss if t in OURS or t in EXTRA]: bad.append(f'our own names are missing: {[t for t in miss if t in OURS or t in EXTRA][:10]}')
+if any(k != 404 for k in fails) and [t for t in miss if (t in OURS or t in EXTRA) and t != '^IRX']: bad.append(f'our own names are missing: {[t for t in miss if t in OURS or t in EXTRA][:10]}')
 if spy != str(d): bad.append(f'SPY ends {spy or "nowhere"}, the last session is {d}')
 if any(lastbar.get(t) != spy for t in ('XLK', '^VIX')): bad.append('XLK or VIX is not up to date')
 if sum(x == spy for x in lastbar.values()) < .97 * len(lastbar): bad.append(f'only {sum(x == spy for x in lastbar.values())} of {len(lastbar)} names have the last session')

@@ -32,7 +32,7 @@ def market():
 def feats():
     F = {}
     for t, r in B.items():
-        if t in ('SPY', 'XLK', 'QQQ', '^VIX') or r[-1][0] != ASOF or len(r) < 64: continue
+        if t in ('SPY', 'XLK', 'QQQ', '^VIX', '^IRX') or r[-1][0] != ASOF or len(r) < 64: continue
         a = np.array([x[1:] for x in r], float); h, l, c, v = a[:, 1], a[:, 2], a[:, 3], a[:, 4]; adj = a[:, 5]   # adj = dividend-adjusted close: momentum only
         tr = np.maximum(h[1:], c[:-1]) - np.minimum(l[1:], c[:-1])
         F[t] = dict(px=c[-1], dv=(c[-63:] * v[-63:]).mean() / 1e6, hi=c[-1] / c[-252:].max() if len(c) >= 252 else None, sma50=c[-1] / c[-50:].mean() - 1,
