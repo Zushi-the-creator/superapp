@@ -487,6 +487,24 @@
   "value": 3,
   "task": "Which tax and cost rules raise every portfolio's result for certain?",
   "why": "Return ideas keep failing; lower tax and cost is a gain we can count",
-  "made": "2027-01-02T16:13:27+00:00"
+  "made": "2027-01-02T16:13:27+00:00",
+  "done": "2027-01-02T16:18:03+00:00",
+  "result": "W053: net the orders"
+ },
+ {
+  "id": "I051",
+  "who": "execution",
+  "value": 3,
+  "task": "Build and test: trade only the difference when a stock stays on the list",
+  "why": "W053",
+  "made": "2027-01-02T16:18:03+00:00"
+ },
+ {
+  "id": "I052",
+  "who": "researcher",
+  "value": 2,
+  "task": "Does the VIX curve warn of falls or mark good entries?",
+  "why": "Free data, never tested here",
+  "made": "2027-01-02T16:18:03+00:00"
  }
 ]

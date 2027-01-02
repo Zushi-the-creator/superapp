@@ -1,0 +1,10 @@
+W053 written before any result. 2016-21 and 2022-26 are separate fresh $100k runs, 9 starts (0,11,..,88 sessions in), all sold and taxed at the end.
+Books: switch, random, breakout, mix(40 XLK+5 names+20 idle), monthly, weekly_mom, weekly_panic, daily. revision: no history.
+Tax 25%/calendar year net, losses carried, paid when cash exists (as tools/fund.py); .05%/side; $1 after 10 trades/month/book.
+No vetoes, correlation or VIX>40 (no history). Main run WITHOUT the 50% stop (a stop turns a small gain into a jump); repeated WITH it as a check.
+6 variants: A harvest (signal = close of the second-last session of the year, names >=2% under cost, only if the year's net gain incl. carry is >0), replace with next name on list;
+B same, replace with XLK; C same, rebuy the SAME name (pure arithmetic yardstick); all keep the original exit day.
+D at the exit, a name again in the top 10 is kept and only trimmed/topped up to 1/10 (same holdings as today = pure arithmetic);
+E as D but kept while in the top 20 (the buffer); F kept if top 10, never trimmed (let it run).
+SPLIT: arithmetic = C for A,B; D is all arithmetic; E,F = fall in (no-tax-no-cost return minus net return). Names part = rest; t on calendar-quarter log differences of the zero-cost runs, mean of 9 starts.
+PASS: arithmetic median >= +.10 pt/yr in BOTH halves, >=0 in >=8 of 9 starts in each, AND total median >=0 in both halves. Names part never counts as a gain.

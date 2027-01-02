@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T16:13:27+00:00",
-   "found": "Industry calendar months: worked before 1980, gone since 2004",
+   "at": "2027-01-02T16:18:03+00:00",
+   "found": "Keep a stock that stays on the list. Weekly momentum saves 4 to 5 points a year",
    "hist": [
+    {
+     "at": "2027-01-02T16:18:02+00:00",
+     "task": "Less tax and cost in every portfolio",
+     "text": "Keep a stock that stays on the list. Weekly momentum saves 4 to 5 points a year",
+     "secs": 214,
+     "job": "W053",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T16:13:27+00:00",
      "task": "Do industries repeat their best calendar months?",
@@ -196,37 +205,28 @@
      "job": "W040",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:21:54+00:00",
-     "task": "Which published rules still work after publication?",
-     "text": "331 stock groups checked. None beats the market after publication beyond luck",
-     "secs": 150,
-     "job": "W037",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Which tax and cost rules raise every portfolio's result for certain?"
+     "text": "Does the VIX curve warn of falls or mark good entries?"
     }
    ],
-   "avg": 316,
-   "tasks": 22,
-   "first": 22,
+   "avg": 324,
+   "tasks": 23,
+   "first": 23,
    "waiting": [],
-   "since": "2027-01-02T16:13:27+00:00",
-   "task": "Less tax and cost in every portfolio",
-   "done": "2027-01-02T16:13:27+00:00"
+   "since": "2027-01-02T16:18:03+00:00",
+   "task": "Does the VIX curve tell us when to buy?",
+   "done": "2027-01-02T16:18:03+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T16:13:27+00:00",
+   "state": "work",
+   "at": "2027-01-02T16:18:03+00:00",
    "found": "Minus 0.7 points a year after costs since 2004",
-   "since": "2027-01-02T16:13:27+00:00",
-   "task": "Filing",
+   "since": "2027-01-02T16:18:03+00:00",
+   "task": "Checking the saving with separate code",
    "done": "2027-01-02T16:13:27+00:00",
    "hist": [
     {
@@ -302,7 +302,12 @@
      "ok": null
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Test code changed since its last check"
+    }
+   ],
    "avg": 85,
    "tasks": 8,
    "first": 8,
@@ -585,11 +590,11 @@
    "waiting": []
   },
   "execution": {
-   "state": "rest",
-   "at": "2027-01-02T15:51:11+00:00",
+   "state": "work",
+   "at": "2027-01-02T16:18:03+00:00",
    "found": "For 1 February: freeze the score of a stopped portfolio and hold its money in SPY",
-   "since": "2027-01-02T15:51:11+00:00",
-   "task": "The one rule change for 1 February",
+   "since": "2027-01-02T16:18:03+00:00",
+   "task": "How to trade only the difference",
    "done": "2027-01-02T15:51:11+00:00",
    "hist": [
     {
@@ -648,6 +653,10 @@
     }
    ],
    "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Build and test: trade only the difference when a stock stays on the list"
+    },
     {
      "at": "2027-01-04T22:12:00+00:00",
      "text": "Recompute every trade"
@@ -794,6 +803,13 @@
   }
  },
  "log": [
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T16:18:02+00:00",
+   "text": "Keep a stock that stays on the list. Weekly momentum saves 4 to 5 points a year",
+   "task": "Less tax and cost in every portfolio"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1206,13 +1222,6 @@
    "at": "2027-01-02T14:58:49+00:00",
    "text": "Confirmed: tax delay adds too little",
    "task": "How much must each strategy earn above XLK to win?"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T14:54:29+00:00",
-   "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
-   "task": "A second price source if the first one fails"
   }
  ],
  "research": [
@@ -1280,10 +1289,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1902,
+  "tests": 1908,
   "proven": 0
  },
- "updated": "2027-01-02T16:13:27+00:00",
+ "updated": "2027-01-02T16:18:03+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1356,6 +1365,58 @@
     {
      "who": "researcher",
      "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "work"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T16:18:02+00:00",
+   "last": "Checking the saving with separate code",
+   "by": "backtest",
+   "done": null
+  },
+  {
+   "id": "W054",
+   "kind": "finding",
+   "title": "How to trade only the difference",
+   "steps": [
+    {
+     "who": "execution",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T16:18:03+00:00",
+   "last": "How to trade only the difference",
+   "by": "execution",
+   "done": null
+  },
+  {
+   "id": "W055",
+   "kind": "idea",
+   "title": "Does the VIX curve tell us when to buy?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
      "s": "work"
     },
     {
@@ -1374,8 +1435,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T16:13:27+00:00",
-   "last": "Less tax and cost in every portfolio",
+   "at": "2027-01-02T16:18:03+00:00",
+   "last": "Does the VIX curve tell us when to buy?",
    "by": "researcher",
    "done": null
   },
@@ -1496,6 +1557,8 @@
  ],
  "places": {},
  "feeds": {
+  "backtest": "researcher",
+  "execution": "data",
   "researcher": "coach"
  },
  "waits": {}
