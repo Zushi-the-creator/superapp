@@ -188,7 +188,7 @@ async def _fetch_tiingo_iex_batch(tickers: List[str], batch_size: int = 100) -> 
     Returns number of tickers successfully updated. One request per batch_size tickers."""
     if not tickers:
         return 0
-    tkey = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
+    tkey = os.environ.get("TIINGO_API_KEY", "")
     updated = 0
     for batch_start in range(0, len(tickers), batch_size):
         batch = tickers[batch_start:batch_start + batch_size]
@@ -801,7 +801,7 @@ def _get_technicals(ticker: str, entry_price: float = 0, entry_date: str = "") -
         # Fallback: try fetching from Tiingo directly (for cold cache on Fly)
         # Tiingo is primary — works on Fly.io unlike Stooq which is blocked
         try:
-            _tiingo_key = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
+            _tiingo_key = os.environ.get("TIINGO_API_KEY", "")
             start_d = (datetime.now() - timedelta(days=800)).strftime('%Y-%m-%d')
             end_d = datetime.now().strftime('%Y-%m-%d')
             tiingo_url = f'https://api.tiingo.com/tiingo/daily/{ticker}/prices?startDate={start_d}&endDate={end_d}&token={_tiingo_key}'
@@ -5327,7 +5327,7 @@ async def quote_refresh_loop():
     ONE request for ALL tickers every 30s. Replaces per-ticker Finnhub calls.
     Tiingo IEX: real-time prices, batch endpoint, 10K req/hr."""
     await asyncio.sleep(3)
-    _tiingo_key = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
+    _tiingo_key = os.environ.get("TIINGO_API_KEY", "")
     print("[QuoteRefresh] Started — Tiingo IEX batch every 30s")
 
     while True:

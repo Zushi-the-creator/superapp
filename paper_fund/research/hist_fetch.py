@@ -32,6 +32,9 @@ A = [np.full((len(days), len(K)), np.nan, 'f4') for _ in range(3)]
 for j, (t, d, *s) in enumerate(K):
     k = np.array([ix.get(z, -1) for z in d]); m = k >= 0
     for a, z in zip(A, s): a[k[m], j] = z[m]
+N_ = [r[0] for r in K]   # Yahoo joins the wiped-out Oasis shares to the new company (x258 on 2020-11-20): the old part is not the same share
+if 'CHRD' in N_:
+    for a in A: a[days < (np.datetime64('2020-11-20') - np.datetime64('1970-01-01')).astype(int), N_.index('CHRD')] = np.nan
 RAW = np.full(len(days), np.nan); r0 = get('https://query1.finance.yahoo.com/v8/finance/chart/SPY', params=dict(period1=P1, period2=P2, interval='1d')).json()['chart']['result'][0]
 RAW[[ix[z] for z in (np.array(r0['timestamp']) + r0['meta']['gmtoffset']) // 86400]] = np.array(r0['indicators']['quote'][0]['close'], float)
 np.savez(OUT + '/hist.npz', dates=np.array(days, 'M8[D]'), tickers=[r[0] for r in K], O=A[0], C=A[1], DV=A[2], SPYRAW=RAW)   # SPYRAW: not dividend-adjusted, as the market-state rule requires

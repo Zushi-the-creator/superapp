@@ -27,7 +27,7 @@ class MultiSourceDataFetcher:
 
     def __init__(self):
         self.polygon_key = os.environ.get("POLYGON_API_KEY", "StsDd_iAxQgokTTsI9d16T3RQf4tNlDg")
-        self.tiingo_key = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
+        self.tiingo_key = os.environ.get("TIINGO_API_KEY", "")
         self.fmp_key = os.environ.get("FMP_API_KEY", "")
         self.twelve_data_key = os.environ.get("TWELVEDATA_API_KEY", "")
         self.finnhub_key = os.environ.get("FINNHUB_API_KEY", "")

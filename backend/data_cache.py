@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 from typing import Optional, List, Dict
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'stock_cache.db')
-TIINGO_KEY = os.environ.get("TIINGO_API_KEY", "6f632a60d6188ebc1b92221e83d4fba37e2a5c42")
+TIINGO_KEY = os.environ.get("TIINGO_API_KEY", "")
 POLYGON_KEY = os.environ.get("POLYGON_API_KEY", "")
 FMP_KEY = os.environ.get("FMP_API_KEY", "")
 FINNHUB_KEY = os.environ.get("FINNHUB_API_KEY", "")

@@ -110,5 +110,29 @@
   "task": "Rerun Switch, Breakout and Weekly momentum on a history that includes the companies that disappeared",
   "why": "Tiingo key works for delisted stocks; today every backtest is survivors only",
   "made": "2027-01-02T11:24:51+00:00"
+ },
+ {
+  "id": "I015",
+  "who": "data",
+  "value": 3,
+  "task": "Finish the list of disappeared companies, 45 requests an hour, once the new Tiingo key is set",
+  "why": "27 of about 440 done; survivorship bias is still unmeasured",
+  "made": "2027-01-02T11:32:06+00:00"
+ },
+ {
+  "id": "I016",
+  "who": "data",
+  "value": 1,
+  "task": "Use the same name filter for the history as for the live list",
+  "why": "ET, MPLX, PAA, AMX and CIB are missing from the history",
+  "made": "2027-01-02T11:32:06+00:00"
+ },
+ {
+  "id": "I017",
+  "who": "lab",
+  "value": 3,
+  "task": "Test momentum without each stock's best single day",
+  "why": "MRNA is rank 1 in four books because of one day, 19 August 2026",
+  "made": "2027-01-02T11:32:06+00:00"
  }
 ]
