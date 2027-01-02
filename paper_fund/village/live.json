@@ -3,8 +3,8 @@
  "agents": {
   "manager": {
    "state": "work",
-   "at": "2027-01-02T10:03:05+00:00",
-   "task": "Moving the money cards to the top and preparing Vercel",
+   "at": "2027-01-02T10:09:16+00:00",
+   "task": "Deploying the village to Vercel",
    "since": "2027-01-02T09:59:24+00:00"
   },
   "researcher": {
@@ -23,10 +23,10 @@
    "found": "18 ways to build Switch, none accepted. The winners of 2016-21 were among the weakest afterwards"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T10:00:35+00:00",
-   "found": "Found a stock-split bug that could have created a false loss. Fixed",
-   "since": "2027-01-02T10:00:35+00:00",
+   "state": "rest",
+   "at": "2027-01-02T10:09:16+00:00",
+   "found": "Failed the first wording of round 2. Fixed: world momentum, the comparison with XLK, missing companies, the test count",
+   "since": "2027-01-02T10:09:16+00:00",
    "task": "Attacking the conclusions of research round 2"
   },
   "news": {
@@ -52,6 +52,13 @@
  },
  "log": [
   {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T10:09:16+00:00",
+   "text": "The conclusions were overstated. The main points are fixed",
+   "task": "Attacking the conclusions of research round 2"
+  },
+  {
    "who": "manager",
    "to": "manager",
    "at": "2027-01-02T09:59:24+00:00",
@@ -63,7 +70,7 @@
    "to": "lab",
    "at": "2027-01-02T09:56:45Z",
    "task": "Testing momentum outside the US",
-   "text": "No edge in developed markets. 13,591 stocks in 44 countries are now covered"
+   "text": "Unproven in developed markets. Emerging markets deserve a deeper test"
   },
   {
    "who": "researcher",
@@ -131,10 +138,10 @@
  ],
  "research": [
   {
-   "mark": "no",
-   "name": "Stocks outside the US",
-   "verdict": "No momentum edge.",
-   "text": "2009-26, delisted companies included: large winners outside the US made 5.4% a year before tax, against 8.8% for their own market and 14.3% for North America."
+   "mark": "mid",
+   "name": "Momentum around the world",
+   "verdict": "Unproven.",
+   "text": "2009-26, before tax, with an assumed cost of 3% a year. Large winners in developed markets outside the US: 5.4% a year against 8.8% for their market, and about equal before costs. Emerging markets: 10.5% against 9.4%, worth a deeper test."
   },
   {
    "mark": "no",
@@ -152,13 +159,13 @@
    "mark": "no",
    "name": "Parameter tuning",
    "verdict": "Mostly luck.",
-   "text": "Across 43 strategies since 1964, the ranking in one period did not predict the next one."
+   "text": "Across 43 strategies since 1964, the ranking in 1964-94 did not predict the ranking in 1995-2026."
   },
   {
    "mark": "mid",
    "name": "Switch",
    "verdict": "Unproven.",
-   "text": "28.3% a year in our own test, but about the same as XLK at equal risk. It lost to XLK when run with real momentum ETFs."
+   "text": "28.3% a year in our own test against 19.8% for XLK, but with a worst fall of 48% against 34%, and delisted companies missing. At equal risk the edge is about 1 point."
   },
   {
    "mark": "ok",
@@ -180,6 +187,7 @@
   "profit": 0.0,
   "ret": 0.0,
   "day": null,
+  "day_from": null,
   "day_pct": null,
   "drawdown": 0,
   "closed": 0,
@@ -191,64 +199,64 @@
   "best_note": "28.3% a year against 19.8% for XLK. Not proven",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
-  "stocks": 13591,
+  "stocks": 13475,
   "countries": 44,
-  "tests": 448,
+  "tests": 835,
   "proven": 0
  },
- "updated": "2027-01-02T10:03:05+00:00",
+ "updated": "2027-01-02T10:09:16+00:00",
  "books": [
   {
    "name": "Mix",
-   "pct": 0,
+   "pct": 0.0,
    "test": null,
    "value": 100000
   },
   {
    "name": "Switch",
-   "pct": 0,
+   "pct": 0.0,
    "test": 28.3,
    "value": 100000
   },
   {
    "name": "Breakout",
-   "pct": 0,
+   "pct": 0.0,
    "test": 16.1,
    "value": 100000
   },
   {
    "name": "Analyst revisions",
-   "pct": 0,
+   "pct": 0.0,
    "test": null,
    "value": 100000
   },
   {
    "name": "Random control",
-   "pct": 0,
+   "pct": 0.0,
    "test": null,
    "value": 100000
   },
   {
    "name": "Daily",
-   "pct": 0,
+   "pct": 0.0,
    "test": -3.7,
    "value": 100000
   },
   {
    "name": "Weekly momentum",
-   "pct": 0,
+   "pct": 0.0,
    "test": 7.0,
    "value": 100000
   },
   {
    "name": "Weekly panic",
-   "pct": 0,
+   "pct": 0.0,
    "test": -0.8,
    "value": 100000
   },
   {
    "name": "Monthly",
-   "pct": 0,
+   "pct": 0.0,
    "test": 7.6,
    "value": 100000
   },
@@ -259,5 +267,5 @@
    "ref": 1
   }
  ],
- "money_note": "Virtual money only. $100,000 per portfolio, after costs and tax. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. The fast strategies include the 50% stop, Switch and Breakout do not."
+ "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. The fast strategies include the 50% stop, Switch and Breakout do not."
 }
