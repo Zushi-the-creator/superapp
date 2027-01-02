@@ -14,11 +14,12 @@
    "found": "Company fundamentals rejected: 6.2% a year in 2022-26 against 14.0% for XLK. Short-selling data rejected too: the edge is smaller than trading costs"
   },
   "backtest": {
-   "state": "work",
-   "at": "2027-01-02T10:18:42+00:00",
-   "found": "The 50% stop was missing from every test. With it, the two fast momentum portfolios drop from about 20% to about 7% a year",
-   "since": "2027-01-02T10:18:42+00:00",
-   "task": "Adding the 50% stop to the tests of the long strategies"
+   "state": "rest",
+   "at": "2027-01-02T10:19:11+00:00",
+   "found": "With the 50% stop, Breakout falls from 12.5% to 7.2% a year and is stopped in 16 of 18 start dates. Switch is never stopped, but came within 2 points",
+   "since": "2027-01-02T10:19:11+00:00",
+   "task": "Adding the 50% stop to the tests of the long strategies",
+   "done": "2027-01-02T10:19:11+00:00"
   },
   "lab": {
    "state": "rest",
@@ -68,6 +69,13 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T10:19:11+00:00",
+   "text": "Breakout drops to 7.2% a year with the 50% stop. Switch is unchanged",
+   "task": "Adding the 50% stop to the tests of the long strategies"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -162,6 +170,12 @@
  ],
  "research": [
   {
+   "name": "Breakout",
+   "verdict": "Weaker than XLK.",
+   "text": "With our 50% stop it made 7.2% a year in the backtest against 19.8% for XLK, and was stopped in 16 of 18 start dates. It keeps running on paper as a comparison.",
+   "mark": "no"
+  },
+  {
    "mark": "mid",
    "name": "Momentum around the world",
    "verdict": "Unproven.",
@@ -225,10 +239,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 13475,
   "countries": 44,
-  "tests": 835,
+  "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:18:42+00:00",
+ "updated": "2027-01-02T10:19:11+00:00",
  "books": [
   {
    "name": "Mix",
@@ -245,7 +259,7 @@
   {
    "name": "Breakout",
    "pct": 0.0,
-   "test": 16.1,
+   "test": 7.2,
    "value": 100000
   },
   {
@@ -291,5 +305,5 @@
    "ref": 1
   }
  ],
- "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. The fast strategies include the 50% stop, Switch and Breakout do not."
+ "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. Every strategy includes the 50% stop, then stays in cash."
 }
