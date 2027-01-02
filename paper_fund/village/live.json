@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T11:55:52+00:00",
-   "task": "Reading the result",
-   "since": "2027-01-02T11:55:52+00:00",
-   "found": "The list is written, the false alarm is gone and nine system faults are fixed",
+   "at": "2027-01-02T14:37:48+00:00",
+   "task": "Fixing both test engines",
+   "since": "2027-01-02T14:37:48+00:00",
+   "found": "Both engines fixed: a share that disappears no longer counts as a zero loss",
    "hist": [
+    {
+     "at": "2027-01-02T14:37:48+00:00",
+     "task": "Fixing both test engines",
+     "text": "Both engines fixed: a share that disappears no longer counts as a zero loss",
+     "secs": 0,
+     "job": "W015",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:32:15+00:00",
      "task": "Reading the result",
@@ -70,15 +79,6 @@
      "job": "W008",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T11:04:08+00:00",
-     "task": "Decide how strategies are ranked",
-     "text": "Accepted: no ranking of strategies before there is enough data",
-     "secs": 0,
-     "job": "W010",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,11 +127,11 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T11:55:52+00:00"
+   "done": "2027-01-02T14:37:48+00:00"
   },
   "researcher": {
-   "state": "work",
-   "at": "2027-01-02T14:36:51+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:37:48+00:00",
    "found": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
    "hist": [
     {
@@ -141,7 +141,7 @@
      "secs": 9658,
      "job": "W013",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -172,21 +172,30 @@
     }
    ],
    "avg": 5038,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": [],
-   "since": "2027-01-02T14:36:51+00:00",
+   "since": "2027-01-02T14:37:48+00:00",
    "task": "Does insider buying predict returns?",
-   "done": "2027-01-02T14:36:50+00:00"
+   "done": "2027-01-02T14:37:48+00:00"
   },
   "backtest": {
    "state": "work",
-   "at": "2027-01-02T14:34:09+00:00",
-   "found": "Paused, usage limit",
-   "since": "2027-01-02T14:34:09+00:00",
-   "task": "How much do disappeared companies lower our test results?",
-   "done": "2027-01-02T14:34:09+00:00",
+   "at": "2027-01-02T14:37:48+00:00",
+   "found": "Switch falls to 26 to 28% a year, and its risk of losing half rises from 0% to between 2% and 40%",
+   "since": "2027-01-02T14:37:48+00:00",
+   "task": "Trying to break the trend and low beta tests",
+   "done": "2027-01-02T14:37:48+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:37:48+00:00",
+     "task": "How much do disappeared companies lower our test results?",
+     "text": "Switch falls to 26 to 28% a year, and its risk of losing half rises from 0% to between 2% and 40%",
+     "secs": 9716,
+     "job": "W015",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T11:08:01+00:00",
      "task": "Check the three ideas and their rejection",
@@ -230,20 +239,17 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Find a strategy that earns when XLK does not"
+     "text": "Check the chance model of the stock list on dates it never saw"
     }
    ],
-   "avg": 203,
-   "tasks": 3,
-   "first": 3,
-   "waiting": [
-    "Find a strategy that earns when XLK does not",
-    "Is momentum better without each stock's best single day?"
-   ]
+   "avg": 2581,
+   "tasks": 4,
+   "first": 4,
+   "waiting": []
   },
   "lab": {
    "state": "rest",
-   "at": "2027-01-02T14:35:42+00:00",
+   "at": "2027-01-02T14:37:48+00:00",
    "found": "No proven gain from removing the best day. Keep the present ranks",
    "hist": [
     {
@@ -253,7 +259,7 @@
      "secs": 9590,
      "job": "W014",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -284,12 +290,12 @@
     }
    ],
    "avg": 4894,
-   "tasks": 1,
-   "first": 1,
+   "tasks": 2,
+   "first": 2,
    "waiting": [],
-   "since": "2027-01-02T14:35:42+00:00",
+   "since": "2027-01-02T14:37:48+00:00",
    "task": "Is momentum better without each stock's best single day?",
-   "done": "2027-01-02T14:35:42+00:00"
+   "done": "2027-01-02T14:37:48+00:00"
   },
   "redteam": {
    "state": "rest",
@@ -609,6 +615,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T14:37:48+00:00",
+   "text": "Both engines fixed: a share that disappears no longer counts as a zero loss",
+   "task": "Fixing both test engines"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T14:37:48+00:00",
+   "text": "Switch falls to 26 to 28% a year, and its risk of losing half rises from 0% to between 2% and 40%",
+   "task": "How much do disappeared companies lower our test results?"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1000,7 +1020,7 @@
   "vs_xlk": null,
   "vs_spy": null,
   "best_name": "Switch",
-  "best_note": "25 to 28% a year against 19.8% for XLK. Could be luck",
+  "best_note": "26 to 28% a year against 19.8% for XLK. Could lose half",
   "market": "DANGER",
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
@@ -1008,7 +1028,7 @@
   "tests": 933,
   "proven": 0
  },
- "updated": "2027-01-02T14:36:51+00:00",
+ "updated": "2027-01-02T14:37:48+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1112,7 +1132,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1125,9 +1145,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:36:50+00:00",
-   "last": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
-   "by": "researcher",
+   "at": "2027-01-02T14:37:48+00:00",
+   "last": "Trying to break the trend and low beta tests",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1143,7 +1163,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1156,29 +1176,8 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:35:42+00:00",
-   "last": "No proven gain from removing the best day. Keep the present ranks",
-   "by": "lab",
-   "done": null
-  },
-  {
-   "id": "W015",
-   "kind": "finding",
-   "title": "How much do disappeared companies lower our test results?",
-   "steps": [
-    {
-     "who": "backtest",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T11:55:52+00:00",
-   "last": "How much do disappeared companies lower our test results?",
+   "at": "2027-01-02T14:37:48+00:00",
+   "last": "Trying to break the trend and low beta tests",
    "by": "backtest",
    "done": null
   },
@@ -1233,6 +1232,27 @@
    "last": "Does insider buying predict returns?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W015",
+   "kind": "finding",
+   "title": "How much do disappeared companies lower our test results?",
+   "steps": [
+    {
+     "who": "backtest",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:37:48+00:00",
+   "last": "Both engines fixed: a share that disappears no longer counts as a zero loss",
+   "by": "manager",
+   "done": "done"
   },
   {
    "id": "W012",
@@ -1301,37 +1321,12 @@
    "last": "The score runs as a monthly screen. It is not proof of skill",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W008",
-   "kind": "finding",
-   "title": "Is our trading cost of 0.05% realistic?",
-   "steps": [
-    {
-     "who": "execution",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T11:04:08+00:00",
-   "last": "Cost stays 0.05%. Real opening prices are compared from Monday",
-   "by": "manager",
-   "done": "done"
   }
  ],
- "places": {
-  "researcher": "backtest",
-  "lab": "backtest"
- },
+ "places": {},
  "feeds": {
   "qa": "manager",
-  "backtest": "data",
-  "researcher": "coach"
+  "backtest": "lab"
  },
  "waits": {
   "manager": "qa",

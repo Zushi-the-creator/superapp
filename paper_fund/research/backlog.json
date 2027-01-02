@@ -31,7 +31,9 @@
   "value": 3,
   "task": "Build the delisting haircut into both backtests and rerun every book with it",
   "why": "W005: results are 0 to 5 points a year too high",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T14:37:48+00:00",
+  "result": "Tested under three assumed rates; no conclusion against XLK changes"
  },
  {
   "id": "I005",
@@ -111,7 +113,9 @@
   "value": 3,
   "task": "Rerun Switch, Breakout and Weekly momentum on a history that includes the companies that disappeared",
   "why": "Tiingo key works for delisted stocks; today every backtest is survivors only",
-  "made": "2027-01-02T11:24:51+00:00"
+  "made": "2027-01-02T11:24:51+00:00",
+  "done": "2027-01-02T14:37:48+00:00",
+  "result": "Bounded instead; real history waits for a data key (I015)"
  },
  {
   "id": "I015",

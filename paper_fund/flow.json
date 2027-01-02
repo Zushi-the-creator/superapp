@@ -638,6 +638,13 @@
     "text": "Trend following and low beta gain when tech falls, but neither beats XLK at equal risk",
     "to": "backtest",
     "evidence": "paper_fund/research/day_2027-01-02/w013_run.py"
+   },
+   {
+    "at": "2027-01-02T14:37:48+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Trying to break the trend and low beta tests"
    }
   ]
  },
@@ -661,6 +668,13 @@
     "text": "No proven gain from removing the best day. Keep the present ranks",
     "to": "backtest",
     "evidence": "paper_fund/research/day_2027-01-02/dang.py"
+   },
+   {
+    "at": "2027-01-02T14:37:48+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Trying to break the trend and low beta tests"
    }
   ]
  },
@@ -675,6 +689,30 @@
     "who": "backtest",
     "act": "open",
     "text": "How much do disappeared companies lower our test results?"
+   },
+   {
+    "at": "2027-01-02T14:37:48+00:00",
+    "who": "backtest",
+    "act": "send",
+    "n": 0,
+    "text": "Switch falls to 26 to 28% a year, and its risk of losing half rises from 0% to between 2% and 40%",
+    "to": "manager",
+    "evidence": "paper_fund/research/day_2027-01-02/w015_long.py"
+   },
+   {
+    "at": "2027-01-02T14:37:48+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Fixing both test engines"
+   },
+   {
+    "at": "2027-01-02T14:37:48+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Both engines fixed: a share that disappears no longer counts as a zero loss",
+    "to": "done"
    }
   ]
  },

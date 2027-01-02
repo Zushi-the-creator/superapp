@@ -16,6 +16,11 @@ def picks(kind, i, N, rng):
     if kind == 'mom': return u['U'][np.argsort(-u['mom'])[:N]]
     if kind == 'brk': e = np.where((u['hi'] >= .95) & (u['s50'] > 1))[0]; return u['U'][e[np.argsort(-u['vol'][e])[:N]]]
     return rng.choice(u['U'], N, False)
+def carry(q):
+    """Prices relative to the purchase. A share that stops trading keeps its last price: before, it silently returned to its purchase price, so a failure cost nothing."""
+    q = np.array(q, float); q[0] = np.where(np.isnan(q[0]), 1, q[0])
+    for t in range(1, len(q)): q[t] = np.where(np.isnan(q[t]), q[t - 1], q[t])
+    return q
 def sim(kind, N, h, off, when='always', frac=1., seed=0, lag=0, ban=()):
     """when=danger: hold XLK; at a DANGER close (+lag sessions) move `frac` of the book into picks for h sessions, then back to XLK.
     Dollar book marked at every close. XLK is taxed when sold (average cost), like everything else."""
@@ -28,7 +33,7 @@ def sim(kind, N, h, off, when='always', frac=1., seed=0, lag=0, ban=()):
         V = X * o + cash; buy = f * V; s_ = min(1, max(0, buy - cash) / (X * o)) if X else 0
         gy += s_ * (X * o * (1 - c) - Xc); cash += s_ * X * o * (1 - c) - buy; X *= 1 - s_; Xc *= 1 - s_
         if len(P):
-            q = C[i + 1:e + 1, P] / O[i + 1, P]; q = np.where(np.isnan(q), 1, q); eq[i + 1:e + 1] = X * C[i + 1:e + 1, iX] + cash + buy * (1 - c) * q.mean(1)
+            q = C[i + 1:e + 1, P] / O[i + 1, P]; q = carry(q); eq[i + 1:e + 1] = X * C[i + 1:e + 1, iX] + cash + buy * (1 - c) * q.mean(1)
             x = O[e + 1, P] / O[i + 1, P]; x = np.where(np.isnan(x), q[-1], x); got = buy * (1 - c) ** 2 * x.mean(); gy += got - buy; cash += got
             log.append((D[i + 1], D[e + 1], x.mean() - 1, O[e + 1, iX] / O[i + 1, iX] - 1, e - i >= h))
         else: eq[i + 1:e + 1] = X * C[i + 1:e + 1, iX] + cash
@@ -60,7 +65,7 @@ for l in (1, 5, 10, 21): line(f'  enter {l} sessions later', 'mom', 10, 90, J, 1
 cnt = {}
 for a, b, *_ in r[0][4]:
     i = np.searchsorted(D, a) - 1; P = picks('mom', i, 10, None); e = min(i + 91, n - 1)
-    for p in P: cnt[p] = cnt.get(p, 0) + (np.nan_to_num(O[e, p] / O[i + 1, p], nan=1) - 1)
+    for p in P: cnt[p] = cnt.get(p, 0) + ((O[e, p] if O[e, p] == O[e, p] else carry(C[i + 1:e + 1, p:p + 1])[-1, 0]) / O[i + 1, p] - 1)
 top = sorted(cnt, key=lambda p: -cnt[p])[:10]; line('  ban its 10 best names', 'mom', 10, 90, J, 1., False, ban=tuple(top)); print('   banned', [T[p] for p in top])
 line('  BRK10 instead of MOM', 'brk', 10, 90, J, 1., False)
 
