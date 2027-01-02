@@ -1,19 +1,41 @@
-"""Prepare the robot village's data. Usage: village.py who=work:"task" ... | who=rest:"finding" ... [--log who[>to]:"text" ...] [--next "text"]
-Updates village/live.json (books come from portfolio.json) and prints it on one line. Then send it with the artifact tool db_write: op set, path village/live, ifVersion from db_get.
-Only write what really happened: no state 'work' without a running task."""
-import sys, json, os, datetime as dt
+"""Prepare the robot village's data, in English. Usage: village.py who=work:"task" ... | who=rest:"finding" ... [--log who[>to]:"text" ...] [--next "text"] [--research mark:"name|verdict|text" ...]
+Updates village/live.json (money figures come from portfolio.json, equity.csv and world.json) and prints it on one line. Then: db_write (op set, path village/live, ifVersion from db_get), and commit + push live.json for the public page.
+Call it at every real step, not only at the end: the page is live and never replays. who=work with a new text = the current step; --log = a result, and the robot carries it over at once.
+Only write what really happened: no state 'work' without a running task. Nothing private: live.json is public."""
+import sys, json, os, csv, re, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); f = f'{R}/village/live.json'; L = json.load(open(f)) if os.path.exists(f) else dict(agents={}, log=[], research=[]); P = json.load(open(f'{R}/portfolio.json')); now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); mode = ''
 KEYS = ('manager', 'researcher', 'backtest', 'news', 'data', 'lab', 'redteam', 'execution', 'coach')
+LABEL = dict(mix='Mix', switch='Switch', breakout='Breakout', revision='Analyst revisions', random='Random control', daily='Daily', weekly_mom='Weekly momentum', weekly_panic='Weekly panic', monthly='Monthly')
 for a in sys.argv[1:]:
-    if a in ('--log', '--next'): mode = a; continue
+    assert not re.search('[\u0590-\u05ff]', a), 'the village is in English'
+    if a in ('--log', '--next', '--research'): mode = a; continue
     if mode == '--next': L['next'] = a; mode = ''; continue
     k, t = a.split(':', 1)
-    if mode == '--log':
+    if mode == '--research':
+        assert k in ('ok', 'no', 'mid'), k; n, v, x = t.split('|'); L['research'] = ([dict(name=n, verdict=v, text=x, mark=k)] + [r for r in L['research'] if r['name'] != n])[:12]
+    elif mode == '--log':
         w, _, to = k.partition('>'); assert w in KEYS and to in KEYS + ('',), k; L['log'] = ([dict(who=w, to=to or 'manager', at=now, text=t, task=L['agents'].get(w, {}).get('task', ''))] + L['log'])[:14]
     else:
-        w, s = k.split('='); assert w in KEYS and s in ('work', 'rest', 'alert'), k; o = L['agents'].setdefault(w, {}); o.update(state=s, at=now); o['task' if s == 'work' else 'found'] = t
-m = P['last_mark'].get('books', {}); b = P['last_mark'].get('bench_pct', {}); L['updated'] = now
-L['books'] = [dict(name=k, pct=round(m.get(k, {}).get('pct_after_tax', 0), 2)) for k in P['books']] + ([dict(name=k, pct=round(v, 2), ref=1) for k, v in b.items()] if b else [])
-L['money_title'] = 'תשעה תיקי נייר, תשואה מאז הכניסה' if P['trades'] else 'תשעה תיקי נייר, לפני הקנייה הראשונה'
-L['money_note'] = f"כסף וירטואלי בלבד, 100,000 דולר לתיק, אחרי עלויות ומס. מחירי סגירה של {P['last_mark']['asof']}. {len(P['orders'])} פקודות ממתינות."
+        w, s = k.split('='); assert w in KEYS and s in ('work', 'rest', 'alert'), k; o = L['agents'].setdefault(w, {}); o['since'] = o.get('since', now) if s == 'work' == o.get('state') else now; o.update(state=s, at=now); o['task' if s == 'work' else 'found'] = t
+# ledger arithmetic, independent of fund.py so that it needs no price folder
+M = P['last_mark']; mb = M.get('books', {}); bench = M.get('bench_pct_after_tax', {}); start = sum(P['start_capital'].values()); T = P['trades']; cash = start; fees = tax = 0; pos = {}; cost = {}; wins = closed = 0
+for t in T:
+    k = (t['sleeve'], t['ticker']); q, x, fee = t['qty'], t['price'], t.get('fee', 0)
+    if t['side'] == 'BUY': cash -= q * x + fee; fees += fee; pos[k] = pos.get(k, 0) + q; cost[k] = cost.get(k, 0) + q * x + fee
+    elif t['side'] == 'SELL': c = cost[k] * q / pos[k]; g = q * x - fee - c; cash += q * x - fee; fees += fee; cost[k] -= c; pos[k] -= q; closed += 1; wins += g > 0
+    elif t['side'] == 'DIV': cash += q * x
+    elif t['side'] == 'SPLIT': pos[k] += q
+    elif t['side'] == 'TAX': cash -= x; tax += x
+due = sum(max(0, b.get('tax_due', 0)) for b in mb.values()); value = M['total'] - due
+E = list(csv.DictReader(open(f'{R}/equity.csv'))) if os.path.exists(f'{R}/equity.csv') else []; eq = [sum(float(r[b]) for b in P['books']) for r in E]; path = [start] + eq; day = eq[-1] - path[-2] if eq else None
+pk = dd = 0
+for v in path: pk = max(pk, v); dd = min(dd, v / pk - 1)
+W = json.load(open(f'{R}/world.json')) if os.path.exists(f'{R}/world.json') else {}; ret = (value / start - 1) * 100; top = max(mb, key=lambda b: mb[b]['pct_after_tax']) if T and mb else None
+n = re.search(r'TESTS=(\d+)', open(f'{R}/experiments.md', encoding='utf8').read()); d0 = min((o['signal'] for o in P['orders']), default=None)
+L['money'] = dict(started=bool(T), asof=M['asof'], books=len(P['books']), value=round(value, 2), invested=round(M['total'] - cash, 2), cash=round(cash, 2), positions=sum(q > 0 for q in pos.values()), orders=len(P['orders']), profit=round(value - start, 2), ret=round(ret, 3), day=None if day is None else round(day, 2), day_pct=None if day is None else round(day / path[-2] * 100, 3), drawdown=round(dd * 100, 2), closed=closed, wins=wins, costs=round(fees + tax + due, 2),
+    vs_xlk=round(ret - bench['XLK'], 2) if 'XLK' in bench else None, vs_spy=round(ret - bench['SPY'], 2) if 'SPY' in bench else None, best=f"{LABEL.get(top, top)} {mb[top]['pct_after_tax']:+.1f}%" if top else None, market=(E[-1].get('state') if E else L.get('money', {}).get('market')) or 'DANGER', start_label=L.get('money', {}).get('start_label', '4 Jan, 16:30 Israel') if not T else None, stocks=W.get('companies'), countries=W.get('countries'), tests=n and int(n[1]), proven=0)
+L['updated'] = now; L.pop('money_title', None)
+L['books'] = [dict(name=LABEL.get(k, k), pct=round(mb.get(k, {}).get('pct_after_tax', 0), 2), value=round(mb.get(k, {}).get('value', sum(P['start_capital'][s] for s in P['books'][k])) - max(0, mb.get(k, {}).get('tax_due', 0)))) for k in P['books']] + [dict(name=k, pct=v, ref=1) for k, v in bench.items()]
+L['money_note'] = f"Virtual money only. $100,000 per portfolio, after costs and tax. Closing prices of {M['asof']}." + ('' if T else ' No trade is filled yet: all orders wait for the first open.')
 json.dump(L, open(f, 'w'), ensure_ascii=False, indent=1); print(json.dumps(L, ensure_ascii=False))
