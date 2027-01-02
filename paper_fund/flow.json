@@ -2217,6 +2217,45 @@
     "who": "researcher",
     "act": "open",
     "text": "Do industries repeat their best calendar months?"
+   },
+   {
+    "at": "2027-01-02T16:13:27+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Industry calendar months: worked before 1980, gone since 2004",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w052_run.py",
+    "secs": 400
+   },
+   {
+    "at": "2027-01-02T16:13:27+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Filing"
+   },
+   {
+    "at": "2027-01-02T16:13:27+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "Minus 0.7 points a year after costs since 2004",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W053",
+  "kind": "idea",
+  "title": "Less tax and cost in every portfolio",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T16:13:27+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Less tax and cost in every portfolio"
    }
   ]
  }

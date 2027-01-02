@@ -1,0 +1,28 @@
+A 1936-79 vs EW gross +5.32 t +4.99 net +4.33 t +4.06 late +4.20 t +3.97 sd 7.1 yrs3.2 27 | alpha +4.90 t +3.86 beta 1.13 | aftertax 11.8 EW 8.4 mkt 8.9 tech 10.3 | cost 1.02
+A 1980-26 vs EW gross +2.03 t +1.47 net +1.01 t +0.73 late +1.16 t +0.82 sd 9.5 yrs3.2 895 | alpha +0.89 t +0.56 beta 1.05 | aftertax 9.7 EW 9.3 mkt 11.5 tech 12.1 | cost 1.04
+A 2004-26 vs EW gross +0.30 t +0.15 net -0.73 t -0.37 late +0.03 t +0.02 sd 9.5 yrs3.2 inf | alpha -1.95 t -0.82 beta 1.13 | aftertax 6.9 EW 8.1 mkt 9.8 tech 13.2 | cost 1.05
+B 1936-79 vs EW gross +3.86 t +5.13 net +2.99 t +3.97 late +2.75 t +3.79 sd 5.0 yrs3.2 29 | alpha +3.69 t +3.79 beta 1.12 | aftertax 10.8 EW 8.4 mkt 8.9 tech 10.3 | cost 0.89
+B 1980-26 vs EW gross +1.76 t +1.86 net +0.86 t +0.91 late +0.98 t +1.03 sd 6.5 yrs3.2 575 | alpha +0.76 t +0.63 beta 1.05 | aftertax 9.8 EW 9.3 mkt 11.5 tech 12.1 | cost 0.92
+B 2004-26 vs EW gross +0.84 t +0.60 net -0.08 t -0.06 late +0.69 t +0.50 sd 6.7 yrs3.2 inf | alpha -1.33 t -0.72 beta 1.13 | aftertax 7.6 EW 8.1 mkt 9.8 tech 13.2 | cost 0.95
+C 1936-79 vs EW gross +2.94 t +2.93 net +1.94 t +1.93 late +1.47 t +1.48 sd 6.7 yrs3.2 121 | alpha +2.34 t +2.01 beta 1.15 | aftertax 9.7 EW 8.4 mkt 8.9 tech 10.3 | cost 1.02
+C 1980-26 vs EW gross +2.14 t +1.48 net +1.10 t +0.76 late +0.98 t +0.68 sd 9.9 yrs3.2 826 | alpha +1.47 t +0.89 beta 0.99 | aftertax 9.9 EW 9.3 mkt 11.5 tech 12.1 | cost 1.06
+C 2004-26 vs EW gross -0.84 t -0.40 net -1.91 t -0.90 late -1.57 t -0.73 sd 10.1 yrs3.2 inf | alpha -2.51 t -0.96 beta 1.07 | aftertax 6.1 EW 8.1 mkt 9.8 tech 13.2 | cost 1.09
+D 1936-79 vs EW gross +2.49 t +3.54 net +1.61 t +2.30 late +1.49 t +2.15 sd 4.7 yrs3.2 86 | alpha +2.50 t +2.85 beta 1.09 | aftertax 9.7 EW 8.4 mkt 8.9 tech 10.3 | cost 0.89
+D 1980-26 vs EW gross +2.31 t +2.55 net +1.41 t +1.56 late +1.01 t +1.10 sd 6.2 yrs3.2 197 | alpha +1.83 t +1.60 beta 0.99 | aftertax 10.5 EW 9.3 mkt 11.5 tech 12.1 | cost 0.92
+D 2004-26 vs EW gross +0.40 t +0.33 net -0.53 t -0.43 late -0.64 t -0.51 sd 5.9 yrs3.2 inf | alpha -0.86 t -0.49 beta 1.04 | aftertax 7.6 EW 8.1 mkt 9.8 tech 13.2 | cost 0.96
+E 1936-79 vs EW gross +3.04 t +4.26 net +2.12 t +2.97 late +2.00 t +2.87 sd 4.7 yrs3.2 51 | alpha +2.96 t +3.23 beta 1.10 | aftertax 10.1 EW 8.4 mkt 8.9 tech 10.3 | cost 0.94
+E 1980-26 vs EW gross +2.58 t +2.70 net +1.64 t +1.72 late +1.37 t +1.44 sd 6.5 yrs3.2 162 | alpha +2.01 t +1.64 beta 0.99 | aftertax 10.6 EW 9.3 mkt 11.5 tech 12.1 | cost 0.96
+E 2004-26 vs EW gross +1.04 t +0.76 net +0.06 t +0.05 late -0.03 t -0.02 sd 6.5 yrs3.2 108171 | alpha -0.32 t -0.17 beta 1.05 | aftertax 8.0 EW 8.1 mkt 9.8 tech 13.2 | cost 0.99
+O 1936-79 vs EW gross -2.10 t -2.78 net -2.39 t -3.15 late -2.16 t -2.92 sd 5.0 yrs3.2 inf | alpha -1.90 t -2.05 beta 1.14 | aftertax 6.2 EW 8.4 mkt 8.9 tech 10.3 | cost 0.31
+O 1980-26 vs EW gross -2.64 t -2.96 net -2.96 t -3.32 late -2.96 t -3.41 sd 6.1 yrs3.2 inf | alpha -3.16 t -3.14 beta 1.06 | aftertax 6.7 EW 9.3 mkt 11.5 tech 12.1 | cost 0.34
+O 2004-26 vs EW gross -1.17 t -0.92 net -1.53 t -1.20 late -1.55 t -1.25 sd 6.1 yrs3.2 inf | alpha -2.55 t -1.70 beta 1.11 | aftertax 6.7 EW 8.1 mkt 9.8 tech 13.2 | cost 0.37
+CHOSEN A
+ vs O 1936-79 +6.71 t +5.06
+ vs O 1980-26 +3.97 t +2.50
+ vs O 2004-26 +0.80 t +0.35
+ beats shuffles 1936-79 1.0 shuffle mean vs EW -0.33
+ beats shuffles 1980-26 0.988 shuffle mean vs EW -0.73
+ beats shuffles 2004-26 0.58 shuffle mean vs EW -0.02
+12ind 1936-79 vs EW gross +2.55 t +3.18 net +1.72 t +2.15 late +1.91 t +2.43 sd 5.3 yrs3.2 97 | alpha +2.11 t +2.50 beta 1.02 | aftertax 9.1 EW 7.8 mkt 8.9 tech 10.3 | cost 0.83
+12ind 1980-26 vs EW gross -0.49 t -0.46 net -1.32 t -1.25 late -1.11 t -0.99 sd 7.2 yrs3.2 inf | alpha -0.82 t -0.72 beta 0.97 | aftertax 8.1 EW 9.5 mkt 11.5 tech 12.1 | cost 0.85
+12ind 2004-26 vs EW gross -1.76 t -1.17 net -2.64 t -1.76 late -2.27 t -1.40 sd 7.2 yrs3.2 inf | alpha -3.58 t -2.15 beta 1.06 | aftertax 5.5 EW 8.0 mkt 9.8 tech 13.2 | cost 0.90

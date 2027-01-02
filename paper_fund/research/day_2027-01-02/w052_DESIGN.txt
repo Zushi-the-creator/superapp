@@ -1,0 +1,13 @@
+W052 DESIGN, written before any return was computed (seen: file headers and first/last rows).
+IDEA: same-calendar-month seasonality (Heston & Sadka 2008; Keloharju, Linnainmaa & Nyberg 2016). Facts on the papers: search summaries only, UNVERIFIED.
+DATA: French value-weighted 49 and 12 industries, daily, delisted companies included; compounded to calendar months. Full months only. Market = Mkt-RF + RF; tech = BusEq of the 12.
+SIGNAL for month (y,m): mean over past years of the industry's return in calendar month m minus the equal-weight industry mean. Needs 5 past years. Year y-1 is skipped (momentum).
+VARIANTS (6, on 49 industries): A years 2-10 top 5; B years 2-10 top 10; C years 2-20 top 5; D years 2-20 top 10; E years 2-20 top 10 ranked by same month MINUS other months;
+ O (control, cannot be chosen) years 2-20 top 10 best in all OTHER months.
+TRADE: equal weight, in at last close before the month (signal is a year old, so no lookahead), 0.05%/side on every weight change incl. drift.
+COMPARE: EW = all industries, same cost; market; tech. TAX: 25% of each year's net gain (losses carried) for rule and EW; market and tech held, 25% at the end.
+SELECT 1936-1979 by t versus EW net of cost among A-E; CHECK 1980-2026; SHOW 2004-2026.
+PASS in the check, chosen variant: 1) net excess over EW t>=2; 2) alpha on the market, net, t>=2; 3) after cost and tax above market held;
+ 4) gross beats 95% of 500 shuffles (each year the calendar month looked up is another month, same years and same number held); 5) positive versus EW when entered and left one day late;
+ 6) 12 industries, same years, top 3: positive versus EW net; 7) above control O, net; 8) positive versus EW net in 2004-2026.
+Anything else = REJECT. Nothing added after the result. Years to t 3.2 = (3.2*sd/mean)^2 from the check and from 2004-2026.

@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:54:14+00:00",
-   "found": "Buying before dividends: costs eat the whole gain",
+   "at": "2027-01-02T16:13:27+00:00",
+   "found": "Industry calendar months: worked before 1980, gone since 2004",
    "hist": [
+    {
+     "at": "2027-01-02T16:13:27+00:00",
+     "task": "Do industries repeat their best calendar months?",
+     "text": "Industry calendar months: worked before 1980, gone since 2004",
+     "secs": 400,
+     "job": "W052",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:54:14+00:00",
      "task": "A published idea we have not tested yet",
@@ -196,39 +205,39 @@
      "job": "W037",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:17:50+00:00",
-     "task": "Hold less when the market is stormy",
-     "text": "Leaving stocks when the yield curve inverts lost to a fixed mix of equal risk",
-     "secs": 402,
-     "job": "W036",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Do industries repeat their best calendar months, 1926-2026?"
+     "text": "Which tax and cost rules raise every portfolio's result for certain?"
     }
    ],
    "avg": 316,
-   "tasks": 21,
-   "first": 21,
+   "tasks": 22,
+   "first": 22,
    "waiting": [],
-   "since": "2027-01-02T15:54:14+00:00",
-   "task": "Do industries repeat their best calendar months?",
-   "done": "2027-01-02T15:54:14+00:00"
+   "since": "2027-01-02T16:13:27+00:00",
+   "task": "Less tax and cost in every portfolio",
+   "done": "2027-01-02T16:13:27+00:00"
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T15:54:14+00:00",
-   "found": "1.19 points a year before costs, 0.07 after",
-   "since": "2027-01-02T15:54:14+00:00",
+   "at": "2027-01-02T16:13:27+00:00",
+   "found": "Minus 0.7 points a year after costs since 2004",
+   "since": "2027-01-02T16:13:27+00:00",
    "task": "Filing",
-   "done": "2027-01-02T15:54:14+00:00",
+   "done": "2027-01-02T16:13:27+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T16:13:27+00:00",
+     "task": "Filing",
+     "text": "Minus 0.7 points a year after costs since 2004",
+     "secs": 0,
+     "job": "W052",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:54:14+00:00",
      "task": "Filing",
@@ -291,19 +300,10 @@
      "job": "W042",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:23:46+00:00",
-     "task": "Trying to break the sweep",
-     "text": "Stands as not proven. What survives is which stocks to avoid, mainly small ones",
-     "secs": 112,
-     "job": "W037",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [],
-   "avg": 92,
+   "avg": 85,
    "tasks": 8,
    "first": 8,
    "waiting": []
@@ -797,6 +797,20 @@
   {
    "who": "backtest",
    "to": "manager",
+   "at": "2027-01-02T16:13:27+00:00",
+   "text": "Minus 0.7 points a year after costs since 2004",
+   "task": "Filing"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T16:13:27+00:00",
+   "text": "Industry calendar months: worked before 1980, gone since 2004",
+   "task": "Do industries repeat their best calendar months?"
+  },
+  {
+   "who": "backtest",
+   "to": "manager",
    "at": "2027-01-02T15:54:14+00:00",
    "text": "1.19 points a year before costs, 0.07 after",
    "task": "Filing"
@@ -1199,20 +1213,6 @@
    "at": "2027-01-02T14:54:29+00:00",
    "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
    "task": "A second price source if the first one fails"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T14:54:29+00:00",
-   "text": "All fixes made. Ready for the first trading day",
-   "task": "A second price source if the first one fails"
-  },
-  {
-   "who": "qa",
-   "to": "manager",
-   "at": "2027-01-02T14:54:28+00:00",
-   "text": "The rehearsal works, also with a full day without prices. Five small fixes needed",
-   "task": "Is everything ready for the first trading day?"
   }
  ],
  "research": [
@@ -1280,10 +1280,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1895,
+  "tests": 1902,
   "proven": 0
  },
- "updated": "2027-01-02T15:54:14+00:00",
+ "updated": "2027-01-02T16:13:27+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1349,9 +1349,9 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 8 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W052",
+   "id": "W053",
    "kind": "idea",
-   "title": "Do industries repeat their best calendar months?",
+   "title": "Less tax and cost in every portfolio",
    "steps": [
     {
      "who": "researcher",
@@ -1374,10 +1374,41 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:54:14+00:00",
-   "last": "Do industries repeat their best calendar months?",
+   "at": "2027-01-02T16:13:27+00:00",
+   "last": "Less tax and cost in every portfolio",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W052",
+   "kind": "idea",
+   "title": "Do industries repeat their best calendar months?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T16:13:27+00:00",
+   "last": "Minus 0.7 points a year after costs since 2004",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W051",
@@ -1459,37 +1490,6 @@
    ],
    "at": "2027-01-02T15:47:52+00:00",
    "last": "Rerun done. Switch keeps waiting in XLK",
-   "by": "backtest",
-   "done": "rejected"
-  },
-  {
-   "id": "W048",
-   "kind": "idea",
-   "title": "Switch also when the market is under its 200-day average",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:45:39+00:00",
-   "last": "Rerun done. Switch stays as it is",
    "by": "backtest",
    "done": "rejected"
   }
