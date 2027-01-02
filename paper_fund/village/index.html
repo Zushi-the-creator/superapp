@@ -74,7 +74,7 @@ const A=[['manager','Manager','#e0a63a','Decides, fixes and reports. The only on
 ['coach','Coach','#c0699a','Compares forecasts with results and spots fading rules.','Forecasts, live results and the shadow lab','A score per forecast: stop or continue','Every night'],
 ['qa','Quality control','#5d6b7d','Checks that every robot did its job, on time and correctly, and that the next shift will run.','Schedules, logs, tests and the other robots\' claims','Ready or not ready, and who is late','Every night']].map(a=>({key:a[0],name:a[1],color:a[2],role:a.slice(3)})),K=Object.fromEntries(A.map(a=>[a.key,a]));
 let D=null,V=null,sel='manager',busy=false,talker=null,seen=null,Q=[];
-const agent=k=>D?.agents?.[k]||{},state=k=>{const a=agent(k);return a.state==='work'&&Date.now()-Date.parse(a.at)>3*36e5?'rest':a.state||'rest'},when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const agent=k=>D?.agents?.[k]||{},stale=k=>agent(k).state==='work'&&Date.now()-Date.parse(agent(k).at)>25*6e4,state=k=>stale(k)?'rest':agent(k).state||'rest',when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 const usd=(v,s)=>(v<0?'−':s&&v>0?'+':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US'),pc=(v,n=2)=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(n)+'%',tone=v=>v>0?'up':v<0?'down':'',has=v=>typeof v==='number'&&isFinite(v);
 $('tags').innerHTML=A.map(a=>`<button type="button" id="t-${a.key}" data-k="${a.key}">${a.name}</button>`).join('')+'<button type="button" id="t-brain" data-k="brain">Central brain</button>';
 const dur=s=>s==null?'':s<60?s+'s':s<3600?Math.floor(s/60)+'m '+(s%60?s%60+'s':''):Math.floor(s/3600)+'h '+Math.round(s%3600/60)+'m';
@@ -93,7 +93,7 @@ let foc=null;const near=k=>!foc||k===foc||k===goal(foc)||k===feed(foc)||goal(k)=
 // Keeps the open panel in step with the robot.
 function shown(k){if(foc===k||sel===k){const a=agent(k),s=state(k),e=$('as');if(e&&D)e.textContent=(s==='alert'?'Needs attention. ':'')+doing(k)+'.'}}
 // The one sentence about what a robot does this very second. The label, the panel and the strip all read it, so they can never disagree with the walk on the screen.
-function doing(k){const w=waits(k),g=R8[k]?.go;const u=goal(k);return g?g:u&&R8[k]&&R8[k].g!==u?'Bringing the result to the '+K[u].name.toLowerCase():state(k)==='work'?'Working':w?'On the bench, waiting for the '+K[w].name.toLowerCase()+"'s answer":'Resting until the next shift'}
+function doing(k){const w=waits(k),g=R8[k]?.go;const u=goal(k);return g?g:u&&R8[k]&&R8[k].g!==u?'Bringing the result to the '+K[u].name.toLowerCase():state(k)==='work'?'Working':stale(k)?'Paused, the task goes on in the next shift':w?'On the bench, waiting for the '+K[w].name.toLowerCase()+"'s answer":'Resting until the next shift'}
 function tell(k){const d=doing(k);say(k,d==='Working'?agent(k).task:d)}
 function say(k,t){talker=k;$('say').replaceChildren(Object.assign(document.createElement('b'),{textContent:K[k].name}),String(t??''));$('say').classList.add('on')}const hush=()=>{$('say').classList.remove('on')};
 // Names keep off the robots: each name takes the first free place around its own robot (above, below, right, left) and stays there while it is free. With no free place it is hidden; the robot can still be clicked.

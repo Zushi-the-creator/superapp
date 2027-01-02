@@ -131,8 +131,8 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T11:55:52+00:00",
-   "found": "Three new ideas tested in 40 versions. None beats XLK at equal risk.",
+   "at": "2027-01-02T14:34:09+00:00",
+   "found": "Paused, usage limit",
    "hist": [
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -166,17 +166,17 @@
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T11:55:52+00:00",
+   "since": "2027-01-02T14:34:09+00:00",
    "task": "Find a strategy that earns when XLK does not",
-   "done": "2027-01-02T11:03:27+00:00"
+   "done": "2027-01-02T14:34:09+00:00"
   },
   "backtest": {
    "state": "work",
-   "at": "2027-01-02T11:55:52+00:00",
-   "found": "Rejection upheld: no proven gain from entering in steps",
-   "since": "2027-01-02T11:55:52+00:00",
+   "at": "2027-01-02T14:34:09+00:00",
+   "found": "Paused, usage limit",
+   "since": "2027-01-02T14:34:09+00:00",
    "task": "How much do disappeared companies lower our test results?",
-   "done": "2027-01-02T11:25:11+00:00",
+   "done": "2027-01-02T14:34:09+00:00",
    "hist": [
     {
      "at": "2027-01-02T11:08:01+00:00",
@@ -231,8 +231,8 @@
   },
   "lab": {
    "state": "work",
-   "at": "2027-01-02T11:55:52+00:00",
-   "found": "Entering in steps does not raise returns, it only narrows start-day luck",
+   "at": "2027-01-02T14:34:09+00:00",
+   "found": "Paused, usage limit",
    "hist": [
     {
      "at": "2027-01-02T10:52:02+00:00",
@@ -266,9 +266,9 @@
    "tasks": 1,
    "first": 1,
    "waiting": [],
-   "since": "2027-01-02T11:55:52+00:00",
+   "since": "2027-01-02T14:34:09+00:00",
    "task": "Is momentum better without each stock's best single day?",
-   "done": "2027-01-02T11:03:27+00:00"
+   "done": "2027-01-02T14:34:09+00:00"
   },
   "redteam": {
    "state": "rest",
@@ -333,12 +333,12 @@
    "done": "2027-01-02T11:29:00+00:00"
   },
   "news": {
-   "state": "work",
-   "at": "2027-01-02T11:55:52+00:00",
-   "found": "No new reason to drop a stock. Four stocks may publish early results on 11-13 January",
-   "since": "2027-01-02T11:55:52+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:34:09+00:00",
+   "found": "Paused, usage limit",
+   "since": "2027-01-02T14:34:09+00:00",
    "task": "Does avoiding earnings dates really help?",
-   "done": "2027-01-02T11:04:08+00:00",
+   "done": "2027-01-02T14:34:09+00:00",
    "hist": [
     {
      "at": "2027-01-02T10:56:50+00:00",
@@ -510,12 +510,12 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T11:55:52+00:00",
-   "state": "work",
-   "at": "2027-01-02T11:55:52+00:00",
+   "since": "2027-01-02T14:34:09+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:34:09+00:00",
    "task": "Confirming the fixes of the village page",
-   "found": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
-   "done": "2027-01-02T11:20:43+00:00",
+   "found": "Paused, usage limit",
+   "done": "2027-01-02T14:34:09+00:00",
    "hist": [
     {
      "at": "2027-01-02T11:21:12+00:00",
@@ -973,7 +973,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:55:52+00:00",
+ "updated": "2027-01-02T14:34:09+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1260,11 +1260,9 @@
  ],
  "places": {},
  "feeds": {
-  "qa": "manager",
   "researcher": "coach",
   "lab": "data",
-  "backtest": "data",
-  "news": "manager"
+  "backtest": "data"
  },
  "waits": {
   "manager": "qa"
