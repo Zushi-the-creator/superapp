@@ -1,0 +1,16 @@
+W051 DESIGN, written 2027-01-02 before any return was computed (seen: file headers, dividend counts only).
+IDEA: dividend month premium (Hartzmark & Solomon, JFE 2013): stocks rise in months with a PREDICTED ex-dividend date; dividend-seeking buyers push prices up before it.
+DATA: h3/hist.npz adjusted O,C,DV 2015-2026 (survivors only); imp_data/stock_dividend_events.parquet (HF defeatbeta, ODC-BY, downloaded earlier by W006), dates = ex-dates.
+SIGNAL at last close of month m-1, from ex-dates dated <= that close. N = distinct months with a dividend in the last 12. Payer: 1<=N<=8 (monthly payers out).
+ N 3-8: predicted if ex-date in m-3. N 1-2: predicted if ex-date in m-12.
+UNIVERSE: top 600 by mean dollar volume of the last 63 sessions at that close, price exists.
+TRADE: buy open of first session of month, sell open of first session of next month; equal weight. Only changed names and rebalancing pay 0.05%/side.
+VARIANTS (4): V1 primary = above; V2 = top 200 only; V3 = daily book holding each stock from open 15 sessions before the predicted ex-date (last ex-date + 91 days for N 3-8,
+ +364 days for N 1-2) to the open of the session of the predicted ex-date; V4 = same with 30 sessions. V3/V4 are marked each open.
+CONTROLS: P = all payers of the same universe, equal weight, same costs; 500 random picks of the same number of payers each month (V1,V2);
+ lag profile = the same signal one and two months late; SPY and XLK held (tax at the end).
+TAX: 25% of each calendar year's net gain for the rule and P (losses carried), 25% at the end for SPY/XLK.
+PERIODS: selection 2016-2021, check 2022-2026. Chosen variant = highest t versus P in selection.
+PASS (all, in the check period, chosen variant): 1) net excess over P > 0 with t>=2; 2) alpha on SPY (monthly regression, net of cost) > 0 with t>=2;
+ 3) after cost and tax above SPY held; 4) beats 95% of random picks (V1/V2); 5) V1 itself positive versus P in both periods. "Proven" would need t>=3.2 live.
+ XLK is shown, not a condition for a shadow. Anything else = REJECT. No added variants after the result.

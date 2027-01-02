@@ -1,0 +1,34 @@
+names lost inside a month 0
+V1 names 127.68181818181819 of payers 405.6136363636364 ex-date came in month 0.87, others 0.06; cost/yr 1.19% P 0.07%
+V1       sel net/yr after tax  11.9 | P  11.9 SPY  14.4 XLK  23.9 | vs P +0.07/yr t +0.09 sd 1.9 | alpha SPY -2.8 t -1.16 beta 1.09 | vs SPY t -0.48
+V1       chk net/yr after tax   7.3 | P   7.3 SPY   8.1 XLK  11.5 | vs P +0.06/yr t +0.07 sd 2.0 | alpha SPY +1.2 t +0.30 beta 0.84 | vs SPY t -0.15
+V1       all net/yr after tax   9.8 | P   9.8 SPY  12.1 XLK  19.1 | vs P +0.07/yr t +0.11 sd 2.0 | alpha SPY -0.7 t -0.29 beta 0.99 | vs SPY t -0.40
+   gross vs P sel +1.19/yr t +1.49
+   gross vs P chk +1.19/yr t +1.32
+   gross vs P all +1.19/yr t +2.00
+   beats random sel 0.92
+   beats random chk 0.878
+   beats random all 0.956
+   months after 1 ['-1.78 t -2.19', '-1.35 t -1.25', '-1.58 t -2.41']
+   months after 2 ['+0.16 t +0.20', '+0.78 t +0.60', '+0.44 t +0.60']
+V2 names 43.35606060606061 of payers 135.06060606060606 ex-date came in month 0.89, others 0.06; cost/yr 1.19% P 0.09%
+V2       sel net/yr after tax  12.7 | P  12.4 SPY  14.4 XLK  23.9 | vs P +0.24/yr t +0.24 sd 2.5 | alpha SPY -1.2 t -0.61 beta 1.04 | vs SPY t -0.24
+V2       chk net/yr after tax   9.1 | P   8.8 SPY   8.1 XLK  11.5 | vs P +0.56/yr t +0.36 sd 3.4 | alpha SPY +2.9 t +0.87 beta 0.89 | vs SPY t +0.50
+V2       all net/yr after tax  11.1 | P  10.7 SPY  12.1 XLK  19.1 | vs P +0.39/yr t +0.43 sd 3.0 | alpha SPY +0.9 t +0.46 beta 0.98 | vs SPY t +0.28
+   gross vs P sel +1.34/yr t +1.31
+   gross vs P chk +1.67/yr t +1.08
+   gross vs P all +1.49/yr t +1.67
+   beats random sel 0.862
+   beats random chk 0.792
+   beats random all 0.91
+   months after 1 ['-0.46 t -0.37', '+1.25 t +0.73', '+0.32 t +0.31']
+   months after 2 ['-1.81 t -1.46', '-0.61 t -0.38', '-1.26 t -1.27']
+V3 names 90.97866184448463 cost/yr 2.51%
+V3       sel net/yr after tax  11.9 | P  11.9 SPY  14.4 XLK  23.9 | vs P +0.05/yr t +0.03 sd 3.7 | alpha SPY -2.9 t -1.15 beta 1.10 | vs SPY t -0.46
+V3       chk net/yr after tax   8.2 | P   7.3 SPY   8.1 XLK  11.5 | vs P +1.22/yr t +1.00 sd 2.7 | alpha SPY +2.4 t +0.59 beta 0.83 | vs SPY t +0.14
+V3       all net/yr after tax  10.2 | P   9.8 SPY  12.1 XLK  19.1 | vs P +0.58/yr t +0.58 sd 3.3 | alpha SPY -0.1 t -0.06 beta 0.99 | vs SPY t -0.16
+V4 names 181.0853526220615 cost/yr 1.39%
+V4       sel net/yr after tax  11.7 | P  11.9 SPY  14.4 XLK  23.9 | vs P -0.37/yr t -0.40 sd 2.2 | alpha SPY -2.9 t -1.32 beta 1.07 | vs SPY t -0.75
+V4       chk net/yr after tax   8.1 | P   7.3 SPY   8.1 XLK  11.5 | vs P +1.01/yr t +1.31 sd 1.7 | alpha SPY +2.4 t +0.62 beta 0.81 | vs SPY t +0.09
+V4       all net/yr after tax  10.0 | P   9.8 SPY  12.1 XLK  19.1 | vs P +0.26/yr t +0.43 sd 2.0 | alpha SPY -0.1 t -0.06 beta 0.96 | vs SPY t -0.32
+chosen V2

@@ -2178,6 +2178,45 @@
     "who": "researcher",
     "act": "open",
     "text": "A published idea we have not tested yet"
+   },
+   {
+    "at": "2027-01-02T15:54:14+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "Buying before dividends: costs eat the whole gain",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w051_run.py",
+    "secs": 480
+   },
+   {
+    "at": "2027-01-02T15:54:14+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Filing"
+   },
+   {
+    "at": "2027-01-02T15:54:14+00:00",
+    "who": "backtest",
+    "act": "close",
+    "n": 1,
+    "text": "1.19 points a year before costs, 0.07 after",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W052",
+  "kind": "idea",
+  "title": "Do industries repeat their best calendar months?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:54:14+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Do industries repeat their best calendar months?"
    }
   ]
  }

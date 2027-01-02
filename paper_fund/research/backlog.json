@@ -458,7 +458,9 @@
   "value": 3,
   "task": "One published idea we have not tested, for large US stocks",
   "why": "All our own variations have failed; look outside",
-  "made": "2027-01-02T15:47:52+00:00"
+  "made": "2027-01-02T15:47:52+00:00",
+  "done": "2027-01-02T15:54:14+00:00",
+  "result": "W051 rejected"
  },
  {
   "id": "I048",
@@ -468,5 +470,13 @@
   "why": "W050: chosen for February",
   "made": "2027-01-02T15:51:25+00:00",
   "wait": "not before 2027-02-01"
+ },
+ {
+  "id": "I049",
+  "who": "researcher",
+  "value": 3,
+  "task": "Do industries repeat their best calendar months, 1926-2026?",
+  "why": "Published, confirmed once, and testable without missing companies",
+  "made": "2027-01-02T15:54:14+00:00"
  }
 ]

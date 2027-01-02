@@ -131,9 +131,18 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T15:47:52+00:00",
-   "found": "No other waiting place beats XLK. Most of the past lead came from the stocks",
+   "at": "2027-01-02T15:54:14+00:00",
+   "found": "Buying before dividends: costs eat the whole gain",
    "hist": [
+    {
+     "at": "2027-01-02T15:54:14+00:00",
+     "task": "A published idea we have not tested yet",
+     "text": "Buying before dividends: costs eat the whole gain",
+     "secs": 480,
+     "job": "W051",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T15:47:52+00:00",
      "task": "Where should Switch wait: XLK, SPY or both?",
@@ -196,39 +205,39 @@
      "job": "W036",
      "act": "send",
      "ok": true
-    },
-    {
-     "at": "2027-01-02T15:15:30+00:00",
-     "task": "A rule from another family, no missing companies",
-     "text": "Holding fewer stocks when they look expensive matched a fixed mix of equal risk, no better",
-     "secs": 420,
-     "job": "W035",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "One published idea we have not tested, for large US stocks"
+     "text": "Do industries repeat their best calendar months, 1926-2026?"
     }
    ],
-   "avg": 308,
-   "tasks": 20,
-   "first": 20,
+   "avg": 316,
+   "tasks": 21,
+   "first": 21,
    "waiting": [],
-   "since": "2027-01-02T15:47:52+00:00",
-   "task": "A published idea we have not tested yet",
-   "done": "2027-01-02T15:47:52+00:00"
+   "since": "2027-01-02T15:54:14+00:00",
+   "task": "Do industries repeat their best calendar months?",
+   "done": "2027-01-02T15:54:14+00:00"
   },
   "backtest": {
    "state": "rest",
-   "at": "2027-01-02T15:47:52+00:00",
-   "found": "Rerun done. Switch keeps waiting in XLK",
-   "since": "2027-01-02T15:47:52+00:00",
-   "task": "Rerunning the script",
-   "done": "2027-01-02T15:47:52+00:00",
+   "at": "2027-01-02T15:54:14+00:00",
+   "found": "1.19 points a year before costs, 0.07 after",
+   "since": "2027-01-02T15:54:14+00:00",
+   "task": "Filing",
+   "done": "2027-01-02T15:54:14+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T15:54:14+00:00",
+     "task": "Filing",
+     "text": "1.19 points a year before costs, 0.07 after",
+     "secs": 0,
+     "job": "W051",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T15:47:52+00:00",
      "task": "Rerunning the script",
@@ -291,19 +300,10 @@
      "job": "W037",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T15:18:21+00:00",
-     "task": "Checking the 12 cells",
-     "text": "The gain is only the market going up. No rule change now; it may return in February with a frozen score",
-     "secs": 124,
-     "job": "W034",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [],
-   "avg": 98,
+   "avg": 92,
    "tasks": 8,
    "first": 8,
    "waiting": []
@@ -649,10 +649,6 @@
    ],
    "plan": [
     {
-     "at": "2027-01-03T02:41:00+00:00",
-     "text": "1 Feb rule change: put the idle 20,000 dollars of Mix in XLK, or the frozen score of a stopped book"
-    },
-    {
      "at": "2027-01-04T22:12:00+00:00",
      "text": "Recompute every trade"
     }
@@ -798,6 +794,20 @@
   }
  },
  "log": [
+  {
+   "who": "backtest",
+   "to": "manager",
+   "at": "2027-01-02T15:54:14+00:00",
+   "text": "1.19 points a year before costs, 0.07 after",
+   "task": "Filing"
+  },
+  {
+   "who": "researcher",
+   "to": "backtest",
+   "at": "2027-01-02T15:54:14+00:00",
+   "text": "Buying before dividends: costs eat the whole gain",
+   "task": "A published idea we have not tested yet"
+  },
   {
    "who": "manager",
    "to": "manager",
@@ -1203,20 +1213,6 @@
    "at": "2027-01-02T14:54:28+00:00",
    "text": "The rehearsal works, also with a full day without prices. Five small fixes needed",
    "task": "Is everything ready for the first trading day?"
-  },
-  {
-   "who": "data",
-   "to": "manager",
-   "at": "2027-01-02T14:52:39+00:00",
-   "text": "A second source matches prices to the cent, for the newest days only",
-   "task": "A second price source if the first one fails"
-  },
-  {
-   "who": "researcher",
-   "to": "backtest",
-   "at": "2027-01-02T14:52:38+00:00",
-   "text": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
-   "task": "How much must each strategy earn above XLK to win?"
   }
  ],
  "research": [
@@ -1284,10 +1280,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1887,
+  "tests": 1895,
   "proven": 0
  },
- "updated": "2027-01-02T15:51:11+00:00",
+ "updated": "2027-01-02T15:54:14+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1353,9 +1349,9 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 8 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W051",
+   "id": "W052",
    "kind": "idea",
-   "title": "A published idea we have not tested yet",
+   "title": "Do industries repeat their best calendar months?",
    "steps": [
     {
      "who": "researcher",
@@ -1378,10 +1374,41 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:47:52+00:00",
-   "last": "A published idea we have not tested yet",
+   "at": "2027-01-02T15:54:14+00:00",
+   "last": "Do industries repeat their best calendar months?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W051",
+   "kind": "idea",
+   "title": "A published idea we have not tested yet",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T15:54:14+00:00",
+   "last": "1.19 points a year before costs, 0.07 after",
+   "by": "backtest",
+   "done": "rejected"
   },
   {
    "id": "W050",
@@ -1464,27 +1491,6 @@
    "at": "2027-01-02T15:45:39+00:00",
    "last": "Rerun done. Switch stays as it is",
    "by": "backtest",
-   "done": "rejected"
-  },
-  {
-   "id": "W047",
-   "kind": "finding",
-   "title": "Mix: XLK instead of Breakout in calm markets",
-   "steps": [
-    {
-     "who": "backtest",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T15:42:43+00:00",
-   "last": "Mix stays as it is",
-   "by": "manager",
    "done": "rejected"
   }
  ],
