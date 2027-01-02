@@ -1,8 +1,8 @@
 import sys,numpy as np,time
 R='/tmp/claude-0/s/407773499896/scratchpad/';src=open('/home/user/superapp/paper_fund/research/books_bt.py').read().split('def stat(r)')[0]
 src=src.replace('sys.argv[1]',"R+'h3/hist.npz'")
-a="q = np.where(np.isnan(q), 1, q); eq";b="x = np.where(np.isnan(x), q[-1], x); got";assert a in src and b in src
-src=src.replace(a,"q = np.where(np.isnan(q), 1, q); q, TA = HOOK(q); eq").replace(b,"x = np.where(np.isnan(x), q[-1], x); x = np.where(TA, q[-1], x*(HX if HX<1 else 1)); got")
+a="q = carry(q); eq";b="x = np.where(np.isnan(x), q[-1], x); got";assert a in src and b in src
+src=src.replace(a,"q = carry(q); q, TA = HOOK(q); eq").replace(b,"x = np.where(np.isnan(x), q[-1], x); x = np.where(TA, q[-1], x*(HX if HX<1 else 1)); got")
 exec(src);HX=1.
 _p=picks
 def picks(k,i,N,rng): return _p('mom' if DANGER[i] else 'brk',i,N,rng) if k=='main' else _p(k,i,N,rng)

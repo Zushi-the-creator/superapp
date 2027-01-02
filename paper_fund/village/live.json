@@ -131,7 +131,7 @@
   },
   "researcher": {
    "state": "work",
-   "at": "2027-01-02T14:42:31+00:00",
+   "at": "2027-01-02T14:43:53+00:00",
    "found": "Insider data refused by the source. Buying before Fed decisions tested instead: no gain",
    "hist": [
     {
@@ -141,7 +141,7 @@
      "secs": 340,
      "job": "W017",
      "act": "send",
-     "ok": null
+     "ok": true
     },
     {
      "at": "2027-01-02T14:36:50+00:00",
@@ -181,19 +181,19 @@
     }
    ],
    "avg": 3472,
-   "tasks": 2,
-   "first": 2,
+   "tasks": 3,
+   "first": 3,
    "waiting": [],
    "since": "2027-01-02T14:42:31+00:00",
    "task": "A better strategy on a century of data",
    "done": "2027-01-02T14:42:31+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T14:42:31+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:43:53+00:00",
    "found": "Recomputed with new code and confirmed: not proven",
-   "since": "2027-01-02T14:42:31+00:00",
-   "task": "Is momentum better without each stock's best single day?",
+   "since": "2027-01-02T14:43:53+00:00",
+   "task": "Checking the test of buying before Fed decisions",
    "done": "2027-01-02T14:42:31+00:00",
    "hist": [
     {
@@ -266,15 +266,13 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Results are waiting for it: Does insider buying predict returns?"
+     "text": "Check the chance model of the stock list on dates it never saw"
     }
    ],
    "avg": 1815,
    "tasks": 6,
    "first": 6,
-   "waiting": [
-    "Does insider buying predict returns?"
-   ]
+   "waiting": []
   },
   "lab": {
    "state": "rest",
@@ -327,12 +325,30 @@
    "done": "2027-01-02T14:37:48+00:00"
   },
   "redteam": {
-   "state": "work",
-   "at": "2027-01-02T14:42:31+00:00",
-   "found": "Entering in steps has no proven gain in return or risk",
-   "since": "2027-01-02T14:42:31+00:00",
-   "task": "Last attack on trend following and the momentum change",
+   "state": "rest",
+   "at": "2027-01-02T14:43:53+00:00",
+   "found": "Removing the best day has no proven gain. The ranks stay",
+   "since": "2027-01-02T14:43:53+00:00",
+   "task": "Is momentum better without each stock's best single day?",
    "hist": [
+    {
+     "at": "2027-01-02T14:43:53+00:00",
+     "task": "Last attack on trend following and the momentum change",
+     "text": "No proven edge over XLK in trend following or low beta",
+     "secs": 83,
+     "job": "W013",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T14:43:53+00:00",
+     "task": "Last attack on trend following and the momentum change",
+     "text": "Removing the best day has no proven gain. The ranks stay",
+     "secs": 82,
+     "job": "W014",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T11:29:00+00:00",
      "task": "Last attack on the rejected ideas",
@@ -382,11 +398,11 @@
      "text": "Find a rule that moves differently from the others to replace Monthly in February"
     }
    ],
-   "avg": 185,
+   "avg": 156,
    "tasks": 2,
    "first": 2,
    "waiting": [],
-   "done": "2027-01-02T11:29:00+00:00"
+   "done": "2027-01-02T14:43:53+00:00"
   },
   "news": {
    "state": "rest",
@@ -658,6 +674,20 @@
   }
  },
  "log": [
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T14:43:53+00:00",
+   "text": "Removing the best day has no proven gain. The ranks stay",
+   "task": "Is momentum better without each stock's best single day?"
+  },
+  {
+   "who": "redteam",
+   "to": "manager",
+   "at": "2027-01-02T14:43:53+00:00",
+   "text": "No proven edge over XLK in trend following or low beta",
+   "task": "Is momentum better without each stock's best single day?"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1113,7 +1143,7 @@
   "tests": 948,
   "proven": 0
  },
- "updated": "2027-01-02T14:42:31+00:00",
+ "updated": "2027-01-02T14:43:53+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1179,68 +1209,6 @@
  "money_note": "Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of 2026-12-31. No trade is filled yet: all orders wait for the first open. Backtest: yearly return 2016-2026 after costs and tax. Companies that disappeared are missing, so it is 0 to 5 points a year too high. Worst fall in the test, before the 50% stop: XLK 34%, Switch 48%, both weekly strategies 58%, Monthly 67%, Daily 83%, Breakout 84%.",
  "jobs": [
   {
-   "id": "W013",
-   "kind": "idea",
-   "title": "Find a strategy that earns when XLK does not",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:42:30+00:00",
-   "last": "Last attack on trend following and the momentum change",
-   "by": "redteam",
-   "done": null
-  },
-  {
-   "id": "W014",
-   "kind": "idea",
-   "title": "Is momentum better without each stock's best single day?",
-   "steps": [
-    {
-     "who": "lab",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:42:31+00:00",
-   "last": "Last attack on trend following and the momentum change",
-   "by": "redteam",
-   "done": null
-  },
-  {
    "id": "W017",
    "kind": "idea",
    "title": "Does insider buying predict returns?",
@@ -1253,7 +1221,7 @@
     {
      "who": "backtest",
      "n": 1,
-     "s": "wait"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1266,9 +1234,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T14:42:31+00:00",
-   "last": "Insider data refused by the source. Buying before Fed decisions tested instead: no gain",
-   "by": "researcher",
+   "at": "2027-01-02T14:43:53+00:00",
+   "last": "Checking the test of buying before Fed decisions",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1366,63 +1334,73 @@
    "done": "done"
   },
   {
-   "id": "W012",
-   "kind": "finding",
-   "title": "Price history that includes the companies that disappeared",
+   "id": "W014",
+   "kind": "idea",
+   "title": "Is momentum better without each stock's best single day?",
    "steps": [
     {
-     "who": "data",
+     "who": "lab",
      "n": 0,
      "s": "done"
     },
     {
-     "who": "manager",
-     "n": 1,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T11:32:15+00:00",
-   "last": "Not finished. The rest waits for a new data key",
-   "by": "manager",
-   "done": "done"
-  },
-  {
-   "id": "W011",
-   "kind": "fault",
-   "title": "Is everything on the village page correct?",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
+     "who": "backtest",
      "n": 1,
      "s": "done"
     },
     {
-     "who": "qa",
+     "who": "redteam",
      "n": 2,
      "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
     }
    ],
-   "at": "2027-01-02T14:37:58+00:00",
-   "last": "All ten fixes of the page are confirmed",
-   "by": "qa",
-   "done": "done"
+   "at": "2027-01-02T14:43:53+00:00",
+   "last": "Removing the best day has no proven gain. The ranks stay",
+   "by": "redteam",
+   "done": "rejected"
+  },
+  {
+   "id": "W013",
+   "kind": "idea",
+   "title": "Find a strategy that earns when XLK does not",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "done"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:43:53+00:00",
+   "last": "No proven edge over XLK in trend following or low beta",
+   "by": "redteam",
+   "done": "rejected"
   }
  ],
- "places": {
-  "researcher": "backtest"
- },
+ "places": {},
  "feeds": {
-  "redteam": "backtest",
+  "backtest": "researcher",
   "researcher": "coach",
   "coach": "execution"
  },
- "waits": {
-  "backtest": "redteam",
-  "lab": "redteam"
- }
+ "waits": {}
 }
