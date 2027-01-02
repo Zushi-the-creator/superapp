@@ -83,7 +83,9 @@
   "value": 3,
   "task": "Put the percentile score into the nightly routine",
   "why": "W009: the present score cannot show skill",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T14:44:54+00:00",
+  "result": "tools/skill.py, every night"
  },
  {
   "id": "I011",
@@ -107,7 +109,9 @@
   "value": 3,
   "task": "Set the number of baskets each book needs and give each book one look only",
   "why": "Red team on W009",
-  "made": "2027-01-02T11:08:02+00:00"
+  "made": "2027-01-02T11:08:02+00:00",
+  "done": "2027-01-02T14:44:54+00:00",
+  "result": "Counts and review dates in ROUTINE.md"
  },
  {
   "id": "I014",

@@ -874,6 +874,31 @@
     "who": "coach",
     "act": "open",
     "text": "What in our own work helps, and what wastes time?"
+   },
+   {
+    "at": "2027-01-02T14:44:54+00:00",
+    "who": "coach",
+    "act": "send",
+    "n": 0,
+    "text": "Checking our own engine paid off most. Nine review dates and a nightly skill score are set",
+    "to": "manager",
+    "evidence": "paper_fund/ROUTINE.md",
+    "secs": 116
+   },
+   {
+    "at": "2027-01-02T14:44:54+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Putting the review dates in place"
+   },
+   {
+    "at": "2027-01-02T14:44:54+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Nightly skill score and fixed review dates are in place",
+    "to": "done"
    }
   ]
  },

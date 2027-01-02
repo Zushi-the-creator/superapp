@@ -3,11 +3,20 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T14:42:30+00:00",
-   "task": "Deciding on the earnings rule",
-   "since": "2027-01-02T14:42:30+00:00",
-   "found": "The earnings rule stays; a longer test waits for data",
+   "at": "2027-01-02T14:44:54+00:00",
+   "task": "Putting the review dates in place",
+   "since": "2027-01-02T14:44:54+00:00",
+   "found": "Nightly skill score and fixed review dates are in place",
    "hist": [
+    {
+     "at": "2027-01-02T14:44:54+00:00",
+     "task": "Putting the review dates in place",
+     "text": "Nightly skill score and fixed review dates are in place",
+     "secs": 0,
+     "job": "W019",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T14:42:30+00:00",
      "task": "Deciding on the earnings rule",
@@ -70,15 +79,6 @@
      "job": "W006",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T11:04:08+00:00",
-     "task": "Decide on the four early reporters",
-     "text": "No stock dropped. An early release is not a scheduled report. Unity filings are checked before the open on Monday",
-     "secs": 0,
-     "job": "W007",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -127,7 +127,7 @@
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T14:42:30+00:00"
+   "done": "2027-01-02T14:44:54+00:00"
   },
   "researcher": {
    "state": "work",
@@ -560,13 +560,22 @@
    "waiting": []
   },
   "coach": {
-   "state": "work",
-   "at": "2027-01-02T14:42:31+00:00",
-   "found": "A percentile score against 1,000 random baskets is ready. It needs about 48 finished baskets",
-   "since": "2027-01-02T14:42:31+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:44:54+00:00",
+   "found": "Checking our own engine paid off most. Nine review dates and a nightly skill score are set",
+   "since": "2027-01-02T14:44:54+00:00",
    "task": "What in our own work helps, and what wastes time?",
-   "done": "2027-01-02T11:03:27+00:00",
+   "done": "2027-01-02T14:44:54+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:44:54+00:00",
+     "task": "What in our own work helps, and what wastes time?",
+     "text": "Checking our own engine paid off most. Nine review dates and a nightly skill score are set",
+     "secs": 116,
+     "job": "W019",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T10:52:02+00:00",
      "task": "Can our forecasts show real skill?",
@@ -592,9 +601,9 @@
      "text": "Put the percentile score into the nightly routine"
     }
    ],
-   "avg": 250,
-   "tasks": 2,
-   "first": 2,
+   "avg": 205,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   },
   "qa": {
@@ -685,6 +694,20 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T14:44:54+00:00",
+   "text": "Nightly skill score and fixed review dates are in place",
+   "task": "Putting the review dates in place"
+  },
+  {
+   "who": "coach",
+   "to": "manager",
+   "at": "2027-01-02T14:44:54+00:00",
+   "text": "Checking our own engine paid off most. Nine review dates and a nightly skill score are set",
+   "task": "What in our own work helps, and what wastes time?"
+  },
   {
    "who": "researcher",
    "to": "backtest",
@@ -1161,7 +1184,7 @@
   "tests": 955,
   "proven": 0
  },
- "updated": "2027-01-02T14:44:22+00:00",
+ "updated": "2027-01-02T14:44:54+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1289,27 +1312,6 @@
    "done": null
   },
   {
-   "id": "W019",
-   "kind": "finding",
-   "title": "What in our own work helps, and what wastes time?",
-   "steps": [
-    {
-     "who": "coach",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:42:31+00:00",
-   "last": "What in our own work helps, and what wastes time?",
-   "by": "coach",
-   "done": null
-  },
-  {
    "id": "W020",
    "kind": "idea",
    "title": "Do companies that buy back shares do better?",
@@ -1339,6 +1341,27 @@
    "last": "Do companies that buy back shares do better?",
    "by": "researcher",
    "done": null
+  },
+  {
+   "id": "W019",
+   "kind": "finding",
+   "title": "What in our own work helps, and what wastes time?",
+   "steps": [
+    {
+     "who": "coach",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:44:54+00:00",
+   "last": "Nightly skill score and fixed review dates are in place",
+   "by": "manager",
+   "done": "done"
   },
   {
    "id": "W016",
@@ -1412,37 +1435,6 @@
    "last": "Removing the best day has no proven gain. The ranks stay",
    "by": "redteam",
    "done": "rejected"
-  },
-  {
-   "id": "W013",
-   "kind": "idea",
-   "title": "Find a strategy that earns when XLK does not",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:43:53+00:00",
-   "last": "No proven edge over XLK in trend following or low beta",
-   "by": "redteam",
-   "done": "rejected"
   }
  ],
  "places": {
@@ -1450,7 +1442,6 @@
  },
  "feeds": {
   "backtest": "researcher",
-  "coach": "execution",
   "researcher": "coach"
  },
  "waits": {}
