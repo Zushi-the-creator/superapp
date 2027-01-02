@@ -222,11 +222,11 @@
    "done": "2027-01-02T15:15:30+00:00"
   },
   "backtest": {
-   "state": "rest",
-   "at": "2027-01-02T15:15:30+00:00",
+   "state": "work",
+   "at": "2027-01-02T15:16:17+00:00",
    "found": "Same numbers on a rerun. No timing skill",
-   "since": "2027-01-02T15:15:30+00:00",
-   "task": "Rerunning the script",
+   "since": "2027-01-02T15:16:17+00:00",
+   "task": "Checking the 12 cells",
    "done": "2027-01-02T15:15:30+00:00",
    "hist": [
     {
@@ -302,17 +302,31 @@
      "ok": null
     }
    ],
-   "plan": [],
+   "plan": [
+    {
+     "at": "2027-01-03T02:41:00+00:00",
+     "text": "Test code changed since its last check"
+    }
+   ],
    "avg": 198,
    "tasks": 7,
    "first": 7,
    "waiting": []
   },
   "lab": {
-   "state": "work",
-   "at": "2027-01-02T15:13:18+00:00",
-   "found": "The volatility limit has no measurable effect. It stays",
+   "state": "rest",
+   "at": "2027-01-02T15:16:17+00:00",
+   "found": "Most of the harm comes from idle cash after the stop. Moving to SPY instead passed all 12 tests",
    "hist": [
+    {
+     "at": "2027-01-02T15:16:17+00:00",
+     "task": "Does the 50% stop help or hurt?",
+     "text": "Most of the harm comes from idle cash after the stop. Moving to SPY instead passed all 12 tests",
+     "secs": 420,
+     "job": "W034",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:48:43+00:00",
      "task": "Does the volatility limit on momentum help?",
@@ -347,13 +361,13 @@
      "text": "Does the 50% stop help or hurt the ten-stock books?"
     }
    ],
-   "avg": 3306,
-   "tasks": 3,
-   "first": 3,
+   "avg": 2584,
+   "tasks": 4,
+   "first": 4,
    "waiting": [],
-   "since": "2027-01-02T15:13:18+00:00",
+   "since": "2027-01-02T15:16:17+00:00",
    "task": "Does the 50% stop help or hurt?",
-   "done": "2027-01-02T14:52:39+00:00"
+   "done": "2027-01-02T15:16:17+00:00"
   },
   "redteam": {
    "state": "rest",
@@ -734,6 +748,13 @@
   }
  },
  "log": [
+  {
+   "who": "lab",
+   "to": "backtest",
+   "at": "2027-01-02T15:16:17+00:00",
+   "text": "Most of the harm comes from idle cash after the stop. Moving to SPY instead passed all 12 tests",
+   "task": "Does the 50% stop help or hurt?"
+  },
   {
    "who": "backtest",
    "to": "manager",
@@ -1146,13 +1167,6 @@
    "at": "2027-01-02T11:08:01+00:00",
    "text": "Rejection upheld on my own calculation. The bonds and gold mix is unproven",
    "task": "Checking why the new ideas were rejected"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T11:04:08+00:00",
-   "text": "Accepted: no ranking of strategies before there is enough data",
-   "task": "Decide how strategies are ranked"
   }
  ],
  "research": [
@@ -1220,10 +1234,10 @@
   "start_label": "4 Jan, 16:30 Israel",
   "stocks": 5332,
   "ranked": 1900,
-  "tests": 1119,
+  "tests": 1124,
   "proven": 0
  },
- "updated": "2027-01-02T15:15:31+00:00",
+ "updated": "2027-01-02T15:16:17+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1317,12 +1331,12 @@
     {
      "who": "lab",
      "n": 0,
-     "s": "work"
+     "s": "done"
     },
     {
      "who": "backtest",
      "n": 1,
-     "s": "todo"
+     "s": "work"
     },
     {
      "who": "redteam",
@@ -1335,9 +1349,9 @@
      "s": "todo"
     }
    ],
-   "at": "2027-01-02T15:13:18+00:00",
-   "last": "Does the 50% stop help or hurt?",
-   "by": "lab",
+   "at": "2027-01-02T15:16:17+00:00",
+   "last": "Checking the 12 cells",
+   "by": "backtest",
    "done": null
   },
   {
@@ -1499,8 +1513,10 @@
  "places": {},
  "feeds": {
   "qa": "execution",
-  "lab": "data",
+  "backtest": "lab",
   "researcher": "coach"
  },
- "waits": {}
+ "waits": {
+  "lab": "backtest"
+ }
 }

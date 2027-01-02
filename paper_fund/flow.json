@@ -1490,6 +1490,23 @@
     "who": "lab",
     "act": "open",
     "text": "Does the 50% stop help or hurt?"
+   },
+   {
+    "at": "2027-01-02T15:16:17+00:00",
+    "who": "lab",
+    "act": "send",
+    "n": 0,
+    "text": "Most of the harm comes from idle cash after the stop. Moving to SPY instead passed all 12 tests",
+    "to": "backtest",
+    "evidence": "paper_fund/research/day_2027-01-02/w034_run.py",
+    "secs": 420
+   },
+   {
+    "at": "2027-01-02T15:16:17+00:00",
+    "who": "backtest",
+    "act": "accept",
+    "n": 1,
+    "text": "Checking the 12 cells"
    }
   ]
  },

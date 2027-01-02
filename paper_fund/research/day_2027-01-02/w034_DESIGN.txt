@@ -1,0 +1,11 @@
+W034 design, written 2027-01-02 before any computation. Variants: 6 (5 new + current). Nothing is tuned; no setting is selected, so there is no selection/validation split. The two data sets and 3 block lengths are the robustness test.
+BOOK: switch (XLK; at DANGER 10 momentum stocks for 90 sessions; 0.05% a side; 25% tax yearly, losses carried; dividends and bill interest taxed 25%).
+VARIANTS: V1 current: 50% below peak, then cash at 0% | V2 50% then T-bills | V3 50% then SPY | V4 50% then XLK | V5 60% stop then cash 0% | V6 no stop.
+DATA A: French daily 1927-2026 (market, Business Equipment, top momentum decile, T-bill), disappeared companies included; basket = 2016-26 regression beta x decile + real leftover noise of our 10 names (21-day blocks).
+DATA B: 2016-26 SPY, XLK, our 10-name baskets (9 start offsets), same T-bill file; SURVIVORS ONLY.
+MEANS: market A own mean; B SPY recentred to 10% a year. Edge ZERO: XLK = market, basket = XLK. Edge MIDDLE (w031): XLK = market +1.36, basket = XLK + 0.82/0.43 while in stocks. Arithmetic, points a year.
+PATHS: 2,000 of 10 years (2,520 sessions); joint blocks 126, 252, 756. Same paths for all variants. 2 x 3 x 2 = 12 cells.
+REPORT: after-tax mean, median, 5th percentile, share below SPY held, max fall (median, worst). Separately, 80-year paths: chance of finishing 59 rounds (skill.py NEED) and 10 rounds (hurdle.py) before the stop.
+PASS LINE, against V1, in ALL 12 cells: (a) mean higher by more than 2 paired standard errors; (b) median not lower; (c) 5th percentile not lower by more than 2% of starting money; (d) share below SPY not higher. Fail one cell = fail.
+If several pass: the highest average 5th percentile is recommended unless another passer has a mean at least 5% of starting money higher and passes (c) too, then that one.
+CHECKS: my engine against the auditor's d.sim on the same paths; T-bills must beat cash on every stopped path.
