@@ -2,10 +2,11 @@
  "next": "Sun 3 Jan, 04:41 Israel",
  "agents": {
   "manager": {
-   "state": "work",
-   "at": "2027-01-02T10:09:16+00:00",
+   "state": "rest",
+   "at": "2027-01-02T10:10:11+00:00",
    "task": "Deploying the village to Vercel",
-   "since": "2027-01-02T09:59:24+00:00"
+   "since": "2027-01-02T10:10:11+00:00",
+   "found": "The village is live on Vercel, with the money cards on top"
   },
   "researcher": {
    "state": "rest",
@@ -51,6 +52,13 @@
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T10:10:11+00:00",
+   "text": "The village is live on Vercel",
+   "task": "Deploying the village to Vercel"
+  },
   {
    "who": "redteam",
    "to": "manager",
@@ -204,7 +212,7 @@
   "tests": 835,
   "proven": 0
  },
- "updated": "2027-01-02T10:09:16+00:00",
+ "updated": "2027-01-02T10:10:11+00:00",
  "books": [
   {
    "name": "Mix",
