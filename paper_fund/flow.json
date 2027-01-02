@@ -73,6 +73,13 @@
     "text": "Ready for Monday. Faults found by five robots are fixed and tested",
     "to": "qa",
     "evidence": "four engine tests and qa.py"
+   },
+   {
+    "at": "2027-01-02T10:40:26+00:00",
+    "who": "qa",
+    "act": "accept",
+    "n": 2,
+    "text": "Checking that the fixes really hold"
    }
   ]
  },
@@ -113,6 +120,13 @@
     "text": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
     "to": "qa",
     "evidence": "four engine tests pass, test_edge.py extended"
+   },
+   {
+    "at": "2027-01-02T10:40:26+00:00",
+    "who": "qa",
+    "act": "accept",
+    "n": 2,
+    "text": "Checking that the fixes really hold"
    }
   ]
  }

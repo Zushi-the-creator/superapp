@@ -3,10 +3,10 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T10:34:26+00:00",
+   "at": "2027-01-02T10:40:26+00:00",
    "task": "Fixing the faults the robots found before Monday",
-   "since": "2027-01-02T10:34:26+00:00",
-   "found": "Ready for Monday. Faults found by five robots are fixed and tested",
+   "since": "2027-01-02T10:40:26+00:00",
+   "found": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
    "hist": [
     {
      "at": "2027-01-02T10:34:26+00:00",
@@ -61,7 +61,7 @@
    "tasks": 2,
    "first": 2,
    "waiting": [],
-   "done": "2027-01-02T10:34:26+00:00"
+   "done": "2027-01-02T10:40:26+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -299,10 +299,10 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T10:31:04+00:00",
-   "state": "rest",
-   "at": "2027-01-02T10:31:04+00:00",
-   "task": "Checking every robot, every shift and every recent claim",
+   "since": "2027-01-02T10:40:26+00:00",
+   "state": "work",
+   "at": "2027-01-02T10:40:26+00:00",
+   "task": "Checking that the fixes really hold",
    "found": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
    "done": "2027-01-02T10:31:04+00:00",
    "hist": [
@@ -324,10 +324,7 @@
    "avg": 434,
    "tasks": 1,
    "first": 1,
-   "waiting": [
-    "Is everything ready for the first purchases on Monday?",
-    "Are all robots and shifts doing their job?"
-   ]
+   "waiting": []
   }
  },
  "log": [
@@ -520,7 +517,7 @@
   "tests": 838,
   "proven": 0
  },
- "updated": "2027-01-02T10:34:26+00:00",
+ "updated": "2027-01-02T10:40:46+00:00",
  "books": [
   {
    "name": "Mix",
@@ -618,12 +615,12 @@
     {
      "who": "qa",
      "n": 2,
-     "s": "wait"
+     "s": "work"
     }
    ],
-   "at": "2027-01-02T10:34:26+00:00",
-   "last": "Ready for Monday. Faults found by five robots are fixed and tested",
-   "by": "manager",
+   "at": "2027-01-02T10:40:26+00:00",
+   "last": "Checking that the fixes really hold",
+   "by": "qa",
    "done": null
   },
   {
@@ -644,17 +641,17 @@
     {
      "who": "qa",
      "n": 2,
-     "s": "wait"
+     "s": "work"
     }
    ],
-   "at": "2027-01-02T10:34:25+00:00",
-   "last": "Fixed: partial data is refused, the 50% stop is permanent, real fill prices are recorded, and the daily check gives no false alarm",
-   "by": "manager",
+   "at": "2027-01-02T10:40:26+00:00",
+   "last": "Checking that the fixes really hold",
+   "by": "qa",
    "done": null
   }
  ],
- "places": {
-  "manager": "qa"
- },
- "feeds": {}
+ "places": {},
+ "feeds": {
+  "qa": "manager"
+ }
 }

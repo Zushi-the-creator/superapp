@@ -1,5 +1,5 @@
 """Prepare the robot village's data, in English. Usage: village.py who=work:"task" ... | who=rest:"finding" ... [--log who[>to]:"text" ...] [--next "text"] [--research mark:"name|verdict|text" ...]
-Updates village/live.json (money figures come from portfolio.json, equity.csv and world.json) and prints it on one line. Then: db_write (op set, path village/live, ifVersion from db_get), and commit + push live.json for the public page.
+Updates village/live.json (money figures come from portfolio.json, equity.csv and world.json) and village/live.js. Then: commit + push (public page) and publish_files of live.js to the artifact (page inside Claude).
 Call it at every real step, not only at the end: the page is live and never replays. who=work with a new text = the current step; --log = a result, and the robot carries it over at once.
 Only write what really happened: no state 'work' without a running task. Nothing private: live.json is public."""
 import sys, json, os, csv, re, datetime as dt
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); f = f'{R}/village/live.json'; L = json.load(open(f)) if os.path.exists(f) else dict(agents={}, log=[], research=[]); P = json.load(open(f'{R}/portfolio.json')); now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'); mode = ''
 KEYS = ('manager', 'researcher', 'backtest', 'news', 'data', 'lab', 'redteam', 'execution', 'coach', 'qa')
 LABEL = dict(mix='Mix', switch='Switch', breakout='Breakout', revision='Analyst revisions', random='Random control', daily='Daily', weekly_mom='Weekly momentum', weekly_panic='Weekly panic', monthly='Monthly')
-for a in sys.argv[1:]:
+for a in [a for a in sys.argv[1:] if a != '--print']:
     assert not re.search('[\u0590-\u05ff]', a), 'the village is in English'
     if a in ('--log', '--next', '--research'): mode = a; continue
     if mode == '--next': L['next'] = a; mode = ''; continue
@@ -67,4 +67,6 @@ for k, a in L['agents'].items():
 L['updated'] = now; L.pop('money_title', None)
 L['books'] = [dict(name=LABEL.get(k, k), pct=round((liq[k] / sum(P['start_capital'][s] for s in P['books'][k]) - 1) * 100, 2), test=TEST.get(k), value=round(mb.get(k, {}).get('value', sum(P['start_capital'][s] for s in P['books'][k])) - max(0, mb.get(k, {}).get('tax_due', 0)))) for k in P['books']] + [dict(name=k, pct=bench.get(k, 0), test=TEST.get(k), ref=1) for k in (['XLK', 'SPY'] if bench else ['XLK'])]
 L['money_note'] = f"Virtual money only. $100,000 per portfolio, as if sold and taxed at the last close. Closing prices of {M['asof']}." + ('' if T else ' No trade is filled yet: all orders wait for the first open.') + ' Backtest: yearly return 2016-2026 after costs and tax. Companies that were delisted are missing, so these numbers are too optimistic. Worst fall: Switch 48%, XLK 34%. Every strategy includes the 50% stop, then stays in cash.'
-json.dump(L, open(f, 'w'), ensure_ascii=False, indent=1); print(json.dumps(L, ensure_ascii=False))
+json.dump(L, open(f, 'w'), ensure_ascii=False, indent=1); open(f'{R}/village/live.js', 'w').write('export default ' + json.dumps(L, ensure_ascii=False, separators=(',', ':')))   # shipped with the page inside Claude
+if '--print' in sys.argv: print(json.dumps(L, ensure_ascii=False))
+else: print('village updated', now)

@@ -25,6 +25,7 @@ A = {os.path.basename(f)[:-3]: open(f).read() for f in glob.glob(G + '/.claude/a
 for n, s in A.items():
     if not re.match(rf'---\nname: {n}\ndescription: .+\ntools: .+\n---\n', s) or 'READ-ONLY' not in s or n not in RT: say('FAIL', f'{n}: broken header, no read-only limit, or not in ROUTINE.md')
 chk(len(A) == 9 and len(L['agents']) == 10, '9 agent files, 10 robots', f'{len(A)} agent files and {len(L["agents"])} robots, expected 9 and 10')
+SJ = j('village/stocks.json'); want = sorted([(o['sleeve'] if o['sleeve'] not in ('core', 'main', 'lab') else 'mix', o['ticker']) for o in P['orders'] if o['side'] == 'BUY']); got = sorted((b['key'], r['t']) for b in SJ['books'] for r in b['rows'] if r['s'] == 'buy'); chk(want == got and SJ['asof'] == P['last_mark']['asof'], f'stock screen matches the orders ({len(got)})', 'stock screen differs from the orders: run stocks.py')
 fl = subprocess.run([sys.executable, T + '/flow.py', 'check'], capture_output=True, text=True); chk(not fl.returncode, f'no stuck job ({len(fl.stdout.splitlines())} open)', fl.stdout.strip())
 for w in P['last_mark'].get('warnings', []): say('WARN', 'engine: ' + w)
 for k, a in L['agents'].items():
