@@ -1983,6 +1983,31 @@
     "who": "researcher",
     "act": "open",
     "text": "Price history that includes disappeared companies"
+   },
+   {
+    "at": "2027-01-02T15:42:28+00:00",
+    "who": "researcher",
+    "act": "send",
+    "n": 0,
+    "text": "The best history with disappeared companies costs 39 dollars for one month. The free Tiingo list comes first",
+    "to": "manager",
+    "evidence": "paper_fund/audits.md",
+    "secs": 300
+   },
+   {
+    "at": "2027-01-02T15:42:28+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Deciding whether to ask for it"
+   },
+   {
+    "at": "2027-01-02T15:42:28+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Not needed now. Free list first",
+    "to": "done"
    }
   ]
  },
@@ -1997,6 +2022,45 @@
     "who": "backtest",
     "act": "open",
     "text": "Mix: XLK instead of Breakout in calm markets"
+   },
+   {
+    "at": "2027-01-02T15:42:43+00:00",
+    "who": "backtest",
+    "act": "send",
+    "n": 0,
+    "text": "The change only copies Switch. Mix stays, decision on 30 September",
+    "to": "manager",
+    "evidence": "paper_fund/research/day_2027-01-02/w047_r1.py",
+    "secs": 200
+   },
+   {
+    "at": "2027-01-02T15:42:43+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Deciding"
+   },
+   {
+    "at": "2027-01-02T15:42:43+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Mix stays as it is",
+    "to": "rejected"
+   }
+  ]
+ },
+ {
+  "id": "W048",
+  "kind": "idea",
+  "title": "Switch also when the market is under its 200-day average",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T15:43:05+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Switch also when the market is under its 200-day average"
    }
   ]
  }

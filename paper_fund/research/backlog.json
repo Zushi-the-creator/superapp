@@ -398,7 +398,9 @@
   "value": 3,
   "task": "Does scoring every stock each day prove a rule sooner than watching ten-stock baskets?",
   "why": "Proof by baskets takes decades; 600 names a day carry more information",
-  "made": "2027-01-02T15:30:08+00:00"
+  "made": "2027-01-02T15:30:08+00:00",
+  "done": "2027-01-02T15:42:43+00:00",
+  "result": "W043 rejected"
  },
  {
   "id": "I042",
@@ -406,7 +408,9 @@
   "value": 2,
   "task": "Mix: hold XLK instead of Breakout outside DANGER",
   "why": "W045 runner-up, in-sample only",
-  "made": "2027-01-02T15:32:11+00:00"
+  "made": "2027-01-02T15:32:11+00:00",
+  "done": "2027-01-02T15:42:28+00:00",
+  "result": "W047: keep Mix"
  },
  {
   "id": "I043",
@@ -414,7 +418,9 @@
   "value": 3,
   "task": "Which price history with disappeared companies can we buy or use, at what cost and terms?",
   "why": "Missing companies is the largest hole in every stock test",
-  "made": "2027-01-02T15:34:04+00:00"
+  "made": "2027-01-02T15:34:04+00:00",
+  "done": "2027-01-02T15:42:28+00:00",
+  "result": "W046: Sharadar 39 dollars a month is best; free Tiingo list first"
  },
  {
   "id": "I044",
@@ -423,5 +429,13 @@
   "task": "1 Feb rule change: put the idle 20,000 dollars of Mix in XLK, or the frozen score of a stopped book",
   "why": "W045: one change a month",
   "made": "2027-01-02T15:34:05+00:00"
+ },
+ {
+  "id": "I045",
+  "who": "researcher",
+  "value": 3,
+  "task": "Switch into momentum also when the market is under its 200-day average?",
+  "why": "The century data shows momentum leading there too",
+  "made": "2027-01-02T15:43:05+00:00"
  }
 ]
