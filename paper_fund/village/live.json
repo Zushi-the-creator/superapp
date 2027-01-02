@@ -3,10 +3,10 @@
  "agents": {
   "manager": {
    "state": "rest",
-   "at": "2027-01-02T11:20:43+00:00",
+   "at": "2027-01-02T11:21:12+00:00",
    "task": "Fixing: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
-   "since": "2027-01-02T11:20:43+00:00",
-   "found": "The list is written, the false alarm is gone and nine system faults are fixed",
+   "since": "2027-01-02T11:21:12+00:00",
+   "found": "System check done, fixes saved",
    "hist": [
     {
      "at": "2027-01-02T11:20:43+00:00",
@@ -111,7 +111,7 @@
    "tasks": 3,
    "first": 2,
    "waiting": [],
-   "done": "2027-01-02T11:20:43+00:00"
+   "done": "2027-01-02T11:21:12+00:00"
   },
   "researcher": {
    "state": "rest",
@@ -478,6 +478,12 @@
    "done": "2027-01-02T11:20:43+00:00",
    "hist": [
     {
+     "at": "2027-01-02T11:21:12+00:00",
+     "task": "Checking the whole system: robots, rules, logic, connections",
+     "text": "Whole system checked: money, orders and ledger are right. Nine faults in waking robots and outages, all fixed",
+     "secs": null
+    },
+    {
      "at": "2027-01-02T11:20:43+00:00",
      "task": "Confirm the fixes and check the whole system",
      "text": "Returned it: The list of ten fixes is missing, and the page gives a false missed-shift alarm",
@@ -544,6 +550,13 @@
   }
  },
  "log": [
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T11:21:12+00:00",
+   "text": "Whole system checked: money, orders and ledger are right. Nine faults in waking robots and outages, all fixed",
+   "task": "Checking the whole system: robots, rules, logic, connections"
+  },
   {
    "who": "manager",
    "to": "qa",
@@ -894,7 +907,7 @@
   "tests": 903,
   "proven": 0
  },
- "updated": "2027-01-02T11:20:43+00:00",
+ "updated": "2027-01-02T11:21:12+00:00",
  "books": [
   {
    "name": "Mix",
