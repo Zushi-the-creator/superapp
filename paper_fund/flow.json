@@ -1053,6 +1053,14 @@
     "act": "accept",
     "n": 1,
     "text": "Deciding on the second price source"
+   },
+   {
+    "at": "2027-01-02T14:54:29+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
+    "to": "rejected"
    }
   ]
  },
@@ -1067,6 +1075,31 @@
     "who": "qa",
     "act": "open",
     "text": "Is everything ready for the first trading day?"
+   },
+   {
+    "at": "2027-01-02T14:54:28+00:00",
+    "who": "qa",
+    "act": "send",
+    "n": 0,
+    "text": "The rehearsal works, also with a full day without prices. Five small fixes needed",
+    "to": "manager",
+    "evidence": "paper_fund/ROUTINE.md",
+    "secs": 311
+   },
+   {
+    "at": "2027-01-02T14:54:28+00:00",
+    "who": "manager",
+    "act": "accept",
+    "n": 1,
+    "text": "Making the five fixes"
+   },
+   {
+    "at": "2027-01-02T14:54:29+00:00",
+    "who": "manager",
+    "act": "close",
+    "n": 1,
+    "text": "All fixes made. Ready for the first trading day",
+    "to": "done"
    }
   ]
  },
@@ -1098,6 +1131,20 @@
     "act": "accept",
     "n": 1,
     "text": "Checking three results"
+   }
+  ]
+ },
+ {
+  "id": "W026",
+  "kind": "idea",
+  "title": "Does holding winners for one or two years pay?",
+  "who": "researcher",
+  "events": [
+   {
+    "at": "2027-01-02T14:54:29+00:00",
+    "who": "researcher",
+    "act": "open",
+    "text": "Does holding winners for one or two years pay?"
    }
   ]
  }

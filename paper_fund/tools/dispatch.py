@@ -3,6 +3,7 @@
   dispatch.py watch                             the list for a shift between the big ones: every need, and one improvement
   dispatch.py add WHO VALUE "task" "why"        new improvement item (value 1-3), from a report or from the robot itself
   dispatch.py did KEY                           a fixed check was started (news, qa-week, data-month, redteam-week), so it is not asked for again
+  dispatch.py wait ID "why"                     blocked from outside: stays open, not offered; wait ID "" frees it
   dispatch.py done ID "result"                  close an item (also a negative result)
 Order for each robot: 1 need = something happened that only it can handle; 2 self = its own work was returned too often, so it improves its method; 3 improve = the most valuable open item of research/backlog.json;
 4 propose = no item is left, so it suggests its next improvement (at most once in 7 days; the researcher every night, it always searches); 5 rest. A robot is never sent twice for the same event: an event counts only if it is newer than the robot's last delivery."""

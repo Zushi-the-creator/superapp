@@ -27,7 +27,7 @@ def cells(L, lx):
     rk = lambda q: q.argsort().argsort(); v = L[-63:].std(0); x = (L - L.mean(0)) / L.std(0); c = ((lx - lx.mean()) / lx.std()) @ x / len(lx); m = len(v); q = rk(v) * 5 // m; t = np.zeros(m, int)
     for a in range(5): s = q == a; t[s] = rk(c[s]) * 3 // s.sum()
     return q * 3 + t
-WIDTH = 1.45   # sd of the normal score of a skill-free basket of 10 look-alike names (test_hist2.py); 1.0 would call luck skill 12% of the time
+WIDTH = 1.45   # sd of the normal score of a skill-free basket of 10 look-alike names (research/day_2027-01-02/test_hist2.py); 1.0 would call luck skill 12% of the time
 def combine(p): return sum(ND.inv_cdf(min(max(q, .0005), .9995)) for q in p) / math.sqrt(len(p)) / WIDTH
 
 def live(root, data):
@@ -39,12 +39,13 @@ def live(root, data):
         if f.get('void'): void += 1; continue
         d = f['made']
         if d not in U: print(f"#{f['id']} {f['sleeve']}: no universe was recorded on {d}, cannot be scored"); continue
-        tr = [t for t in P['trades'] if t['sleeve'] == f['sleeve'] and t['ticker'] in f['tickers']]; r = {}; b0 = None; s0 = []; xs = []
+        tr = [t for t in P['trades'] if t['sleeve'] == f['sleeve'] and t['ticker'] in f['tickers']]; r = {}; bs = []; s0 = []; xs = []
         for t in f['tickers']:
             b = next((x for x in tr if x['side'] == 'BUY' and x['ticker'] == t and x.get('signal') == d), None); s = b and next((x for x in tr if x['side'] == 'SELL' and x['ticker'] == t and x['date'] > b['date']), None)
             if b and not s: r = {}; break
-            if b: r[t] = s['qty'] * s['price'] / (b['qty'] * b['price']) - 1; b0 = b['date']; s0.append(s['date']); xs.append(X[s['date']][1] / X[b0][1] - 1)
+            if b: r[t] = s['qty'] * s['price'] / (b['qty'] * b['price']) - 1; bs.append(b['date']); s0.append(s['date']); xs.append(X[s['date']][1] / X[b['date']][1] - 1)
         if not r: wait += 1; continue
+        b0 = max(sorted(set(bs)), key=bs.count)   # the planned entry: one name bought a day late does not move the whole basket
         s1 = max(set(s0), key=s0.count)                                     # the random baskets use the planned exit; an early exit of ours shows up as skill or its lack
         i = cal.index(d); win = cal[i - 120:i + 1]; N, L, R = [], [], []
         for t in sorted(set(U[d]) | set(r)):
@@ -62,7 +63,7 @@ def live(root, data):
         print(f"#{f['id']} {f['sleeve']:12} {b0}->{s1} n={len(r)} ({sum(t in N for t in r)} ranked) of {len(N)} eligible | return {x*100:+.2f}% excess over XLK {ex*100:+.2f} points | percentile: all {out[1]*100:.0f}, like-for-like {out[2]*100:.0f}")
     for s, v in books.items():
         k = len(v); z = combine([q[3] for q in v]); e = np.array([q[1] for q in v]); need = NEED.get(s, 48)
-        print(f"BOOK {s:12} baskets {k} of {need} needed | mean excess {e.mean()*100:+.2f} points | mean percentile like-for-like {np.mean([q[3] for q in v])*100:.0f} | " + (f'z={z:+.2f}, skill needs 1.64 (screen) or 3.2 (proof)' if k >= need else 'TOO EARLY, says nothing'))
+        print(f"BOOK {s:12} baskets {k} of {need} needed | mean excess {e.mean()*100:+.2f} points | mean percentile like-for-like {np.mean([q[3] for q in v])*100:.0f} | " + (f'z={z:+.2f}, skill needs 1.64 (screen) or 3.2 (strong)' if k >= need else 'TOO EARLY, says nothing'))
     print('finished baskets', sum(map(len, books.values())), 'still open', wait, 'void', void)
 NEED = dict(switch=59, main=86, breakout=127, daily=202, weekly_mom=711, weekly_panic=10277, monthly=192, revision=202)   # finished baskets for 80% power at z 1.64 (fund-coach, 2027-01-02): optimistic, past data holds survivors only. Before that a book is TOO EARLY
 if __name__ == '__main__': live(sys.argv[1], sys.argv[2])

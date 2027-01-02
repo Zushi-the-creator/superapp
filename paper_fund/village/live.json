@@ -2,12 +2,30 @@
  "next": "Sat 2 Jan, 17:23 Israel",
  "agents": {
   "manager": {
-   "state": "work",
-   "at": "2027-01-02T14:52:39+00:00",
-   "task": "Deciding on the second price source",
-   "since": "2027-01-02T14:52:39+00:00",
-   "found": "Nightly skill score and fixed review dates are in place",
+   "state": "rest",
+   "at": "2027-01-02T14:54:29+00:00",
+   "task": "A second price source if the first one fails",
+   "since": "2027-01-02T14:54:29+00:00",
+   "found": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
    "hist": [
+    {
+     "at": "2027-01-02T14:54:29+00:00",
+     "task": "Deciding on the second price source",
+     "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
+     "secs": 110,
+     "job": "W023",
+     "act": "close",
+     "ok": null
+    },
+    {
+     "at": "2027-01-02T14:54:29+00:00",
+     "task": "Making the five fixes",
+     "text": "All fixes made. Ready for the first trading day",
+     "secs": 1,
+     "job": "W024",
+     "act": "close",
+     "ok": null
+    },
     {
      "at": "2027-01-02T14:44:54+00:00",
      "task": "Putting the review dates in place",
@@ -61,24 +79,6 @@
      "job": "W009",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T11:08:01+00:00",
-     "task": "Fix the ten page faults",
-     "text": "All ten page faults are fixed. Please check again",
-     "secs": 233,
-     "job": "W011",
-     "act": "send",
-     "ok": false
-    },
-    {
-     "at": "2027-01-02T11:04:08+00:00",
-     "task": "Plan the backup source",
-     "text": "Accepted: the data keeper adds the backup to fetch.py on its next night",
-     "secs": 0,
-     "job": "W006",
-     "act": "close",
-     "ok": null
     }
    ],
    "plan": [
@@ -123,15 +123,15 @@
      "text": "Book the day, then write the next orders"
     }
    ],
-   "avg": 233,
+   "avg": 110,
    "tasks": 4,
    "first": 3,
    "waiting": [],
-   "done": "2027-01-02T14:44:54+00:00"
+   "done": "2027-01-02T14:54:29+00:00"
   },
   "researcher": {
-   "state": "rest",
-   "at": "2027-01-02T14:52:39+00:00",
+   "state": "work",
+   "at": "2027-01-02T14:54:29+00:00",
    "found": "Daily needs about 35 points a year above XLK just to tie. Switch needs about 3",
    "hist": [
     {
@@ -201,15 +201,15 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Look for the next improvement in its field"
+     "text": "Does holding winners for one or two years beat the market after tax?"
     }
    ],
    "avg": 1594,
    "tasks": 7,
    "first": 7,
    "waiting": [],
-   "since": "2027-01-02T14:52:39+00:00",
-   "task": "How much must each strategy earn above XLK to win?",
+   "since": "2027-01-02T14:54:29+00:00",
+   "task": "Does holding winners for one or two years pay?",
    "done": "2027-01-02T14:52:39+00:00"
   },
   "backtest": {
@@ -524,7 +524,7 @@
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Add a backup source to fetch.py, Tiingo included for XLK, for recent days only, with all its safety checks"
+     "text": "Find out which price history of SUPN is right"
     },
     {
      "at": "2027-01-04T22:12:00+00:00",
@@ -621,13 +621,22 @@
    "waiting": []
   },
   "qa": {
-   "since": "2027-01-02T14:48:47+00:00",
-   "state": "work",
-   "at": "2027-01-02T14:48:47+00:00",
+   "since": "2027-01-02T14:54:28+00:00",
+   "state": "rest",
+   "at": "2027-01-02T14:54:28+00:00",
    "task": "Is everything ready for the first trading day?",
-   "found": "All ten fixes of the page are confirmed",
-   "done": "2027-01-02T14:37:58+00:00",
+   "found": "The rehearsal works, also with a full day without prices. Five small fixes needed",
+   "done": "2027-01-02T14:54:28+00:00",
    "hist": [
+    {
+     "at": "2027-01-02T14:54:28+00:00",
+     "task": "Is everything ready for the first trading day?",
+     "text": "The rehearsal works, also with a full day without prices. Five small fixes needed",
+     "secs": 311,
+     "job": "W024",
+     "act": "send",
+     "ok": true
+    },
     {
      "at": "2027-01-02T14:37:58+00:00",
      "task": "Confirming the fixes of the village page",
@@ -684,30 +693,42 @@
      "job": "W002",
      "act": "close",
      "ok": null
-    },
-    {
-     "at": "2027-01-02T10:31:04+00:00",
-     "task": "Are all robots and shifts doing their job?",
-     "text": "Nothing blocks Monday. One false alarm in the daily check, and all shifts depend on a single session",
-     "secs": 434,
-     "job": "W002",
-     "act": "send",
-     "ok": true
     }
    ],
    "plan": [
     {
      "at": "2027-01-03T02:41:00+00:00",
-     "text": "Tools or the page changed since its last check"
+     "text": "Weekly check of all robots and shifts"
     }
    ],
-   "avg": 1943,
-   "tasks": 2,
-   "first": 2,
+   "avg": 1922,
+   "tasks": 3,
+   "first": 3,
    "waiting": []
   }
  },
  "log": [
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T14:54:29+00:00",
+   "text": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
+   "task": "A second price source if the first one fails"
+  },
+  {
+   "who": "manager",
+   "to": "manager",
+   "at": "2027-01-02T14:54:29+00:00",
+   "text": "All fixes made. Ready for the first trading day",
+   "task": "A second price source if the first one fails"
+  },
+  {
+   "who": "qa",
+   "to": "manager",
+   "at": "2027-01-02T14:54:28+00:00",
+   "text": "The rehearsal works, also with a full day without prices. Five small fixes needed",
+   "task": "Is everything ready for the first trading day?"
+  },
   {
    "who": "data",
    "to": "manager",
@@ -1106,27 +1127,6 @@
    "at": "2027-01-02T10:24:02+00:00",
    "text": "All 77 orders are right and the rehearsal of 8 days matched. Four faults on abnormal days",
    "task": "Is everything ready for the first purchases on Monday?"
-  },
-  {
-   "who": "news",
-   "to": "manager",
-   "at": "2027-01-02T10:24:02+00:00",
-   "text": "No order needs a veto. Watch DELL, GSK, BE and U before the open. Technology is 63% of the long portfolios",
-   "task": "Is everything ready for the first purchases on Monday?"
-  },
-  {
-   "who": "backtest",
-   "to": "manager",
-   "at": "2027-01-02T10:19:11+00:00",
-   "text": "Breakout drops to 7.2% a year with the 50% stop. Switch is unchanged",
-   "task": "Adding the 50% stop to the tests of the long strategies"
-  },
-  {
-   "who": "manager",
-   "to": "manager",
-   "at": "2027-01-02T10:10:11+00:00",
-   "text": "The village is live on Vercel",
-   "task": "Deploying the village to Vercel"
   }
  ],
  "research": [
@@ -1197,7 +1197,7 @@
   "tests": 1002,
   "proven": 0
  },
- "updated": "2027-01-02T14:52:39+00:00",
+ "updated": "2027-01-02T14:54:29+00:00",
  "books": [
   {
    "name": "Mix",
@@ -1325,48 +1325,6 @@
    "done": null
   },
   {
-   "id": "W023",
-   "kind": "finding",
-   "title": "A second price source if the first one fails",
-   "steps": [
-    {
-     "who": "data",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "work"
-    }
-   ],
-   "at": "2027-01-02T14:52:39+00:00",
-   "last": "Deciding on the second price source",
-   "by": "manager",
-   "done": null
-  },
-  {
-   "id": "W024",
-   "kind": "finding",
-   "title": "Is everything ready for the first trading day?",
-   "steps": [
-    {
-     "who": "qa",
-     "n": 0,
-     "s": "work"
-    },
-    {
-     "who": "manager",
-     "n": 1,
-     "s": "todo"
-    }
-   ],
-   "at": "2027-01-02T14:48:47+00:00",
-   "last": "Is everything ready for the first trading day?",
-   "by": "qa",
-   "done": null
-  },
-  {
    "id": "W025",
    "kind": "idea",
    "title": "How much must each strategy earn above XLK to win?",
@@ -1396,6 +1354,79 @@
    "last": "Checking three results",
    "by": "backtest",
    "done": null
+  },
+  {
+   "id": "W026",
+   "kind": "idea",
+   "title": "Does holding winners for one or two years pay?",
+   "steps": [
+    {
+     "who": "researcher",
+     "n": 0,
+     "s": "work"
+    },
+    {
+     "who": "backtest",
+     "n": 1,
+     "s": "todo"
+    },
+    {
+     "who": "redteam",
+     "n": 2,
+     "s": "todo"
+    },
+    {
+     "who": "manager",
+     "n": 3,
+     "s": "todo"
+    }
+   ],
+   "at": "2027-01-02T14:54:29+00:00",
+   "last": "Does holding winners for one or two years pay?",
+   "by": "researcher",
+   "done": null
+  },
+  {
+   "id": "W024",
+   "kind": "finding",
+   "title": "Is everything ready for the first trading day?",
+   "steps": [
+    {
+     "who": "qa",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:54:29+00:00",
+   "last": "All fixes made. Ready for the first trading day",
+   "by": "manager",
+   "done": "done"
+  },
+  {
+   "id": "W023",
+   "kind": "finding",
+   "title": "A second price source if the first one fails",
+   "steps": [
+    {
+     "who": "data",
+     "n": 0,
+     "s": "done"
+    },
+    {
+     "who": "manager",
+     "n": 1,
+     "s": "done"
+    }
+   ],
+   "at": "2027-01-02T14:54:29+00:00",
+   "last": "Not needed: a full day without prices is recovered the next day, and the source's terms are unclear",
+   "by": "manager",
+   "done": "rejected"
   },
   {
    "id": "W020",
@@ -1448,79 +1479,14 @@
    "last": "Nightly skill score and fixed review dates are in place",
    "by": "manager",
    "done": "done"
-  },
-  {
-   "id": "W018",
-   "kind": "idea",
-   "title": "A better strategy on a century of data",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:48:07+00:00",
-   "last": "Confirmed: cheap and profitable companies trail the market since 2013",
-   "by": "backtest",
-   "done": "rejected"
-  },
-  {
-   "id": "W017",
-   "kind": "idea",
-   "title": "Does insider buying predict returns?",
-   "steps": [
-    {
-     "who": "researcher",
-     "n": 0,
-     "s": "done"
-    },
-    {
-     "who": "backtest",
-     "n": 1,
-     "s": "done"
-    },
-    {
-     "who": "redteam",
-     "n": 2,
-     "s": "done"
-    },
-    {
-     "who": "manager",
-     "n": 3,
-     "s": "done"
-    }
-   ],
-   "at": "2027-01-02T14:46:00+00:00",
-   "last": "Buying before Fed decisions shows no gain. Insider buying is still untested",
-   "by": "backtest",
-   "done": "rejected"
   }
  ],
  "places": {},
  "feeds": {
   "backtest": "researcher",
-  "manager": "data",
-  "qa": "execution"
+  "researcher": "coach"
  },
  "waits": {
-  "researcher": "backtest",
-  "lab": "backtest",
-  "data": "manager"
+  "lab": "backtest"
  }
 }

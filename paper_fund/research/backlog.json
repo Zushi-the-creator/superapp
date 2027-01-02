@@ -53,7 +53,9 @@
   "value": 3,
   "task": "Add a backup source to fetch.py, Tiingo included for XLK, for recent days only, with all its safety checks",
   "why": "W006: 100% match on recent prices, one source today",
-  "made": "2027-01-02T10:57:37+00:00"
+  "made": "2027-01-02T10:57:37+00:00",
+  "done": "2027-01-02T14:54:29+00:00",
+  "result": "Rejected: QA showed a full Yahoo failure is booked correctly the next day; TradingView terms unchecked"
  },
  {
   "id": "I007",
@@ -202,5 +204,13 @@
   "made": "2027-01-02T14:49:52+00:00",
   "done": "2027-01-02T14:52:39+00:00",
   "result": "Table in E029"
+ },
+ {
+  "id": "I023",
+  "who": "researcher",
+  "value": 3,
+  "task": "Does holding winners for one or two years beat the market after tax?",
+  "why": "W025: a longer hold lowers the bar most",
+  "made": "2027-01-02T14:54:29+00:00"
  }
 ]
